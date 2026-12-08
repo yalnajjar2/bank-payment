@@ -15,6 +15,7 @@ msgstr ""
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__company_id
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_history__company_id
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_document__company_id
 msgid "Company"
 msgstr ""
 
@@ -91,6 +92,7 @@ msgstr ""
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_transition__remittance_id
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_history__remittance_id
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_document__remittance_id
 msgid "Remittance"
 msgstr ""
 
@@ -534,6 +536,7 @@ msgstr ""
 
 #. module: account_remittance_tracking
 #: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
 msgid "Resolve the pending approval before editing."
 msgstr ""
 
@@ -560,4 +563,165 @@ msgstr ""
 #. module: account_remittance_tracking
 #: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
 msgid "Independent approval declined."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__transfer_method
+msgid "Transfer Method"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__swift_reference
+msgid "SWIFT Reference"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__uetr
+msgid "UETR"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__charge_bearer
+msgid "Charge Bearer"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__fee_currency_id
+msgid "Fee Currency"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__bank_fee
+msgid "Bank Fee"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__invoice_ids
+msgid "Supplier Bills"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__document_ids
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Supporting Documents"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_document__name
+msgid "Name"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_document__document_type
+msgid "Document Type"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_document__file_name
+msgid "File Name"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_document__file_data
+msgid "Document File"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_document__note
+msgid "Note"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__transfer_method__local
+msgid "Local Bank Transfer"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__transfer_method__swift
+msgid "SWIFT Transfer"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__transfer_method__other
+msgid "Other Transfer Method"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__charge_bearer__our
+msgid "OUR - Sender Pays"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__charge_bearer__sha
+msgid "SHA - Shared Charges"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__charge_bearer__ben
+msgid "BEN - Beneficiary Pays"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_document__document_type__bank
+msgid "Bank Execution Evidence"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_document__document_type__supplier
+msgid "Supplier Receipt Evidence"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_document__document_type__return
+msgid "Return Evidence"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_document__document_type__other
+msgid "Other Evidence"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Bank Transfer Details"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model,name:account_remittance_tracking.model_account_remittance_document
+msgid "Remittance Supporting Document"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.rule,name:account_remittance_tracking.remittance_document_company_rule
+msgid "Remittance document multi-company rule"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Enter non-negative bank fees with a fee currency."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "UETR must be a canonical version 4 UUID."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "A UETR is only valid for a SWIFT transfer."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Link only posted bills of the same supplier and company."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Closed remittance details are locked."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Supporting documents are read-only once added."
 msgstr ""

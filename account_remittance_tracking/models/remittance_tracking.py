@@ -503,7 +503,8 @@ class AccountRemittanceTracking(models.Model):
     @api.ondelete(at_uninstall=False)
     def _unlink_except_draft(self):
         if any(
-            rec.state != "draft" or rec.history_ids or rec.pending_state for rec in self
+            rec.state != "draft" or rec.history_ids or rec.pending_state or rec.document_ids
+            for rec in self
         ):
             raise UserError(
                 self.env._(

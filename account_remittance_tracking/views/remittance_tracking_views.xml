@@ -106,6 +106,43 @@
                         <field name="evidence_reference" />
                     </group>
                     <notebook>
+                        <page string="Bank Transfer Details" name="bank_details">
+                            <group readonly="pending_state or state in ('confirmed','cancelled','rejected','returned')">
+                                <group>
+                                    <field name="transfer_method" />
+                                    <field name="swift_reference" />
+                                    <field name="uetr" invisible="transfer_method != 'swift'" />
+                                    <field name="charge_bearer" />
+                                </group>
+                                <group>
+                                    <field name="fee_currency_id" />
+                                    <field name="bank_fee" />
+                                </group>
+                            </group>
+                            <field name="invoice_ids" widget="many2many_tags"
+                                readonly="pending_state or state in ('confirmed','cancelled','rejected','returned')"
+                                options="{'no_create': True}" />
+                        </page>
+                        <page string="Supporting Documents" name="documents">
+                            <field name="document_ids" readonly="pending_state">
+                                <list edit="0" delete="0">
+                                    <field name="name" />
+                                    <field name="document_type" />
+                                    <field name="file_name" />
+                                    <field name="create_uid" />
+                                    <field name="create_date" />
+                                </list>
+                                <form>
+                                    <group>
+                                        <field name="name" />
+                                        <field name="document_type" />
+                                        <field name="file_name" invisible="1" />
+                                        <field name="file_data" filename="file_name" />
+                                        <field name="note" />
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
                         <page string="Status History" name="history">
                             <field name="history_ids" readonly="1">
                                 <list create="0" edit="0" delete="0">
@@ -134,6 +171,8 @@
                 <field name="name" />
                 <field name="partner_id" />
                 <field name="bank_reference" />
+                <field name="swift_reference" />
+                <field name="uetr" />
                 <field name="journal_id" />
                 <field name="payment_id" />
                 <filter

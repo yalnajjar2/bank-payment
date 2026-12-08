@@ -17,6 +17,7 @@ msgstr "المرجع"
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__company_id
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_history__company_id
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_document__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -93,6 +94,7 @@ msgstr "ملاحظة آخر تغيير للحالة"
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_transition__remittance_id
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_history__remittance_id
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_document__remittance_id
 msgid "Remittance"
 msgstr "الحوالة"
 
@@ -536,6 +538,7 @@ msgstr "تتطلب هذه الحالة اعتمادًا مستقلًا."
 
 #. module: account_remittance_tracking
 #: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
 msgid "Resolve the pending approval before editing."
 msgstr "يجب البت في طلب الاعتماد المعلق قبل التعديل."
 
@@ -563,3 +566,164 @@ msgstr "لا يمكنك اعتماد الطلب الذي قدمته بنفسك."
 #: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
 msgid "Independent approval declined."
 msgstr "تم رفض طلب الاعتماد المستقل."
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__transfer_method
+msgid "Transfer Method"
+msgstr "طريقة الحوالة"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__swift_reference
+msgid "SWIFT Reference"
+msgstr "مرجع سويفت"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__uetr
+msgid "UETR"
+msgstr "المرجع الفريد لتتبع الحوالة (UETR)"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__charge_bearer
+msgid "Charge Bearer"
+msgstr "الطرف المتحمل للرسوم"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__fee_currency_id
+msgid "Fee Currency"
+msgstr "عملة الرسوم"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__bank_fee
+msgid "Bank Fee"
+msgstr "العمولة البنكية"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__invoice_ids
+msgid "Supplier Bills"
+msgstr "فواتير المورد"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__document_ids
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Supporting Documents"
+msgstr "المستندات المؤيدة"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_document__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_document__document_type
+msgid "Document Type"
+msgstr "نوع المستند"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_document__file_name
+msgid "File Name"
+msgstr "اسم الملف"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_document__file_data
+msgid "Document File"
+msgstr "ملف المستند"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_document__note
+msgid "Note"
+msgstr "ملاحظات"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__transfer_method__local
+msgid "Local Bank Transfer"
+msgstr "حوالة بنكية محلية"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__transfer_method__swift
+msgid "SWIFT Transfer"
+msgstr "حوالة عبر سويفت"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__transfer_method__other
+msgid "Other Transfer Method"
+msgstr "طريقة حوالة أخرى"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__charge_bearer__our
+msgid "OUR - Sender Pays"
+msgstr "OUR — المرسل يتحمل الرسوم"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__charge_bearer__sha
+msgid "SHA - Shared Charges"
+msgstr "SHA — رسوم مشتركة"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__charge_bearer__ben
+msgid "BEN - Beneficiary Pays"
+msgstr "BEN — المستفيد يتحمل الرسوم"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_document__document_type__bank
+msgid "Bank Execution Evidence"
+msgstr "إثبات تنفيذ البنك"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_document__document_type__supplier
+msgid "Supplier Receipt Evidence"
+msgstr "إثبات استلام المورد"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_document__document_type__return
+msgid "Return Evidence"
+msgstr "إثبات الارتجاع"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_document__document_type__other
+msgid "Other Evidence"
+msgstr "إثبات آخر"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Bank Transfer Details"
+msgstr "بيانات الحوالة البنكية"
+
+#. module: account_remittance_tracking
+#: model:ir.model,name:account_remittance_tracking.model_account_remittance_document
+msgid "Remittance Supporting Document"
+msgstr "مستند مؤيد للحوالة"
+
+#. module: account_remittance_tracking
+#: model:ir.rule,name:account_remittance_tracking.remittance_document_company_rule
+msgid "Remittance document multi-company rule"
+msgstr "قاعدة مستندات الحوالات متعددة الشركات"
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Enter non-negative bank fees with a fee currency."
+msgstr "أدخل رسومًا بنكية غير سالبة مع تحديد عملة الرسوم."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "UETR must be a canonical version 4 UUID."
+msgstr "يجب أن يكون مرجع UETR بصيغة UUID الإصدار الرابع القياسية."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "A UETR is only valid for a SWIFT transfer."
+msgstr "يُستخدم مرجع UETR للحوالات عبر سويفت فقط."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Link only posted bills of the same supplier and company."
+msgstr "اربط الفواتير المرحلة للمورد والشركة نفسيهما فقط."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Closed remittance details are locked."
+msgstr "بيانات الحوالة المغلقة محمية من التعديل."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Supporting documents are read-only once added."
+msgstr "المستندات المؤيدة للقراءة فقط بعد إضافتها."

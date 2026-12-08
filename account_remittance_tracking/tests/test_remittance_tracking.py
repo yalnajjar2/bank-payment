@@ -205,3 +205,33 @@ class TestRemittanceTracking(TransactionCase):
         self.assertFalse(rec.pending_state)
         self.assertEqual(rec.history_ids[0].requested_by, self.env.user)
         self.assertEqual(rec.history_ids[0].changed_by, self.approver)
+
+    def test_international_transfer_details(self):
+        rec = self._create(
+            transfer_method="swift",
+            uetr="8e9a236c-997d-41a2-823c-9d70bf2c6040",
+            charge_bearer="sha",
+            bank_fee=15,
+        )
+        self.assertEqual(rec.bank_fee, 15)
+        with self.assertRaises(ValidationError), self.env.cr.savepoint():
+            rec.write({"uetr": "invalid"})
+        with self.assertRaises(ValidationError), self.env.cr.savepoint():
+            rec.write({"bank_fee": -1})
+
+    def test_document_is_readonly(self):
+        rec = self._create()
+        doc = self.env["account.remittance.document"].create(
+            {
+                "remittance_id": rec.id,
+                "name": "Bank proof",
+                "file_name": "proof.txt",
+                "file_data": "dGVzdA==",
+            }
+        )
+        with self.assertRaises(UserError):
+            doc.write({"name": "Changed"})
+        with self.assertRaises(UserError):
+            doc.unlink()
+        with self.assertRaises(UserError):
+            rec.unlink()
