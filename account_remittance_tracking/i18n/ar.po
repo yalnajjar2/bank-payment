@@ -1,0 +1,329 @@
+# Translation of Odoo Server.
+# Arabic remittance tracking catalog.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo 19.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__name
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__partner_id
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+msgid "Supplier"
+msgstr "المورد"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__currency_id
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+msgid "Currency"
+msgstr "العملة"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__amount
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__journal_id
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+msgid "Sending Bank Journal"
+msgstr "دفتر يومية البنك المصدر"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__payment_id
+msgid "Linked Payment"
+msgstr "الدفعة المرتبطة"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__payment_reference_snapshot
+msgid "Original Payment Reference"
+msgstr "مرجع الدفعة الأصلي"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__payment_order_id
+msgid "Payment Order"
+msgstr "أمر دفع"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__payment_state
+msgid "Accounting Payment Status"
+msgstr "حالة الدفع المحاسبية"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__bank_reference
+msgid "Bank Reference"
+msgstr "المرجع البنكي"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__state
+msgid "Remittance Status"
+msgstr "حالة الحوالة"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__last_transition_at
+msgid "Last Status Change"
+msgstr "آخر تغيير للحالة"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__last_transition_by
+msgid "Changed By"
+msgstr "غيّرها"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__transition_note
+msgid "Last Status Note"
+msgstr "ملاحظة آخر تغيير للحالة"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_transition__remittance_id
+msgid "Remittance"
+msgstr "الحوالة"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_transition__state
+msgid "New Status"
+msgstr "الحالة الجديدة"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_transition__note
+msgid "Reason / Evidence"
+msgstr "السبب / الإثبات"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__state__draft
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__state__bank_draft
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__bank_draft
+msgid "Draft at Sending Bank"
+msgstr "مسودة لدى البنك المصدر"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__state__submitted
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__submitted
+msgid "Submitted to Bank"
+msgstr "مرسلة إلى البنك"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__state__processing
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__processing
+msgid "Bank Processing"
+msgstr "قيد المعالجة البنكية"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__state__awaiting_supplier
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__awaiting_supplier
+msgid "Awaiting Supplier Confirmation"
+msgstr "في انتظار تأكيد المورد"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__state__confirmed
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__confirmed
+msgid "Confirmed by Supplier"
+msgstr "مؤكدة من المورد"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__state__on_hold
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__on_hold
+msgid "On Hold"
+msgstr "معلقة"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__state__rejected
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__rejected
+msgid "Rejected"
+msgstr "مرفوضة"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__state__cancelled
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__cancelled
+msgid "Cancelled"
+msgstr "ملغاة"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__state__returned
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__returned
+msgid "Returned"
+msgstr "مرتجعة"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+#: model:ir.model,name:account_remittance_tracking.model_account_remittance_tracking
+#: model:ir.sequence,name:account_remittance_tracking.seq_remittance_tracking
+msgid "Bank Remittance"
+msgstr "حوالة بنكية"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Change Status"
+msgstr "تغيير الحالة"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Remittance Details"
+msgstr "بيانات الحوالة"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Accounting Link"
+msgstr "الربط المحاسبي"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Status Audit"
+msgstr "سجل الحالة"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+msgid "Pending Remittances"
+msgstr "الحوالات قيد المتابعة"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+msgid "Confirmed"
+msgstr "مؤكدة"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+msgid "Exceptions"
+msgstr "الحالات الاستثنائية"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+msgid "Status"
+msgstr "الحالة"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_transition_form
+#: model:ir.model,name:account_remittance_tracking.model_account_remittance_transition
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#, python-format
+msgid "Change Remittance Status"
+msgstr "تغيير حالة الحوالة"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_transition_form
+msgid "Record the bank or supplier evidence and reason."
+msgstr "دوّن إثبات البنك أو المورد وسبب تغيير الحالة."
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_transition_form
+msgid "Apply"
+msgstr "تطبيق"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_transition_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: account_remittance_tracking
+#: model:ir.actions.act_window,name:account_remittance_tracking.action_remittance_tracking
+#: model:ir.ui.menu,name:account_remittance_tracking.menu_remittance_tracking
+msgid "Bank Remittance Tracking"
+msgstr "تتبع الحوالات البنكية"
+
+#. module: account_remittance_tracking
+#: model:ir.rule,name:account_remittance_tracking.remittance_company_rule
+msgid "Remittance multi-company rule"
+msgstr "قاعدة الحوالات متعددة الشركات"
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#, python-format
+msgid "A payment can only have one remittance tracking record."
+msgstr "لا يجوز ربط الدفعة بأكثر من سجل متابعة حوالة واحد."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#, python-format
+msgid "Remittance amount must be positive."
+msgstr "يجب أن يكون مبلغ الحوالة موجبًا."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#, python-format
+msgid "Select a bank journal."
+msgstr "اختر دفتر يومية بنكيًا."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#, python-format
+msgid "Linked payment must match the remittance details."
+msgstr "يجب أن تطابق الدفعة المرتبطة بيانات الحوالة."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#, python-format
+msgid "A new remittance must start in Draft."
+msgstr "يجب أن تبدأ الحوالة الجديدة في حالة المسودة."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#, python-format
+msgid "Audit fields cannot be changed manually."
+msgstr "لا يمكن تعديل حقول التدقيق يدويًا."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#, python-format
+msgid "Remittance details can only be changed in Draft."
+msgstr "لا يمكن تعديل بيانات الحوالة إلا في المسودة."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#, python-format
+msgid "Only payment managers can change remittance status."
+msgstr "يمكن لمسؤولي المدفوعات فقط تغيير حالة الحوالة."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#, python-format
+msgid "Save remittance details before changing status."
+msgstr "احفظ بيانات الحوالة قبل تغيير الحالة."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#, python-format
+msgid "A status change requires a note."
+msgstr "يتطلب تغيير الحالة تدوين ملاحظة."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#, python-format
+msgid "This status transition is not allowed."
+msgstr "الانتقال إلى هذه الحالة غير مسموح."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#, python-format
+msgid "Select a bank journal before processing."
+msgstr "اختر دفتر يومية بنكيًا قبل المعالجة."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#, python-format
+msgid "A status note requires a status change."
+msgstr "تتطلب ملاحظة الحالة تغيير الحالة."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#, python-format
+msgid "Only draft remittances can be deleted."
+msgstr "لا يمكن حذف إلا الحوالات في حالة المسودة."
+
