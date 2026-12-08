@@ -70,6 +70,11 @@ class AccountRemittanceTracking(models.Model):
                 ("followup_date", "<", today),
                 ("responsible_id", "!=", False),
                 ("responsible_id.active", "=", True),
+                (
+                    "activity_ids",
+                    "not any",
+                    [("activity_type_id", "=", activity_type.id)],
+                ),
             ],
             order="id",
             limit=200,
@@ -80,11 +85,16 @@ class AccountRemittanceTracking(models.Model):
 
     def _schedule_overdue_activity(self, activity_type):
         self.ensure_one()
+        self._lock_remittance()
+        if self.state in CLOSED_STATES or not self.followup_overdue:
+            return
         if self.activity_ids.filtered(
             lambda activity: activity.activity_type_id == activity_type
         ):
             return
         if self.company_id not in self.responsible_id.company_ids:
+            return
+        if not self.with_user(self.responsible_id).has_access("read"):
             return
         self.activity_schedule(
             activity_type_id=activity_type.id,

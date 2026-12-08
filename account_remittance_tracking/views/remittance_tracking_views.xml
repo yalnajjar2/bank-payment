@@ -324,6 +324,20 @@
             </pivot>
         </field>
     </record>
+    <record id="view_remittance_activity" model="ir.ui.view">
+        <field name="name">account.remittance.tracking.activity</field>
+        <field name="model">account.remittance.tracking</field>
+        <field name="arch" type="xml">
+            <activity string="Remittance Activities">
+                <templates>
+                    <div t-name="activity-box">
+                        <field name="name" />
+                        <field name="partner_id" />
+                    </div>
+                </templates>
+            </activity>
+        </field>
+    </record>
     <record id="view_remittance_graph" model="ir.ui.view">
         <field name="name">account.remittance.tracking.graph</field>
         <field name="model">account.remittance.tracking</field>

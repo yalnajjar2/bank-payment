@@ -250,8 +250,10 @@ class TestRemittanceTracking(TransactionCase):
         rec._schedule_overdue_activity(activity_type)
         rec._schedule_overdue_activity(activity_type)
         self.assertEqual(
-            len(rec.activity_ids.filtered(
-                lambda activity: activity.activity_type_id == activity_type
-            )),
+            len(
+                rec.activity_ids.filtered(
+                    lambda activity: activity.activity_type_id == activity_type
+                )
+            ),
             1,
         )

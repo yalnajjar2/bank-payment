@@ -817,3 +817,8 @@ msgstr "متابعة الحوالات المتأخرة"
 #: code:addons/account_remittance_tracking/models/remittance_aging.py:0
 msgid "Overdue remittance follow-up"
 msgstr "متابعة حوالة متأخرة"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_activity
+msgid "Remittance Activities"
+msgstr "أنشطة متابعة الحوالات"
