@@ -335,7 +335,8 @@ class AccountRemittanceTracking(models.Model):
             if held:
                 prior = held.from_state
                 allowed = {prior} | (
-                    TRANSITIONS.get(prior, set()) & {"rejected", "cancelled", "returned"}
+                    TRANSITIONS.get(prior, set())
+                    & {"rejected", "cancelled", "returned"}
                 )
             else:
                 # Legacy records have no reliable pre-hold stage.
