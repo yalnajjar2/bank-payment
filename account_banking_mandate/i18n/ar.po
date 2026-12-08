@@ -16,12 +16,12 @@ msgstr ""
 msgid ""
 "A Banking Mandate is a document signed by your customer that gives you the "
 "autorization to do one or several operations on his bank account."
-msgstr ""
+msgstr "التفويض البنكي وثيقة يوقعها العميل ليمنحك الإذن بإجراء عملية أو عدة عمليات على حسابه البنكي."
 
 #. module: account_banking_mandate
 #: model:ir.model.constraint,message:account_banking_mandate.constraint_account_banking_mandate_mandate_ref_company_uniq
 msgid "A Mandate with the same reference already exists for this company!"
-msgstr ""
+msgstr "يوجد بالفعل تفويض بنفس المرجع لهذه الشركة!"
 
 #. module: account_banking_mandate
 #: model:ir.model,name:account_banking_mandate.model_account_banking_mandate
@@ -66,7 +66,7 @@ msgstr "أيقونة نوع النشاط"
 #. module: account_banking_mandate
 #: model_terms:ir.ui.view,arch_db:account_banking_mandate.view_mandate_form
 msgid "Are you sure you want to cancel this mandate?"
-msgstr ""
+msgstr "هل أنت متأكد من إلغاء هذا التفويض؟"
 
 #. module: account_banking_mandate
 #: model:ir.model.fields,field_description:account_banking_mandate.field_account_banking_mandate__message_attachment_count
@@ -105,12 +105,12 @@ msgstr "التفويضات البنكية"
 msgid ""
 "Banking mandates represent an authorization that the bank account owner "
 "gives to a company for a specific operation."
-msgstr ""
+msgstr "تمثل التفويضات البنكية إذنًا يمنحه صاحب الحساب البنكي لشركة لإجراء عملية محددة."
 
 #. module: account_banking_mandate
 #: model:ir.model.fields.selection,name:account_banking_mandate.selection__account_banking_mandate__format__basic
 msgid "Basic Mandate"
-msgstr ""
+msgstr "تفويض أساسي"
 
 #. module: account_banking_mandate
 #: model_terms:ir.ui.view,arch_db:account_banking_mandate.view_mandate_form
@@ -129,18 +129,18 @@ msgstr "ملغاة"
 msgid ""
 "Cannot validate the mandate '%s' because it is not attached to a bank "
 "account."
-msgstr ""
+msgstr "لا يمكن اعتماد التفويض '%s' لعدم ارتباطه بحساب بنكي."
 
 #. module: account_banking_mandate
 #. odoo-python
 #: code:addons/account_banking_mandate/models/account_banking_mandate.py:0
 msgid "Cannot validate the mandate '%s' without a date of signature."
-msgstr ""
+msgstr "لا يمكن اعتماد التفويض '%s' دون تاريخ توقيع."
 
 #. module: account_banking_mandate
 #: model_terms:ir.actions.act_window,help:account_banking_mandate.mandate_action
 msgid "Click to create a new Banking Mandate."
-msgstr ""
+msgstr "انقر لإنشاء تفويض بنكي جديد."
 
 #. module: account_banking_mandate
 #: model:ir.model.fields,field_description:account_banking_mandate.field_account_banking_mandate__company_id
@@ -165,12 +165,12 @@ msgstr "تاريخ الإنشاء"
 #. module: account_banking_mandate
 #: model:ir.model.fields,field_description:account_banking_mandate.field_account_banking_mandate__signature_date
 msgid "Date of Signature of the Mandate"
-msgstr ""
+msgstr "تاريخ توقيع التفويض"
 
 #. module: account_banking_mandate
 #: model:ir.model.fields,field_description:account_banking_mandate.field_account_banking_mandate__last_debit_date
 msgid "Date of the Last Debit"
-msgstr ""
+msgstr "تاريخ آخر خصم"
 
 #. module: account_banking_mandate
 #: model:ir.model.fields,field_description:account_banking_mandate.field_account_bank_statement_line__mandate_id
@@ -184,7 +184,7 @@ msgstr "تفويض الخصم المباشر"
 #: model:ir.model.fields,field_description:account_banking_mandate.field_res_partner_bank__mandate_ids
 #: model_terms:ir.ui.view,arch_db:account_banking_mandate.mandate_partner_bank_form
 msgid "Direct Debit Mandates"
-msgstr ""
+msgstr "تفويضات الخصم المباشر"
 
 #. module: account_banking_mandate
 #: model:ir.model.fields,field_description:account_banking_mandate.field_account_banking_mandate__display_name
@@ -215,7 +215,7 @@ msgstr "منتهي الصلاحية"
 #: model:ir.model.fields,field_description:account_banking_mandate.field_res_partner__valid_mandate_id
 #: model:ir.model.fields,field_description:account_banking_mandate.field_res_users__valid_mandate_id
 msgid "First Valid Mandate"
-msgstr ""
+msgstr "أول تفويض سارٍ"
 
 #. module: account_banking_mandate
 #: model:ir.model.fields,field_description:account_banking_mandate.field_account_banking_mandate__message_follower_ids
@@ -230,18 +230,18 @@ msgstr "المتابعون (الشركاء)"
 #. module: account_banking_mandate
 #: model:ir.model.fields,help:account_banking_mandate.field_account_banking_mandate__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
-msgstr ""
+msgstr "أيقونة Font Awesome مثل fa-tasks"
 
 #. module: account_banking_mandate
 #: model_terms:ir.ui.view,arch_db:account_banking_mandate.view_mandate_form
 #: model_terms:ir.ui.view,arch_db:account_banking_mandate.view_mandate_tree
 msgid "Format"
-msgstr ""
+msgstr "الصيغة"
 
 #. module: account_banking_mandate
 #: model:ir.model.fields.selection,name:account_banking_mandate.selection__account_banking_mandate__type__generic
 msgid "Generic Mandate"
-msgstr ""
+msgstr "تفويض عام"
 
 #. module: account_banking_mandate
 #: model:ir.model.fields,field_description:account_banking_mandate.field_account_banking_mandate__has_message
@@ -268,7 +268,7 @@ msgstr "الأيقونة"
 #. module: account_banking_mandate
 #: model:ir.model.fields,help:account_banking_mandate.field_account_banking_mandate__activity_exception_icon
 msgid "Icon to indicate an exception activity."
-msgstr ""
+msgstr "أيقونة للإشارة إلى نشاط استثنائي."
 
 #. module: account_banking_mandate
 #: model:ir.model.fields,help:account_banking_mandate.field_account_banking_mandate__message_needaction
@@ -327,24 +327,24 @@ msgstr "التفويض مطلوب"
 #. odoo-python
 #: code:addons/account_banking_mandate/models/account_banking_mandate.py:0
 msgid "Mandate should be in cancel state."
-msgstr ""
+msgstr "يجب أن يكون التفويض في حالة الإلغاء."
 
 #. module: account_banking_mandate
 #. odoo-python
 #: code:addons/account_banking_mandate/models/account_banking_mandate.py:0
 msgid "Mandate should be in draft or valid state."
-msgstr ""
+msgstr "يجب أن يكون التفويض مسودة أو ساريًا."
 
 #. module: account_banking_mandate
 #. odoo-python
 #: code:addons/account_banking_mandate/models/account_banking_mandate.py:0
 msgid "Mandate should be in draft state."
-msgstr ""
+msgstr "يجب أن يكون التفويض في حالة المسودة."
 
 #. module: account_banking_mandate
 #: model_terms:ir.ui.view,arch_db:account_banking_mandate.partner_view_buttons
 msgid "Mandate(s)"
-msgstr ""
+msgstr "التفويضات"
 
 #. module: account_banking_mandate
 #: model_terms:ir.ui.view,arch_db:account_banking_mandate.mandate_partner_bank_tree
@@ -365,7 +365,7 @@ msgstr "الرسائل"
 #. odoo-python
 #: code:addons/account_banking_mandate/models/account_payment_line.py:0
 msgid "Missing Mandate on payment line %s"
-msgstr ""
+msgstr "التفويض مفقود في بند الدفع %s"
 
 #. module: account_banking_mandate
 #: model:ir.model.fields,field_description:account_banking_mandate.field_account_banking_mandate__my_activity_date_deadline
@@ -396,7 +396,7 @@ msgstr "عدد الإجراءات"
 #: model:ir.model.fields,field_description:account_banking_mandate.field_res_partner__mandate_count
 #: model:ir.model.fields,field_description:account_banking_mandate.field_res_users__mandate_count
 msgid "Number of Mandates"
-msgstr ""
+msgstr "عدد التفويضات"
 
 #. module: account_banking_mandate
 #: model:ir.model.fields,field_description:account_banking_mandate.field_account_banking_mandate__message_has_error_counter
@@ -418,7 +418,7 @@ msgstr "عدد الرسائل التي تعذر تسليمها"
 msgid ""
 "Only valid mandates can be used in a payment line. A cancelled mandate is a "
 "mandate that has been cancelled by the customer."
-msgstr ""
+msgstr "لا يمكن استخدام إلا التفويضات السارية في بند الدفع. التفويض الملغى هو التفويض الذي ألغاه العميل."
 
 #. module: account_banking_mandate
 #: model:ir.model.fields,field_description:account_banking_mandate.field_account_banking_mandate__partner_id
@@ -429,7 +429,7 @@ msgstr "الشريك"
 #. module: account_banking_mandate
 #: model:ir.model.fields,field_description:account_banking_mandate.field_account_banking_mandate__payment_line_ids_count
 msgid "Payment Line Ids Count"
-msgstr ""
+msgstr "عدد بنود الدفع"
 
 #. module: account_banking_mandate
 #: model:ir.model,name:account_banking_mandate.model_account_payment_line
@@ -461,12 +461,12 @@ msgstr "المرجع"
 #. module: account_banking_mandate
 #: model_terms:ir.ui.view,arch_db:account_banking_mandate.view_mandate_search
 msgid "Reference or Partner"
-msgstr ""
+msgstr "المرجع أو الشريك"
 
 #. module: account_banking_mandate
 #: model:ir.model.fields,field_description:account_banking_mandate.field_account_banking_mandate__payment_line_ids
 msgid "Related Payment Lines"
-msgstr ""
+msgstr "بنود الدفع المرتبطة"
 
 #. module: account_banking_mandate
 #: model:ir.model.fields,field_description:account_banking_mandate.field_account_banking_mandate__activity_user_id
@@ -476,18 +476,18 @@ msgstr "المستخدم المسؤول"
 #. module: account_banking_mandate
 #: model:ir.model.fields,field_description:account_banking_mandate.field_account_banking_mandate__scan
 msgid "Scan of the Mandate"
-msgstr ""
+msgstr "نسخة ممسوحة من التفويض"
 
 #. module: account_banking_mandate
 #: model_terms:ir.ui.view,arch_db:account_banking_mandate.view_mandate_search
 msgid "Search Banking Mandates"
-msgstr ""
+msgstr "البحث في التفويضات البنكية"
 
 #. module: account_banking_mandate
 #: model_terms:ir.ui.view,arch_db:account_banking_mandate.view_mandate_search
 #: model_terms:ir.ui.view,arch_db:account_banking_mandate.view_mandate_tree
 msgid "Signature Date"
-msgstr ""
+msgstr "تاريخ التوقيع"
 
 #. module: account_banking_mandate
 #: model_terms:ir.ui.view,arch_db:account_banking_mandate.view_mandate_search
@@ -506,13 +506,13 @@ msgid ""
 "Overdue: Due date is already passed\n"
 "Today: Activity date is today\n"
 "Planned: Future activities."
-msgstr ""
+msgstr "الحالة وفق الأنشطة\nمتأخر: انقضى تاريخ الاستحقاق\nاليوم: تاريخ النشاط اليوم\nمخطط: أنشطة مستقبلية."
 
 #. module: account_banking_mandate
 #. odoo-python
 #: code:addons/account_banking_mandate/models/account_banking_mandate.py:0
 msgid "The date of signature of mandate '%s' is in the future!"
-msgstr ""
+msgstr "تاريخ توقيع التفويض '%s' يقع في المستقبل!"
 
 #. module: account_banking_mandate
 #. odoo-python
@@ -520,7 +520,7 @@ msgstr ""
 msgid ""
 "The mandate '%s' can't have a date of last debit before the date of "
 "signature."
-msgstr ""
+msgstr "لا يجوز أن يسبق تاريخ آخر خصم للتفويض '%s' تاريخ توقيعه."
 
 #. module: account_banking_mandate
 #. odoo-python
@@ -528,7 +528,7 @@ msgstr ""
 msgid ""
 "The payment line number %(line_number)s has a different company than that of"
 " the linked mandate %(mandate)s."
-msgstr ""
+msgstr "شركة بند الدفع رقم %(line_number)s تختلف عن شركة التفويض المرتبط %(mandate)s."
 
 #. module: account_banking_mandate
 #. odoo-python
@@ -538,7 +538,7 @@ msgid ""
 "'%(line_bank_account)s' which is not attached to the mandate "
 "'%(mandate_ref)s' (this mandate is attached to the bank account "
 "'%(mandate_bank_account)s')."
-msgstr ""
+msgstr "بند الدفع رقم %(line_number)s مرتبط بالحساب البنكي '%(line_bank_account)s' غير المرتبط بالتفويض '%(mandate_ref)s' (التفويض مرتبط بالحساب البنكي '%(mandate_bank_account)s')."
 
 #. module: account_banking_mandate
 #: model_terms:ir.ui.view,arch_db:account_banking_mandate.view_mandate_form
@@ -554,7 +554,7 @@ msgstr "نوع التفويض"
 #. module: account_banking_mandate
 #: model:ir.model.fields,help:account_banking_mandate.field_account_banking_mandate__activity_exception_decoration
 msgid "Type of the exception activity on record."
-msgstr ""
+msgstr "نوع النشاط الاستثنائي في السجل."
 
 #. module: account_banking_mandate
 #: model:ir.model.fields,field_description:account_banking_mandate.field_account_banking_mandate__unique_mandate_reference
@@ -589,14 +589,14 @@ msgstr "سجل التواصل عبر الموقع"
 msgid ""
 "You cannot change the company of Partner Bank %s, as there exists mandates "
 "referencing it that belong to another company."
-msgstr ""
+msgstr "لا يمكنك تغيير شركة الحساب البنكي للشريك %s، إذ توجد تفويضات مرتبطة به تخص شركة أخرى."
 
 #. module: account_banking_mandate
 #: model_terms:ir.ui.view,arch_db:account_banking_mandate.view_mandate_form
 msgid ""
 "You should set a mandate back to draft only if you cancelled it by mistake. "
 "Do you want to continue?"
-msgstr ""
+msgstr "لا تعد التفويض إلى المسودة إلا إذا ألغيته عن طريق الخطأ. هل تريد المتابعة؟"
 
 #. module: account_banking_mandate
 #. odoo-python

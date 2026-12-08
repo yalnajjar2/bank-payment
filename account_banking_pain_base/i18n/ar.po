@@ -197,7 +197,7 @@ msgid ""
 "only City (TwnNm) and Country (Ctry)- Hybrid: City/Country plus optional "
 "AdrLine lines (street/street2) and optional Post Code (PstCd) when "
 "available."
-msgstr ""
+msgstr "يتحكم في كيفية إنشاء كتلة <PstlAdr> لإصدار PAIN.001.001.09: الحد الأدنى: المدينة (TwnNm) والدولة (Ctry) فقط؛ المختلط: المدينة والدولة مع أسطر AdrLine اختيارية (الشارع/الشارع الثاني) والرمز البريدي (PstCd) عند توفره."
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__cvcf
@@ -242,7 +242,7 @@ msgid ""
 "Data for evaluation:\n"
 "\tcontext: %(eval_ctx)s\n"
 "\tfield path: %(field_value)s"
-msgstr ""
+msgstr "بيانات التقييم:\n\tالسياق: %(eval_ctx)s\n\tمسار الحقل: %(field_value)s"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__dcrd
@@ -355,7 +355,7 @@ msgid ""
 "the creditor. Borne by creditor : all transaction charges are to be borne by"
 " the creditor. Borne by debtor : all transaction charges are to be borne by "
 "the debtor."
-msgstr ""
+msgstr "وفق مستوى الخدمة: تطبق رسوم المعاملة وفق القواعد المتفق عليها في مستوى الخدمة أو النظام (يجب استخدام هذا الخيار في رسائل SEPA Core). مشتركة: يتحمل المدين الرسوم الخاصة به ويتحمل الدائن الرسوم الخاصة به. على الدائن: يتحمل الدائن جميع الرسوم. على المدين: يتحمل المدين جميع الرسوم."
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__frex
@@ -441,7 +441,7 @@ msgid ""
 "If active, Odoo will convert each accented character to the corresponding "
 "unaccented character, so that only ASCII characters are used in the "
 "generated PAIN file."
-msgstr ""
+msgstr "عند التفعيل يحول Odoo الأحرف ذات العلامات إلى الأحرف المناظرة دون العلامات، بحيث تستخدم أحرف ASCII فقط في ملف PAIN."
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,help:account_banking_pain_base.field_account_payment_line__category_purpose
@@ -449,7 +449,7 @@ msgstr ""
 msgid ""
 "If neither your bank nor your local regulations oblige you to set the "
 "category purpose, leave the field empty."
-msgstr ""
+msgstr "إذا لم يُلزمك البنك أو اللوائح المحلية بتحديد فئة غرض الدفع، فاترك الحقل فارغًا."
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,help:account_banking_pain_base.field_account_payment_order__batch_booking
@@ -457,7 +457,7 @@ msgid ""
 "If true, the bank statement will display only one debit line for all the "
 "wire transfers of the SEPA XML file ; if false, the bank statement will "
 "display one debit line per wire transfer of the SEPA XML file."
-msgstr ""
+msgstr "عند التفعيل يعرض كشف الحساب البنكي بند خصم واحدًا لجميع التحويلات في ملف SEPA XML؛ وإلا يعرض بند خصم لكل تحويل في الملف."
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__intx
@@ -593,7 +593,7 @@ msgstr "الحد الأدنى (المدينة والدولة فقط)"
 msgid ""
 "Missing 'Initiating Party Issuer' and/or 'Initiating Party Identifier' for "
 "the company '%(company)s'. Both fields must have a value."
-msgstr ""
+msgstr "جهة إصدار معرّف الطرف المبادر أو معرّف الطرف المبادر مفقودان للشركة '%(company)s'. يجب إدخال قيمة في كلا الحقلين."
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__msvc
@@ -667,7 +667,7 @@ msgstr "إصدار PAIN"
 msgid ""
 "PAIN format %(flavor)s requires City (TwnNm). Partner missing City: "
 "%(partner)s. Please set a City or choose an older PAIN format."
-msgstr ""
+msgstr "صيغة PAIN %(flavor)s تتطلب المدينة (TwnNm). المدينة مفقودة لدى الشريك %(partner)s. يرجى تحديد المدينة أو اختيار صيغة PAIN أقدم."
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,field_description:account_banking_pain_base.field_account_payment_method__sepa_pain09_address_mode
@@ -892,7 +892,7 @@ msgid ""
 "%(bic_list)s\n"
 "\n"
 "SEPA pattern: %(sepa_pattern)s"
-msgstr ""
+msgstr "رموز تعريف البنوك (BIC) التالية لا تطابق نمط SEPA:\n%(bic_list)s\n\nنمط SEPA: %(sepa_pattern)s"
 
 #. module: account_banking_pain_base
 #. odoo-python
@@ -902,7 +902,7 @@ msgid ""
 "Definition. The generated XML file and the full error have been written in "
 "the server logs. Here is the error, which may give you an idea on the cause "
 "of the problem : %(error)s"
-msgstr ""
+msgstr "ملف XML المُنشأ غير صالح وفق تعريف مخطط XML الرسمي. تم تسجيل الملف والخطأ الكامل في سجلات الخادم. الخطأ الذي قد يوضح سبب المشكلة: %(error)s"
 
 #. module: account_banking_pain_base
 #. odoo-python
@@ -925,7 +925,7 @@ msgid ""
 "This payment order is <b>not SEPA</b>. If it is not intented, check that all"
 " payment lines are in € and that all bank accounts are valid IBANs with a "
 "country prefix in the"
-msgstr ""
+msgstr "أمر الدفع هذا <b>غير متوافق مع SEPA</b>. إذا لم يكن ذلك مقصودًا، فتحقق من أن جميع بنود الدفع باليورو وأن جميع الحسابات البنكية تحمل أرقام IBAN صالحة برمز دولة ضمن"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,help:account_banking_pain_base.field_res_company__initiating_party_identifier
@@ -943,7 +943,7 @@ msgid ""
 "- Country code (2, optional)\n"
 "- Company idenfier (N, VAT)\n"
 "- Service suffix (N, issued by bank)"
-msgstr ""
+msgstr "يُستخدم كمعرّف الطرف المبادر في ملفات PAIN التي ينشئها Odoo. إذا لم يحدد، يُستخدم معرّف الطرف المبادر من الشركة.\nالصيغة الشائعة (13):\n- رمز الدولة (حرفان، اختياري)\n- معرّف الشركة (N، ضريبة القيمة المضافة)\n- لاحقة الخدمة (N، يصدرها البنك)"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,help:account_banking_pain_base.field_res_company__initiating_party_issuer
@@ -961,7 +961,7 @@ msgid ""
 "- Country code (2, optional)\n"
 "- Company idenfier (N, VAT)\n"
 "- Service suffix (N, issued by bank)"
-msgstr ""
+msgstr "يُستخدم كجهة إصدار معرّف الطرف المبادر في ملفات PAIN التي ينشئها Odoo. إذا لم يحدد، تُستخدم جهة الإصدار من الشركة.\nالصيغة الشائعة (13):\n- رمز الدولة (حرفان، اختياري)\n- معرّف الشركة (N، ضريبة القيمة المضافة)\n- لاحقة الخدمة (N، يصدرها البنك)"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,help:account_banking_pain_base.field_res_company__initiating_party_scheme
@@ -977,7 +977,7 @@ msgid ""
 "This will be used as the 'Initiating Party Scheme Name' in the PAIN files "
 "generated by Odoo. This value is determined by the financial institution "
 "that will process the file. If not defined, no scheme will be used.\n"
-msgstr ""
+msgstr "يُستخدم كاسم نظام تعريف الطرف المبادر في ملفات PAIN التي ينشئها Odoo. تحدد المؤسسة المالية التي تعالج الملف هذه القيمة. إذا لم تحدد، فلن يُستخدم أي نظام.\n"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__category_purpose__trad

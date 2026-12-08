@@ -16,7 +16,7 @@ msgstr ""
 msgid ""
 "'Mandate-%s-%s' % (object.unique_mandate_reference, object.partner_id and "
 "object.partner_id.name.replace(' ', '_') or '')"
-msgstr ""
+msgstr "'Mandate-%s-%s' % (object.unique_mandate_reference, object.partner_id and object.partner_id.name.replace(' ', '_') or '')"
 
 #. module: account_banking_sepa_direct_debit
 #: model:mail.template,body_html:account_banking_sepa_direct_debit.email_template_sepa_mandate
@@ -37,7 +37,7 @@ msgid ""
 "</p>\n"
 "            </div>\n"
 "        "
-msgstr ""
+msgstr "<div style=\"margin: 0px; padding: 0px;\">\n                <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n        مرحبًا،\n        <br/><br/>\n        تفويض الخصم المباشر SEPA الخاص بك لدى <t t-out=\"object.company_id.name or ''\" contenteditable=\"false\" data-oe-t-inline=\"true\">YourCompany</t> بانتظار التوقيع.\n        <br/><br/>\n        يرجى التواصل معنا إذا كانت لديك أي استفسارات.\n        <br/>\n\n    <t t-if=\"user.signature\" data-o-mail-quote-container=\"1\">\n                    <br/>\n                    <t t-out=\"user.signature or ''\" data-o-mail-quote=\"1\">--<br data-o-mail-quote=\"1\"/>Mitchell Admin</t>\n                </t>\n</p>\n            </div>\n        "
 
 #. module: account_banking_sepa_direct_debit
 #: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.sepa_direct_debit_mandate_document
@@ -151,7 +151,7 @@ msgid ""
 "ALL GAPS ARE MANDATORY. ONCE THIS MANDATE HAS BEEN SIGNED MUST BE SENT TO CREDITOR FOR STORAGE.\n"
 "                        NEVERTHELESS, THE BANK OF DEBTOR REQUIRES DEBTOR’S AUTHORIZATION BEFORE DEBITING B2B DIRECT DEBITS IN THE ACCOUNT.\n"
 "                        THE DEBTOR WILL BE ABLE TO MANAGE THE MENTIONED AUTHORIZATION THROUGH THE MEANS PROVIDED BY HIS BANK."
-msgstr ""
+msgstr "جميع الحقول إلزامية. بعد توقيع التفويض يجب إرساله إلى الدائن لحفظه.\nومع ذلك، يطلب بنك المدين إذن المدين قبل تنفيذ عمليات الخصم المباشر بين الشركات على الحساب.\nيمكن للمدين إدارة الإذن المذكور بالوسائل التي يوفرها بنكه."
 
 #. module: account_banking_sepa_direct_debit
 #: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.sepa_direct_debit_mandate_document
@@ -160,7 +160,7 @@ msgid ""
 "                        your bank under the terms and conditions of your agreement\n"
 "                        with your bank.\n"
 "                        A refund must be claimed within 8 weeks starting from the date on which your account was debited."
-msgstr ""
+msgstr "من حقوقك طلب استرداد المبلغ من بنكك وفق شروط وأحكام الاتفاق المبرم معه.\nيجب المطالبة بالاسترداد خلال ثمانية أسابيع من تاريخ الخصم من حسابك."
 
 #. module: account_banking_sepa_direct_debit
 #. odoo-python
@@ -168,7 +168,7 @@ msgstr ""
 msgid ""
 "As you changed the bank account attached to this mandate, the 'Sequence "
 "Type' has been set back to 'First'."
-msgstr ""
+msgstr "بما أنك غيّرت الحساب البنكي المرتبط بهذا التفويض، تمت إعادة نوع التسلسل إلى «أول»."
 
 #. module: account_banking_sepa_direct_debit
 #. odoo-python
@@ -177,7 +177,7 @@ msgid ""
 "Automatically switched from <b>First</b> to <b>Recurring</b> when the debit "
 "order <a href=# data-oe-model=account.payment.order data-oe-"
 "id=%(id)d>%(name)s</a> has been marked as uploaded."
-msgstr ""
+msgstr "تم التحويل تلقائيًا من <b>أول</b> إلى <b>متكرر</b> عند تعيين أمر الخصم <a href=# data-oe-model=account.payment.order data-oe-id=%(id)d>%(name)s</a> كمرفوع."
 
 #. module: account_banking_sepa_direct_debit
 #: model:ir.model.fields.selection,name:account_banking_sepa_direct_debit.selection__account_banking_mandate__scheme__core
@@ -225,7 +225,7 @@ msgid ""
 "- a 2-digits checkum\n"
 "- a 3-letters business code\n"
 "- a country-specific identifier"
-msgstr ""
+msgstr "أدخل معرّف الدائن المخصص لشركتك لتنفيذ الخصم المباشر SEPA. إذا لم يحدد، يُستخدم معرّف دائن SEPA من الشركة.\nيتكون المعرّف من:\n- رمز الدولة ISO (حرفان)\n- رقمَي تحقق\n- رمز نشاط تجاري من ثلاثة أحرف\n- معرّف خاص بالدولة"
 
 #. module: account_banking_sepa_direct_debit
 #: model:ir.model.fields,help:account_banking_sepa_direct_debit.field_res_company__sepa_creditor_identifier
@@ -236,7 +236,7 @@ msgid ""
 "- a 2-digits checkum\n"
 "- a 3-letters business code\n"
 "- a country-specific identifier"
-msgstr ""
+msgstr "أدخل معرّف الدائن المخصص لشركتك لتنفيذ الخصم المباشر SEPA. يتكون المعرّف من:\n- رمز الدولة ISO (حرفان)\n- رقمَي تحقق\n- رمز نشاط تجاري من ثلاثة أحرف\n- معرّف خاص بالدولة"
 
 #. module: account_banking_sepa_direct_debit
 #: model:ir.model.fields.selection,name:account_banking_sepa_direct_debit.selection__account_banking_mandate__scheme__b2b
@@ -340,7 +340,7 @@ msgid ""
 "Payment Type Code '%s' is not supported. The only Payment Type Code "
 "supported for SEPA Direct Debit are 'pain.008.001.02', 'pain.008.001.03' and"
 " 'pain.008.001.04'."
-msgstr ""
+msgstr "رمز نوع الدفع '%s' غير مدعوم. رموز نوع الدفع المدعومة للخصم المباشر SEPA هي فقط 'pain.008.001.02' و'pain.008.001.03' و'pain.008.001.04'."
 
 #. module: account_banking_sepa_direct_debit
 #: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.view_mandate_form
@@ -442,7 +442,7 @@ msgid ""
 "The SEPA Direct Debit mandate with reference %(mandate_ref)s for partner "
 "%(partner_name)s has type set to 'One-Off' but has a last debit date set to "
 "%(last_debit_date)s. Therefore, it cannot be used."
-msgstr ""
+msgstr "تفويض الخصم المباشر SEPA بالمرجع %(mandate_ref)s للشريك %(partner_name)s محدد لمرة واحدة، ولكن تاريخ آخر خصم هو %(last_debit_date)s؛ لذلك لا يمكن استخدامه."
 
 #. module: account_banking_sepa_direct_debit
 #. odoo-python
@@ -463,7 +463,7 @@ msgid ""
 "                        You are not entitled to a refund from your bank after your account has\n"
 "                        been debited, but you are entitled to request your bank\n"
 "                        not to debit your account up until the day on which the payment is due."
-msgstr ""
+msgstr "هذا التفويض مخصص للمعاملات بين الشركات فقط.\nلا يحق لك استرداد المبلغ من بنكك بعد الخصم من حسابك، ولكن يحق لك طلب عدم خصم المبلغ من حسابك حتى يوم استحقاق الدفع."
 
 #. module: account_banking_sepa_direct_debit
 #: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.sepa_direct_debit_mandate_document
@@ -515,4 +515,4 @@ msgstr "pain.008.003.02 (الخصم المباشر في ألمانيا)"
 msgid ""
 "to send instructions to your bank to debit your account and (B) your bank to\n"
 "                       debit your account in accordance with the instructions from"
-msgstr ""
+msgstr "بإرسال تعليمات إلى بنكك للخصم من حسابك، و(ب) تفويض بنكك بخصم المبلغ من حسابك وفق التعليمات الواردة من"

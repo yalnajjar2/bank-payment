@@ -149,7 +149,7 @@ msgid ""
 "transfer to suppliers), you should select 'Variable', which means that you "
 "will select the bank account on the payment order. If your company only has "
 "one bank account, you should always select 'Fixed'."
-msgstr ""
+msgstr "بالنسبة لأنماط الدفع المرتبطة دائمًا بالحساب البنكي نفسه لشركتك (مثل الحوالات الواردة من العملاء أو الخصم المباشر SEPA من الموردين)، اختر «ثابت». ولأنماط الدفع التي لا ترتبط دائمًا بالحساب نفسه (مثل الخصم المباشر SEPA من العملاء أو التحويل إلى الموردين)، اختر «متغير»، بحيث تختار الحساب البنكي عند إعداد أمر الدفع. إذا كان لشركتك حساب بنكي واحد، فاختر «ثابت» دائمًا."
 
 #. module: account_payment_mode
 #: model:ir.model.fields.selection,name:account_payment_mode.selection__account_payment_mode__show_bank_account__full
