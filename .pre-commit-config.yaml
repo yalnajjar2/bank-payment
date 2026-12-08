@@ -53,6 +53,8 @@ repos:
       # update the NOT INSTALLABLE ADDONS section above
       - id: oca-update-pre-commit-excluded-addons
       - id: oca-fix-manifest-website
+        # Keep the actual source URL of the fork-specific addon.
+        exclude: ^account_remittance_tracking/__manifest__\.py$
         args: ["https://github.com/OCA/bank-payment"]
       - id: oca-gen-addon-readme
         args:

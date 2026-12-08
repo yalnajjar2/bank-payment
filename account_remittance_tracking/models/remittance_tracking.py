@@ -87,7 +87,8 @@ class AccountRemittanceTracking(models.Model):
     payment_id = fields.Many2one(
         "account.payment",
         string="Linked Payment",
-        domain="[('payment_type', '=', 'outbound'), ('partner_type', '=', 'supplier'), ('company_id', '=', company_id)]",
+        domain="[('payment_type', '=', 'outbound'), "
+        "('partner_type', '=', 'supplier'), ('company_id', '=', company_id)]",
         check_company=True,
         ondelete="set null",
         tracking=True,
@@ -103,7 +104,7 @@ class AccountRemittanceTracking(models.Model):
     payment_state = fields.Selection(
         related="payment_id.state", string="Accounting Payment Status"
     )
-    bank_reference = fields.Char(string="Bank Reference", tracking=True, index=True)
+    bank_reference = fields.Char(tracking=True, index=True)
     followup_date = fields.Date(string="Next Follow-up Date", tracking=True, index=True)
     responsible_id = fields.Many2one(
         "res.users",
@@ -265,60 +266,13 @@ class AccountRemittanceTracking(models.Model):
             else:
                 vals["payment_reference_snapshot"] = False
         if "state" in vals:
-            self.check_access("write")
-            self.flush_recordset(["state"])
-            if self.ids:
-                self.env.cr.execute(
-                    "SELECT id FROM account_remittance_tracking WHERE id IN %s ORDER BY id FOR UPDATE",
-                    [tuple(self.ids)],
-                )
-                self.invalidate_recordset(["state", "bank_reference", "journal_id"])
-            if not self.env.user.has_group(
-                "account_payment_order.group_account_payment"
-            ):
-                raise UserError(
-                    self.env._("Only payment managers can change remittance status.")
-                )
             if core_fields.intersection(vals):
                 raise UserError(
                     self.env._("Save remittance details before changing status.")
                 )
-            note = (vals.get("transition_note") or "").strip()
-            if not note:
-                raise UserError(self.env._("A status change requires a note."))
-            previous = {rec.id: rec.state for rec in self}
-            evidence = (vals.get("evidence_reference") or "").strip()
-            for rec in self:
-                if vals["state"] not in TRANSITIONS.get(rec.state, set()):
-                    raise UserError(
-                        self.env._("This status transition is not allowed.")
-                    )
-                if vals["state"] not in {"draft", "cancelled"} and not rec.journal_id:
-                    raise UserError(
-                        self.env._("Select a bank journal before processing.")
-                    )
-                if (
-                    vals["state"] == "bank_executed"
-                    and not (
-                        vals.get("bank_reference", rec.bank_reference) or ""
-                    ).strip()
-                ):
-                    raise UserError(
-                        self.env._("Bank execution requires a bank reference.")
-                    )
-                if (
-                    vals["state"] in {"bank_executed", "confirmed", "returned"}
-                    and not evidence
-                ):
-                    raise UserError(
-                        self.env._("This status requires an evidence reference.")
-                    )
-            vals.update(
-                transition_note=note,
-                evidence_reference=evidence,
-                last_transition_at=fields.Datetime.now(),
-                last_transition_by=self.env.uid,
-            )
+            previous = self._prepare_status_change(vals)
+            note = vals["transition_note"]
+            evidence = vals["evidence_reference"]
         elif {"transition_note", "evidence_reference"}.intersection(vals):
             raise UserError(self.env._("A status note requires a status change."))
         result = super().write(vals)
@@ -339,6 +293,63 @@ class AccountRemittanceTracking(models.Model):
                 ]
             )
         return result
+
+    def _prepare_status_change(self, vals):
+        self.check_access("write")
+        if not self.env.user.has_group("account_payment_order.group_account_payment"):
+            raise UserError(
+                self.env._("Only payment managers can change remittance status.")
+            )
+        self.flush_recordset(["state", "bank_reference", "journal_id"])
+        if self.ids:
+            self.env.cr.execute(
+                "SELECT id FROM account_remittance_tracking "
+                "WHERE id IN %s ORDER BY id FOR UPDATE",
+                [tuple(self.ids)],
+            )
+            self.invalidate_recordset(["state", "bank_reference", "journal_id"])
+        note = (vals.get("transition_note") or "").strip()
+        if not note:
+            raise UserError(self.env._("A status change requires a note."))
+        previous = {rec.id: rec.state for rec in self}
+        evidence = (vals.get("evidence_reference") or "").strip()
+        for rec in self:
+            rec._validate_status_change(vals, evidence)
+        vals.update(
+            transition_note=note,
+            evidence_reference=evidence,
+            last_transition_at=fields.Datetime.now(),
+            last_transition_by=self.env.uid,
+        )
+        return previous
+
+    def _validate_status_change(self, vals, evidence):
+        self.ensure_one()
+        target = vals["state"]
+        allowed = TRANSITIONS.get(self.state, set())
+        if self.state == "on_hold":
+            held = self.env["account.remittance.history"].search(
+                [("remittance_id", "=", self.id), ("to_state", "=", "on_hold")],
+                limit=1,
+            )
+            if held:
+                prior = held.from_state
+                allowed = {prior} | (
+                    TRANSITIONS.get(prior, set()) & {"rejected", "cancelled", "returned"}
+                )
+            else:
+                # Legacy records have no reliable pre-hold stage.
+                allowed = {"bank_executed", "rejected", "cancelled", "returned"}
+        if target not in allowed:
+            raise UserError(self.env._("This status transition is not allowed."))
+        if target not in {"draft", "cancelled"} and not self.journal_id:
+            raise UserError(self.env._("Select a bank journal before processing."))
+        if target == "bank_executed" and not (
+            vals.get("bank_reference", self.bank_reference) or ""
+        ).strip():
+            raise UserError(self.env._("Bank execution requires a bank reference."))
+        if target in {"bank_executed", "confirmed", "returned"} and not evidence:
+            raise UserError(self.env._("This status requires an evidence reference."))
 
     @api.ondelete(at_uninstall=False)
     def _unlink_except_draft(self):
@@ -377,15 +388,15 @@ class AccountRemittanceHistory(models.Model):
     )
     from_state = fields.Selection(STATES, string="Previous Status", required=True)
     to_state = fields.Selection(STATES, string="New Status", required=True)
-    changed_at = fields.Datetime(string="Changed At", required=True)
+    changed_at = fields.Datetime(required=True)
     changed_by = fields.Many2one(
-        "res.users", string="Changed By", required=True, ondelete="restrict"
+        "res.users", required=True, ondelete="restrict"
     )
     note = fields.Text(string="Reason / Evidence", required=True)
-    evidence_reference = fields.Char(string="Evidence Reference")
-    bank_reference = fields.Char(string="Bank Reference")
+    evidence_reference = fields.Char()
+    bank_reference = fields.Char()
 
-    def write(self, vals):
+    def write(self, vals):  # pylint: disable=method-required-super
         raise UserError(self.env._("Status history is read-only."))
 
     @api.ondelete(at_uninstall=False)

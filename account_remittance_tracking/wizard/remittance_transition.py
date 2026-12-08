@@ -13,7 +13,7 @@ class AccountRemittanceTransition(models.TransientModel):
     )
     state = fields.Selection(STATES, string="New Status", required=True)
     note = fields.Text(string="Reason / Evidence", required=True)
-    evidence_reference = fields.Char(string="Evidence Reference")
+    evidence_reference = fields.Char()
 
     def action_apply(self):
         self.ensure_one()

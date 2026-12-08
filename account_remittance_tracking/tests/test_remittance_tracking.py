@@ -64,6 +64,7 @@ class TestRemittanceTracking(TransactionCase):
             "bank_draft",
             "submitted",
             "on_hold",
+            "submitted",
             "processing",
             "bank_executed",
             "awaiting_supplier",
@@ -150,3 +151,13 @@ class TestRemittanceTracking(TransactionCase):
         self._change(rec, "submitted")
         with self.assertRaises(UserError):
             self._change(rec, "awaiting_supplier")
+
+    def test_hold_cannot_skip_execution(self):
+        rec = self._create()
+        self._change(rec, "bank_draft")
+        self._change(rec, "submitted")
+        self._change(rec, "on_hold")
+        with self.assertRaises(UserError):
+            self._change(rec, "awaiting_supplier")
+        self._change(rec, "submitted")
+        self.assertEqual(rec.state, "submitted")

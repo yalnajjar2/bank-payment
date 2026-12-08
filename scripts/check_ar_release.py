@@ -3,6 +3,7 @@
 
 import ast
 import csv
+import logging
 import pathlib
 import xml.etree.ElementTree as ET
 
@@ -27,4 +28,5 @@ for module in modules:
             rows = list(csv.reader(stream))
         if rows:
             assert all(len(row) == len(rows[0]) for row in rows), source
-print(f"Static source checks passed: {len(modules)} addons.")
+logging.basicConfig(level=logging.INFO)
+logging.info("Static source checks passed: %s addons.", len(modules))

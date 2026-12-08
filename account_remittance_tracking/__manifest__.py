@@ -1,7 +1,9 @@
+# This fork-specific addon is not an official OCA contribution.
+# pylint: disable=manifest-required-author
 {
     "name": "Bank Remittance Tracking",
     "summary": "Track outbound remittances independently of accounting status",
-    "version": "19.0.1.1.0",
+    "version": "19.0.1.2.0",
     "category": "Accounting/Accounting",
     "license": "AGPL-3",
     "author": "Community contributors",
