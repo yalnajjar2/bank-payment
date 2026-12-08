@@ -8,6 +8,7 @@
                 <group>
                     <field name="remittance_id"/>
                     <field name="state"/>
+                    <field name="evidence_reference" required="state in ('bank_executed', 'confirmed', 'returned')"/>
                     <field name="note" placeholder="Record the bank or supplier evidence and reason."/>
                 </group>
                 <footer>

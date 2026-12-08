@@ -7,6 +7,7 @@ STATES = [
     ("bank_draft", "Draft at Sending Bank"),
     ("submitted", "Submitted to Bank"),
     ("processing", "Bank Processing"),
+    ("bank_executed", "Executed by Bank"),
     ("awaiting_supplier", "Awaiting Supplier Confirmation"),
     ("confirmed", "Confirmed by Supplier"),
     ("on_hold", "On Hold"),
@@ -18,10 +19,11 @@ STATES = [
 TRANSITIONS = {
     "draft": {"bank_draft", "cancelled"},
     "bank_draft": {"submitted", "draft", "on_hold", "cancelled"},
-    "submitted": {"processing", "awaiting_supplier", "on_hold", "rejected", "returned", "cancelled"},
-    "processing": {"awaiting_supplier", "on_hold", "rejected", "returned", "cancelled"},
+    "submitted": {"processing", "bank_executed", "awaiting_supplier", "on_hold", "rejected", "returned", "cancelled"},
+    "processing": {"bank_executed", "awaiting_supplier", "on_hold", "rejected", "returned", "cancelled"},
+    "bank_executed": {"awaiting_supplier", "on_hold", "returned"},
     "awaiting_supplier": {"confirmed", "on_hold", "returned"},
-    "on_hold": {"bank_draft", "submitted", "processing", "awaiting_supplier", "rejected", "returned", "cancelled"},
+    "on_hold": {"bank_draft", "submitted", "processing", "bank_executed", "awaiting_supplier", "rejected", "returned", "cancelled"},
     "confirmed": {"returned"},
     "rejected": set(),
     "cancelled": set(),
@@ -56,8 +58,17 @@ class AccountRemittanceTracking(models.Model):
     payment_order_id = fields.Many2one(related="payment_id.payment_order_id", string="Payment Order")
     payment_state = fields.Selection(related="payment_id.state", string="Accounting Payment Status")
     bank_reference = fields.Char(string="Bank Reference", tracking=True, index=True)
+    followup_date = fields.Date(string="Next Follow-up Date", tracking=True, index=True)
+    responsible_id = fields.Many2one(
+        "res.users", string="Responsible Officer", default=lambda self: self.env.user,
+        tracking=True, index=True,
+    )
+    evidence_reference = fields.Char(string="Latest Evidence Reference", readonly=True, copy=False)
+    history_ids = fields.One2many(
+        "account.remittance.history", "remittance_id", string="Status History", readonly=True,
+    )
     state = fields.Selection(STATES, string="Remittance Status", required=True,
-                             default="draft", readonly=True, tracking=True, copy=False, index=True)
+                             default="draft", readonly=True, tracking=True, copy=False, index=True, group_expand=True)
     last_transition_at = fields.Datetime(string="Last Status Change", readonly=True,
                                          default=fields.Datetime.now, copy=False)
     last_transition_by = fields.Many2one("res.users", string="Changed By", readonly=True,
@@ -120,6 +131,7 @@ class AccountRemittanceTracking(models.Model):
                 last_transition_at=fields.Datetime.now(),
                 last_transition_by=self.env.uid,
                 transition_note=False,
+                evidence_reference=False,
             )
         return super().create(vals_list)
 
@@ -143,6 +155,11 @@ class AccountRemittanceTracking(models.Model):
             else:
                 vals["payment_reference_snapshot"] = False
         if "state" in vals:
+            self.check_access("write")
+            self.flush_recordset(["state"])
+            if self.ids:
+                self.env.cr.execute("SELECT id FROM account_remittance_tracking WHERE id IN %s ORDER BY id FOR UPDATE", [tuple(self.ids)])
+                self.invalidate_recordset(["state", "bank_reference", "journal_id"])
             if not self.env.user.has_group("account_payment_order.group_account_payment"):
                 raise UserError(self.env._("Only payment managers can change remittance status."))
             if core_fields.intersection(vals):
@@ -150,21 +167,42 @@ class AccountRemittanceTracking(models.Model):
             note = (vals.get("transition_note") or "").strip()
             if not note:
                 raise UserError(self.env._("A status change requires a note."))
+            previous = {rec.id: rec.state for rec in self}
+            evidence = (vals.get("evidence_reference") or "").strip()
             for rec in self:
                 if vals["state"] not in TRANSITIONS.get(rec.state, set()):
                     raise UserError(self.env._("This status transition is not allowed."))
                 if vals["state"] not in {"draft", "cancelled"} and not rec.journal_id:
                     raise UserError(self.env._("Select a bank journal before processing."))
-            vals.update(transition_note=note, last_transition_at=fields.Datetime.now(),
-                        last_transition_by=self.env.uid)
-        elif "transition_note" in vals:
+                if vals["state"] == "bank_executed" and not (vals.get("bank_reference", rec.bank_reference) or "").strip():
+                    raise UserError(self.env._("Bank execution requires a bank reference."))
+                if vals["state"] in {"bank_executed", "confirmed", "returned"} and not evidence:
+                    raise UserError(self.env._("This status requires an evidence reference."))
+            vals.update(transition_note=note, evidence_reference=evidence,
+                        last_transition_at=fields.Datetime.now(), last_transition_by=self.env.uid)
+        elif {"transition_note", "evidence_reference"}.intersection(vals):
             raise UserError(self.env._("A status note requires a status change."))
-        return super().write(vals)
+        result = super().write(vals)
+        if "state" in vals:
+            self.env["account.remittance.history"].sudo().create([
+                {
+                    "remittance_id": rec.id,
+                    "from_state": previous[rec.id],
+                    "to_state": rec.state,
+                    "changed_at": rec.last_transition_at,
+                    "changed_by": self.env.uid,
+                    "note": note,
+                    "evidence_reference": evidence,
+                    "bank_reference": rec.bank_reference,
+                }
+                for rec in self
+            ])
+        return result
 
     @api.ondelete(at_uninstall=False)
     def _unlink_except_draft(self):
-        if any(rec.state != "draft" for rec in self):
-            raise UserError(self.env._("Only draft remittances can be deleted."))
+        if any(rec.state != "draft" or rec.history_ids for rec in self):
+            raise UserError(self.env._("Only draft remittances without status history can be deleted."))
 
     def action_change_status(self):
         self.ensure_one()
@@ -176,3 +214,28 @@ class AccountRemittanceTracking(models.Model):
             "target": "new",
             "context": {"default_remittance_id": self.id},
         }
+
+
+class AccountRemittanceHistory(models.Model):
+    _name = "account.remittance.history"
+    _description = "Remittance Status History"
+    _order = "changed_at desc, id desc"
+
+    remittance_id = fields.Many2one(
+        "account.remittance.tracking", required=True, ondelete="cascade", index=True,
+    )
+    company_id = fields.Many2one(related="remittance_id.company_id", store=True, index=True)
+    from_state = fields.Selection(STATES, string="Previous Status", required=True)
+    to_state = fields.Selection(STATES, string="New Status", required=True)
+    changed_at = fields.Datetime(string="Changed At", required=True)
+    changed_by = fields.Many2one("res.users", string="Changed By", required=True, ondelete="restrict")
+    note = fields.Text(string="Reason / Evidence", required=True)
+    evidence_reference = fields.Char(string="Evidence Reference")
+    bank_reference = fields.Char(string="Bank Reference")
+
+    def write(self, vals):
+        raise UserError(self.env._("Status history is read-only."))
+
+    @api.ondelete(at_uninstall=False)
+    def _unlink_except_uninstall(self):
+        raise UserError(self.env._("Status history is read-only."))

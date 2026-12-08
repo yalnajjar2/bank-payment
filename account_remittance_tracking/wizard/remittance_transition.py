@@ -11,8 +11,12 @@ class AccountRemittanceTransition(models.TransientModel):
     remittance_id = fields.Many2one("account.remittance.tracking", required=True, readonly=True)
     state = fields.Selection(STATES, string="New Status", required=True)
     note = fields.Text(string="Reason / Evidence", required=True)
+    evidence_reference = fields.Char(string="Evidence Reference")
 
     def action_apply(self):
         self.ensure_one()
-        self.remittance_id.write({"state": self.state, "transition_note": self.note})
+        self.remittance_id.write({
+            "state": self.state, "transition_note": self.note,
+            "evidence_reference": self.evidence_reference,
+        })
         return {"type": "ir.actions.act_window_close"}

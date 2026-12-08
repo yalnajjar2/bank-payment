@@ -2,3 +2,5 @@ id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_remittance_manager,Remittance payment manager,model_account_remittance_tracking,account_payment_order.group_account_payment,1,1,1,1
 access_remittance_readonly,Remittance accounting readonly,model_account_remittance_tracking,account.group_account_readonly,1,0,0,0
 access_remittance_transition,Remittance status wizard,model_account_remittance_transition,account_payment_order.group_account_payment,1,1,1,1
+access_remittance_history_manager,Remittance history manager read,model_account_remittance_history,account_payment_order.group_account_payment,1,0,0,0
+access_remittance_history_readonly,Remittance history accounting read,model_account_remittance_history,account.group_account_readonly,1,0,0,0

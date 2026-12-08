@@ -22,11 +22,11 @@ class TestRemittanceTracking(TransactionCase):
         })
 
     def _change(self, rec, state):
-        rec.write({"state": state, "transition_note": "Recorded external evidence"})
+        rec.write({"state": state, "transition_note": "Recorded external evidence", "evidence_reference": "TEST-EVIDENCE"})
 
     def test_normal_lifecycle(self):
-        rec = self._create()
-        for state in ("bank_draft", "submitted", "processing", "awaiting_supplier", "confirmed"):
+        rec = self._create(bank_reference="TEST-BANK-001")
+        for state in ("bank_draft", "submitted", "processing", "bank_executed", "awaiting_supplier", "confirmed"):
             self._change(rec, state)
         self.assertEqual(rec.state, "confirmed")
         self.assertTrue(rec.last_transition_at)
@@ -81,3 +81,30 @@ class TestRemittanceTracking(TransactionCase):
         rec = self._create(journal_id=False)
         with self.assertRaises(UserError):
             self._change(rec, "bank_draft")
+
+    def test_history_is_created_and_readonly(self):
+        rec = self._create()
+        self._change(rec, "bank_draft")
+        self.assertEqual(len(rec.history_ids), 1)
+        self.assertEqual(rec.history_ids.from_state, "draft")
+        self.assertEqual(rec.history_ids.to_state, "bank_draft")
+        self.assertEqual(rec.history_ids.changed_by, self.env.user)
+        with self.assertRaises(UserError):
+            rec.history_ids.write({"note": "tampered"})
+        with self.assertRaises(UserError):
+            rec.history_ids.unlink()
+        self._change(rec, "draft")
+        with self.assertRaises(UserError):
+            rec.unlink()
+
+    def test_bank_execution_needs_evidence(self):
+        rec = self._create()
+        self._change(rec, "bank_draft")
+        self._change(rec, "submitted")
+        with self.assertRaises(UserError):
+            self._change(rec, "bank_executed")
+        rec.bank_reference = "BANK-002"
+        with self.assertRaises(UserError):
+            rec.write({"state": "bank_executed", "transition_note": "Missing evidence"})
+        self._change(rec, "bank_executed")
+        self.assertEqual(rec.state, "bank_executed")
