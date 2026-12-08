@@ -173,11 +173,13 @@ class TestRemittanceTracking(TransactionCase):
         self._change(rec, "bank_draft")
         self._change(rec, "submitted")
         with self.assertRaises(UserError):
-            rec.write({
-                "state": "bank_executed",
-                "transition_note": "Direct bypass",
-                "evidence_reference": "TEST",
-            })
+            rec.write(
+                {
+                    "state": "bank_executed",
+                    "transition_note": "Direct bypass",
+                    "evidence_reference": "TEST",
+                }
+            )
         rec._request_status("bank_executed", "Bank proof", "TEST")
         self.assertEqual(rec.state, "submitted")
         self.assertEqual(rec.pending_state, "bank_executed")

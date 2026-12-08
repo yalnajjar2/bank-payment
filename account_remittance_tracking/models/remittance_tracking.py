@@ -153,9 +153,7 @@ class AccountRemittanceTracking(models.Model):
     )
 
     pending_state = fields.Selection(STATES, readonly=True, copy=False, index=True)
-    approval_requested_by = fields.Many2one(
-        "res.users", readonly=True, copy=False
-    )
+    approval_requested_by = fields.Many2one("res.users", readonly=True, copy=False)
     approval_requested_at = fields.Datetime(readonly=True, copy=False)
     approval_note = fields.Text(readonly=True, copy=False)
     approval_evidence = fields.Char(readonly=True, copy=False)
@@ -334,10 +332,17 @@ class AccountRemittanceTracking(models.Model):
 
     def _lock_remittance(self):
         self.check_access("write")
-        self.flush_recordset([
-            "state", "bank_reference", "journal_id", "pending_state",
-            "approval_requested_by", "approval_note", "approval_evidence",
-        ])
+        self.flush_recordset(
+            [
+                "state",
+                "bank_reference",
+                "journal_id",
+                "pending_state",
+                "approval_requested_by",
+                "approval_note",
+                "approval_evidence",
+            ]
+        )
         if self.ids:
             self.env.cr.execute(
                 "SELECT id FROM account_remittance_tracking "
@@ -412,22 +417,27 @@ class AccountRemittanceTracking(models.Model):
         if self.pending_state:
             raise UserError(self.env._("Resolve the pending approval before editing."))
         if target not in APPROVAL_STATES:
-            return self.write({
-                "state": target, "transition_note": note,
-                "evidence_reference": evidence,
-            })
+            return self.write(
+                {
+                    "state": target,
+                    "transition_note": note,
+                    "evidence_reference": evidence,
+                }
+            )
         note = (note or "").strip()
         evidence = (evidence or "").strip()
         if not note:
             raise UserError(self.env._("A status change requires a note."))
         self._validate_status_change({"state": target}, evidence)
-        super().write({
-            "pending_state": target,
-            "approval_requested_by": self.env.uid,
-            "approval_requested_at": fields.Datetime.now(),
-            "approval_note": note,
-            "approval_evidence": evidence,
-        })
+        super().write(
+            {
+                "pending_state": target,
+                "approval_requested_by": self.env.uid,
+                "approval_requested_at": fields.Datetime.now(),
+                "approval_note": note,
+                "approval_evidence": evidence,
+            }
+        )
         return True
 
     def _check_independent_approver(self):
@@ -443,21 +453,26 @@ class AccountRemittanceTracking(models.Model):
             raise UserError(self.env._("You cannot approve your own request."))
 
     def _clear_approval(self):
-        super().write({
-            "pending_state": False,
-            "approval_requested_by": False,
-            "approval_requested_at": False,
-            "approval_note": False,
-            "approval_evidence": False,
-        })
+        return super().write(
+            {
+                "pending_state": False,
+                "approval_requested_by": False,
+                "approval_requested_at": False,
+                "approval_note": False,
+                "approval_evidence": False,
+            }
+        )
 
     def action_approve_status(self):
         self._check_independent_approver()
-        self._write_remittance({
-            "state": self.pending_state,
-            "transition_note": self.approval_note,
-            "evidence_reference": self.approval_evidence,
-        }, approved=True)
+        self._write_remittance(
+            {
+                "state": self.pending_state,
+                "transition_note": self.approval_note,
+                "evidence_reference": self.approval_evidence,
+            },
+            approved=True,
+        )
         self._clear_approval()
         return True
 
