@@ -146,6 +146,8 @@ class AccountRemittanceTracking(models.Model):
         if audit_fields.intersection(vals):
             raise UserError(self.env._("Audit fields cannot be changed manually."))
         core_fields = {"company_id", "partner_id", "currency_id", "amount", "journal_id", "payment_id"}
+        if {"company_id", "payment_id"}.intersection(vals) and any(rec.history_ids for rec in self):
+            raise UserError(self.env._("Remittance details can only be changed in Draft."))
         if core_fields.intersection(vals) and any(rec.state != "draft" for rec in self):
             raise UserError(self.env._("Remittance details can only be changed in Draft."))
         if "payment_id" in vals:

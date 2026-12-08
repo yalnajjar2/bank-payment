@@ -17,4 +17,6 @@ Counts are nonempty translations against the current source templates, not lingu
 | account_payment_purchase | 10 | 10 |
 | account_payment_purchase_stock | 3 | 3 |
 | account_payment_sale | 6 | 6 |
-| account_remittance_tracking | 57 | 57 |
+| account_remittance_tracking | 77 | 77 |
+
+Static review: 843 nonempty entries across 14 Arabic catalogs; no duplicate msgids or mismatched printf-style placeholders found by the script-based review. Not a substitute for gettext or Odoo import checks.

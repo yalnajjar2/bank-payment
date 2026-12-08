@@ -108,3 +108,10 @@ class TestRemittanceTracking(TransactionCase):
             rec.write({"state": "bank_executed", "transition_note": "Missing evidence"})
         self._change(rec, "bank_executed")
         self.assertEqual(rec.state, "bank_executed")
+
+    def test_cannot_skip_bank_execution(self):
+        rec = self._create()
+        self._change(rec, "bank_draft")
+        self._change(rec, "submitted")
+        with self.assertRaises(UserError):
+            self._change(rec, "awaiting_supplier")
