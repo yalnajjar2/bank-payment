@@ -36,8 +36,8 @@ class TestRemittanceTracking(TransactionCase):
             rec.unlink()
 
     def test_hold_and_return(self):
-        rec = self._create()
-        for state in ("bank_draft", "submitted", "on_hold", "processing", "awaiting_supplier", "confirmed", "returned"):
+        rec = self._create(bank_reference="TEST-BANK-002")
+        for state in ("bank_draft", "submitted", "on_hold", "processing", "bank_executed", "awaiting_supplier", "confirmed", "returned"):
             self._change(rec, state)
         self.assertEqual(rec.state, "returned")
         with self.assertRaises(UserError):

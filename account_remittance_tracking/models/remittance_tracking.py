@@ -19,8 +19,8 @@ STATES = [
 TRANSITIONS = {
     "draft": {"bank_draft", "cancelled"},
     "bank_draft": {"submitted", "draft", "on_hold", "cancelled"},
-    "submitted": {"processing", "bank_executed", "awaiting_supplier", "on_hold", "rejected", "returned", "cancelled"},
-    "processing": {"bank_executed", "awaiting_supplier", "on_hold", "rejected", "returned", "cancelled"},
+    "submitted": {"processing", "bank_executed", "on_hold", "rejected", "returned", "cancelled"},
+    "processing": {"bank_executed", "on_hold", "rejected", "returned", "cancelled"},
     "bank_executed": {"awaiting_supplier", "on_hold", "returned"},
     "awaiting_supplier": {"confirmed", "on_hold", "returned"},
     "on_hold": {"bank_draft", "submitted", "processing", "bank_executed", "awaiting_supplier", "rejected", "returned", "cancelled"},
@@ -51,7 +51,7 @@ class AccountRemittanceTracking(models.Model):
                                  domain="[('type', '=', 'bank'), ('company_id', '=', company_id)]",
                                  check_company=True, tracking=True)
     payment_id = fields.Many2one("account.payment", string="Linked Payment",
-                                 domain="[('payment_type', '=', 'outbound'), ('company_id', '=', company_id)]",
+                                 domain="[('payment_type', '=', 'outbound'), ('partner_type', '=', 'supplier'), ('company_id', '=', company_id)]",
                                  check_company=True, ondelete="set null", tracking=True,
                                  copy=False, index=True)
     payment_reference_snapshot = fields.Char(string="Original Payment Reference", readonly=True, copy=False)
@@ -99,6 +99,7 @@ class AccountRemittanceTracking(models.Model):
             payment = rec.payment_id
             if payment and (
                 payment.payment_type != "outbound"
+                or payment.partner_type != "supplier"
                 or payment.company_id != rec.company_id
                 or payment.partner_id != rec.partner_id
                 or payment.currency_id != rec.currency_id
@@ -110,6 +111,10 @@ class AccountRemittanceTracking(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
+            if "history_ids" in vals:
+                raise UserError(self.env._("Status history is read-only."))
+            if not vals.get("payment_id") and self.env.context.get("default_payment_id"):
+                vals["payment_id"] = self.env.context["default_payment_id"]
             if vals.get("state", "draft") != "draft":
                 raise UserError(self.env._("A new remittance must start in Draft."))
             if vals.get("payment_id"):
@@ -137,7 +142,7 @@ class AccountRemittanceTracking(models.Model):
 
     def write(self, vals):
         vals = dict(vals)
-        audit_fields = {"name", "last_transition_at", "last_transition_by", "payment_reference_snapshot"}
+        audit_fields = {"name", "last_transition_at", "last_transition_by", "payment_reference_snapshot", "history_ids"}
         if audit_fields.intersection(vals):
             raise UserError(self.env._("Audit fields cannot be changed manually."))
         core_fields = {"company_id", "partner_id", "currency_id", "amount", "journal_id", "payment_id"}

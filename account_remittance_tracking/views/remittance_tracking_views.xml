@@ -17,7 +17,7 @@
                 <field name="responsible_id" optional="show"/>
                 <field name="followup_date" optional="show"/>
                 <field name="last_transition_at"/>
-                <field name="state" widget="badge" decoration-success="state == 'confirmed'"
+                <field name="state" widget="badge" decoration-success="state in ('bank_executed', 'confirmed')"
                     decoration-warning="state in ('on_hold', 'awaiting_supplier')"
                     decoration-danger="state in ('rejected', 'returned', 'cancelled')"
                     decoration-info="state in ('submitted', 'processing', 'bank_draft')"/>
@@ -155,7 +155,7 @@
             <xpath expr="//header" position="inside">
                 <button name="action_open_remittance_tracking" type="object" string="Track Remittance"
                     groups="account_payment_order.group_account_payment"
-                    invisible="not id or payment_type != 'outbound' or partner_type != 'supplier'"/>
+                    invisible="payment_type != 'outbound' or partner_type != 'supplier'"/>
             </xpath>
         </field>
     </record>
