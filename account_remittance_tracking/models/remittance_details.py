@@ -28,7 +28,6 @@ class AccountRemittanceTracking(models.Model):
             ("sha", "SHA - Shared Charges"),
             ("ben", "BEN - Beneficiary Pays"),
         ],
-        string="Charge Bearer",
     )
     fee_currency_id = fields.Many2one(
         "res.currency",
@@ -44,7 +43,9 @@ class AccountRemittanceTracking(models.Model):
         copy=False,
     )
     document_ids = fields.One2many(
-        "account.remittance.document", "remittance_id", string="Supporting Documents",
+        "account.remittance.document",
+        "remittance_id",
+        string="Supporting Documents",
         copy=False,
     )
 
@@ -79,7 +80,8 @@ class AccountRemittanceTracking(models.Model):
                     bill.move_type != "in_invoice"
                     or bill.state != "posted"
                     or bill.company_id != rec.company_id
-                    or bill.commercial_partner_id != rec.partner_id.commercial_partner_id
+                    or bill.commercial_partner_id
+                    != rec.partner_id.commercial_partner_id
                 ):
                     raise ValidationError(
                         self.env._(
@@ -89,8 +91,14 @@ class AccountRemittanceTracking(models.Model):
 
     def write(self, vals):
         controlled = {
-            "transfer_method", "swift_reference", "uetr", "charge_bearer",
-            "fee_currency_id", "bank_fee", "invoice_ids", "document_ids",
+            "transfer_method",
+            "swift_reference",
+            "uetr",
+            "charge_bearer",
+            "fee_currency_id",
+            "bank_fee",
+            "invoice_ids",
+            "document_ids",
         }
         if controlled.intersection(vals):
             self._lock_remittance()
