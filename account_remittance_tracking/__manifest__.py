@@ -1,0 +1,20 @@
+{
+    "name": "Bank Remittance Tracking",
+    "summary": "Track outbound remittances independently of accounting status",
+    "version": "19.0.1.0.0",
+    "category": "Accounting/Accounting",
+    "license": "AGPL-3",
+    "author": "Community contributors",
+    "website": "https://github.com/yalnajjar2/bank-payment",
+    "development_status": "Beta",
+    "depends": ["account_payment_order", "mail"],
+    "data": [
+        "security/remittance_security.xml",
+        "security/ir.model.access.csv",
+        "data/sequence.xml",
+        "wizard/remittance_transition_views.xml",
+        "views/remittance_tracking_views.xml",
+    ],
+    "installable": True,
+    "application": False,
+}

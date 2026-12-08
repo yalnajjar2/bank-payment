@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_remittance_list" model="ir.ui.view">
+        <field name="name">account.remittance.tracking.list</field>
+        <field name="model">account.remittance.tracking</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="journal_id"/>
+                <field name="currency_id"/>
+                <field name="amount"/>
+                <field name="bank_reference"/>
+                <field name="payment_id" optional="show"/>
+                <field name="payment_state" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="last_transition_at"/>
+                <field name="state" widget="badge" decoration-success="state == 'confirmed'"
+                    decoration-warning="state in ('on_hold', 'awaiting_supplier')"
+                    decoration-danger="state in ('rejected', 'returned', 'cancelled')"
+                    decoration-info="state in ('submitted', 'processing', 'bank_draft')"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_remittance_form" model="ir.ui.view">
+        <field name="name">account.remittance.tracking.form</field>
+        <field name="model">account.remittance.tracking</field>
+        <field name="arch" type="xml">
+            <form string="Bank Remittance">
+                <header>
+                    <button name="action_change_status" type="object" string="Change Status"
+                        class="oe_highlight" groups="account_payment_order.group_account_payment"
+                        invisible="state in ('cancelled', 'rejected', 'returned')"/>
+                    <field name="state" widget="statusbar"
+                        statusbar_visible="draft,bank_draft,submitted,processing,awaiting_supplier,confirmed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="Remittance Details">
+                            <field name="company_id" readonly="state != 'draft'" groups="base.group_multi_company"/>
+                            <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="currency_id" readonly="state != 'draft'"/>
+                            <field name="amount" readonly="state != 'draft'"/>
+                            <field name="journal_id" readonly="state != 'draft'"/>
+                            <field name="bank_reference"/>
+                        </group>
+                        <group string="Accounting Link">
+                            <field name="payment_id" readonly="state != 'draft'"/>
+                            <field name="payment_reference_snapshot"/>
+                            <field name="payment_order_id"/>
+                            <field name="payment_state"/>
+                        </group>
+                    </group>
+                    <group string="Status Audit">
+                        <field name="last_transition_at"/>
+                        <field name="last_transition_by"/>
+                        <field name="transition_note"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_remittance_search" model="ir.ui.view">
+        <field name="name">account.remittance.tracking.search</field>
+        <field name="model">account.remittance.tracking</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="bank_reference"/>
+                <field name="journal_id"/>
+                <field name="payment_id"/>
+                <filter name="pending" string="Pending Remittances"
+                    domain="[('state', 'in', ['draft','bank_draft','submitted','processing','awaiting_supplier','on_hold'])]"/>
+                <filter name="confirmed" string="Confirmed" domain="[('state','=','confirmed')]"/>
+                <filter name="exceptions" string="Exceptions" domain="[('state','in',['on_hold','rejected','cancelled','returned'])]"/>
+                <group>
+                    <filter name="by_state" string="Status" context="{'group_by':'state'}"/>
+                    <filter name="by_supplier" string="Supplier" context="{'group_by':'partner_id'}"/>
+                    <filter name="by_bank" string="Sending Bank Journal" context="{'group_by':'journal_id'}"/>
+                    <filter name="by_currency" string="Currency" context="{'group_by':'currency_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_remittance_tracking" model="ir.actions.act_window">
+        <field name="name">Bank Remittance Tracking</field>
+        <field name="res_model">account.remittance.tracking</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_remittance_search"/>
+    </record>
+    <menuitem id="menu_remittance_tracking" name="Bank Remittance Tracking"
+        parent="account.menu_finance_payables" action="action_remittance_tracking"
+        groups="account_payment_order.group_account_payment,account.group_account_readonly" sequence="22"/>
+</odoo>

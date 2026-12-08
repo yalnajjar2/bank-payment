@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_remittance_tracking" model="ir.sequence">
+        <field name="name">Bank Remittance</field>
+        <field name="code">account.remittance.tracking</field>
+        <field name="prefix">REM/%(year)s/</field>
+        <field name="padding">6</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>
