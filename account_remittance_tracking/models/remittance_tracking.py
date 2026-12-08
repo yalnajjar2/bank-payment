@@ -251,11 +251,7 @@ class AccountRemittanceTracking(models.Model):
         }
         if approval_fields.intersection(vals):
             raise UserError(self.env._("Approval fields are protected."))
-        if "state" in vals and vals["state"] in APPROVAL_STATES and not approved:
-            raise UserError(self.env._("This status requires independent approval."))
-        self._lock_remittance()
-        if not approved and any(self.mapped("pending_state")):
-            raise UserError(self.env._("Resolve the pending approval before editing."))
+        self._check_approval_write(vals, approved)
         audit_fields = {
             "name",
             "last_transition_at",
@@ -328,6 +324,13 @@ class AccountRemittanceTracking(models.Model):
                 ]
             )
         return result
+
+    def _check_approval_write(self, vals, approved):
+        if vals.get("state") in APPROVAL_STATES and not approved:
+            raise UserError(self.env._("This status requires independent approval."))
+        self._lock_remittance()
+        if not approved and any(self.mapped("pending_state")):
+            raise UserError(self.env._("Resolve the pending approval before editing."))
 
     def _lock_remittance(self):
         self.check_access("write")
@@ -462,19 +465,24 @@ class AccountRemittanceTracking(models.Model):
         self._check_independent_approver()
         self.env["account.remittance.history"].sudo().create(
             {
-            "remittance_id": self.id,
-            "from_state": self.state,
-            "to_state": self.state,
-            "changed_at": fields.Datetime.now(),
-            "changed_by": self.env.uid,
-            "requested_by": self.approval_requested_by.id,
-            "note": self.env._("Independent approval declined.") + "\n" + self.approval_note,
-            "evidence_reference": self.approval_evidence,
-            "bank_reference": self.bank_reference,
+                "remittance_id": self.id,
+                "from_state": self.state,
+                "to_state": self.state,
+                "changed_at": fields.Datetime.now(),
+                "changed_by": self.env.uid,
+                "requested_by": self.approval_requested_by.id,
+                "note": (
+                    self.env._("Independent approval declined.")
+                    + "\n"
+                    + dict(STATES)[self.pending_state]
+                    + "\n"
+                    + self.approval_note
+                ),
+                "evidence_reference": self.approval_evidence,
+                "bank_reference": self.bank_reference,
             }
         )
         self._clear_approval()
-        self.message_post(body=self.env._("Independent approval declined."))
         return True
 
     @api.ondelete(at_uninstall=False)

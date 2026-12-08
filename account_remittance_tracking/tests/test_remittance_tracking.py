@@ -22,8 +22,10 @@ class TestRemittanceTracking(TransactionCase):
         )
         cls.model = cls.env["account.remittance.tracking"]
         cls.approver = new_test_user(
-            cls.env, login="remittance_checker",
-            groups="base.group_user,account_remittance_tracking.group_remittance_approver",
+            cls.env,
+            login="remittance_checker",
+            groups="base.group_user,"
+            "account_remittance_tracking.group_remittance_approver",
             company_id=cls.env.company.id,
             company_ids=[(6, 0, [cls.env.company.id])],
         )
