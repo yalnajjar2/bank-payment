@@ -8,25 +8,48 @@ class TestRemittanceTracking(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.partner = cls.env["res.partner"].create({"name": "Remittance test supplier"})
-        cls.journal = cls.env["account.journal"].create({
-            "name": "Remittance Test Bank", "code": "RMTST", "type": "bank",
-            "company_id": cls.env.company.id,
-        })
+        cls.partner = cls.env["res.partner"].create(
+            {"name": "Remittance test supplier"}
+        )
+        cls.journal = cls.env["account.journal"].create(
+            {
+                "name": "Remittance Test Bank",
+                "code": "RMTST",
+                "type": "bank",
+                "company_id": cls.env.company.id,
+            }
+        )
         cls.model = cls.env["account.remittance.tracking"]
 
     def _create(self, **kwargs):
-        return self.model.create({
-            "partner_id": self.partner.id, "amount": 100,
-            "journal_id": self.journal.id, **kwargs,
-        })
+        return self.model.create(
+            {
+                "partner_id": self.partner.id,
+                "amount": 100,
+                "journal_id": self.journal.id,
+                **kwargs,
+            }
+        )
 
     def _change(self, rec, state):
-        rec.write({"state": state, "transition_note": "Recorded external evidence", "evidence_reference": "TEST-EVIDENCE"})
+        rec.write(
+            {
+                "state": state,
+                "transition_note": "Recorded external evidence",
+                "evidence_reference": "TEST-EVIDENCE",
+            }
+        )
 
     def test_normal_lifecycle(self):
         rec = self._create(bank_reference="TEST-BANK-001")
-        for state in ("bank_draft", "submitted", "processing", "bank_executed", "awaiting_supplier", "confirmed"):
+        for state in (
+            "bank_draft",
+            "submitted",
+            "processing",
+            "bank_executed",
+            "awaiting_supplier",
+            "confirmed",
+        ):
             self._change(rec, state)
         self.assertEqual(rec.state, "confirmed")
         self.assertTrue(rec.last_transition_at)
@@ -37,7 +60,16 @@ class TestRemittanceTracking(TransactionCase):
 
     def test_hold_and_return(self):
         rec = self._create(bank_reference="TEST-BANK-002")
-        for state in ("bank_draft", "submitted", "on_hold", "processing", "bank_executed", "awaiting_supplier", "confirmed", "returned"):
+        for state in (
+            "bank_draft",
+            "submitted",
+            "on_hold",
+            "processing",
+            "bank_executed",
+            "awaiting_supplier",
+            "confirmed",
+            "returned",
+        ):
             self._change(rec, state)
         self.assertEqual(rec.state, "returned")
         with self.assertRaises(UserError):
@@ -60,10 +92,13 @@ class TestRemittanceTracking(TransactionCase):
             rec.write({"amount": 200})
 
     def test_context_cannot_skip_draft(self):
-        rec = self.model.with_context(default_state="confirmed").create({
-            "partner_id": self.partner.id, "amount": 100,
-            "journal_id": self.journal.id,
-        })
+        rec = self.model.with_context(default_state="confirmed").create(
+            {
+                "partner_id": self.partner.id,
+                "amount": 100,
+                "journal_id": self.journal.id,
+            }
+        )
         self.assertEqual(rec.state, "draft")
 
     def test_rejection_and_cancellation(self):

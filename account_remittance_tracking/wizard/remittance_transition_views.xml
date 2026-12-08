@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8" ?>
 <odoo>
     <record id="view_remittance_transition_form" model="ir.ui.view">
         <field name="name">account.remittance.transition.form</field>
@@ -6,14 +6,25 @@
         <field name="arch" type="xml">
             <form string="Change Remittance Status">
                 <group>
-                    <field name="remittance_id"/>
-                    <field name="state"/>
-                    <field name="evidence_reference" required="state in ('bank_executed', 'confirmed', 'returned')"/>
-                    <field name="note" placeholder="Record the bank or supplier evidence and reason."/>
+                    <field name="remittance_id" />
+                    <field name="state" />
+                    <field
+                        name="evidence_reference"
+                        required="state in ('bank_executed', 'confirmed', 'returned')"
+                    />
+                    <field
+                        name="note"
+                        placeholder="Record the bank or supplier evidence and reason."
+                    />
                 </group>
                 <footer>
-                    <button name="action_apply" type="object" string="Apply" class="btn-primary"/>
-                    <button special="cancel" string="Cancel" class="btn-secondary"/>
+                    <button
+                        name="action_apply"
+                        type="object"
+                        string="Apply"
+                        class="btn-primary"
+                    />
+                    <button special="cancel" string="Cancel" class="btn-secondary" />
                 </footer>
             </form>
         </field>

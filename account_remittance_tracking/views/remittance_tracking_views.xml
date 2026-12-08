@@ -1,26 +1,30 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8" ?>
 <odoo>
     <record id="view_remittance_list" model="ir.ui.view">
         <field name="name">account.remittance.tracking.list</field>
         <field name="model">account.remittance.tracking</field>
         <field name="arch" type="xml">
             <list>
-                <field name="name"/>
-                <field name="partner_id"/>
-                <field name="journal_id"/>
-                <field name="currency_id"/>
-                <field name="amount"/>
-                <field name="bank_reference"/>
-                <field name="payment_id" optional="show"/>
-                <field name="payment_state" optional="hide"/>
-                <field name="company_id" groups="base.group_multi_company"/>
-                <field name="responsible_id" optional="show"/>
-                <field name="followup_date" optional="show"/>
-                <field name="last_transition_at"/>
-                <field name="state" widget="badge" decoration-success="state in ('bank_executed', 'confirmed')"
+                <field name="name" />
+                <field name="partner_id" />
+                <field name="journal_id" />
+                <field name="currency_id" />
+                <field name="amount" />
+                <field name="bank_reference" />
+                <field name="payment_id" optional="show" />
+                <field name="payment_state" optional="hide" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="responsible_id" optional="show" />
+                <field name="followup_date" optional="show" />
+                <field name="last_transition_at" />
+                <field
+                    name="state"
+                    widget="badge"
+                    decoration-success="state in ('bank_executed', 'confirmed')"
                     decoration-warning="state in ('on_hold', 'awaiting_supplier')"
                     decoration-danger="state in ('rejected', 'returned', 'cancelled')"
-                    decoration-info="state in ('submitted', 'processing', 'bank_draft')"/>
+                    decoration-info="state in ('submitted', 'processing', 'bank_draft')"
+                />
             </list>
         </field>
     </record>
@@ -30,55 +34,71 @@
         <field name="arch" type="xml">
             <form string="Bank Remittance">
                 <header>
-                    <button name="action_change_status" type="object" string="Change Status"
-                        class="oe_highlight" groups="account_payment_order.group_account_payment"
-                        invisible="state in ('cancelled', 'rejected', 'returned')"/>
-                    <field name="state" widget="statusbar"
-                        statusbar_visible="draft,bank_draft,submitted,processing,bank_executed,awaiting_supplier,confirmed"/>
+                    <button
+                        name="action_change_status"
+                        type="object"
+                        string="Change Status"
+                        class="oe_highlight"
+                        groups="account_payment_order.group_account_payment"
+                        invisible="state in ('cancelled', 'rejected', 'returned')"
+                    />
+                    <field
+                        name="state"
+                        widget="statusbar"
+                        statusbar_visible="draft,bank_draft,submitted,processing,bank_executed,awaiting_supplier,confirmed"
+                    />
                 </header>
                 <sheet>
-                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
                     <group>
                         <group string="Remittance Details">
-                            <field name="company_id" readonly="state != 'draft'" groups="base.group_multi_company"/>
-                            <field name="partner_id" readonly="state != 'draft'"/>
-                            <field name="currency_id" readonly="state != 'draft'"/>
-                            <field name="amount" readonly="state != 'draft'"/>
-                            <field name="journal_id" readonly="state != 'draft'"/>
-                            <field name="bank_reference"/>
-                            <field name="responsible_id"/>
-                            <field name="followup_date"/>
+                            <field
+                                name="company_id"
+                                readonly="state != 'draft'"
+                                groups="base.group_multi_company"
+                            />
+                            <field name="partner_id" readonly="state != 'draft'" />
+                            <field name="currency_id" readonly="state != 'draft'" />
+                            <field name="amount" readonly="state != 'draft'" />
+                            <field name="journal_id" readonly="state != 'draft'" />
+                            <field name="bank_reference" />
+                            <field name="responsible_id" />
+                            <field name="followup_date" />
                         </group>
                         <group string="Accounting Link">
-                            <field name="payment_id" readonly="state != 'draft'"/>
-                            <field name="payment_reference_snapshot"/>
-                            <field name="payment_order_id"/>
-                            <field name="payment_state"/>
+                            <field name="payment_id" readonly="state != 'draft'" />
+                            <field name="payment_reference_snapshot" />
+                            <field name="payment_order_id" />
+                            <field name="payment_state" />
                         </group>
                     </group>
                     <group string="Status Audit">
-                        <field name="last_transition_at"/>
-                        <field name="last_transition_by"/>
-                        <field name="transition_note"/>
-                        <field name="evidence_reference"/>
+                        <field name="last_transition_at" />
+                        <field name="last_transition_by" />
+                        <field name="transition_note" />
+                        <field name="evidence_reference" />
                     </group>
                     <notebook>
                         <page string="Status History" name="history">
                             <field name="history_ids" readonly="1">
                                 <list create="0" edit="0" delete="0">
-                                    <field name="changed_at"/>
-                                    <field name="changed_by"/>
-                                    <field name="from_state"/>
-                                    <field name="to_state"/>
-                                    <field name="bank_reference"/>
-                                    <field name="evidence_reference"/>
-                                    <field name="note"/>
+                                    <field name="changed_at" />
+                                    <field name="changed_by" />
+                                    <field name="from_state" />
+                                    <field name="to_state" />
+                                    <field name="bank_reference" />
+                                    <field name="evidence_reference" />
+                                    <field name="note" />
                                 </list>
                             </field>
                         </page>
                     </notebook>
                 </sheet>
-                <chatter/>
+                <chatter />
             </form>
         </field>
     </record>
@@ -87,26 +107,68 @@
         <field name="model">account.remittance.tracking</field>
         <field name="arch" type="xml">
             <search>
-                <field name="name"/>
-                <field name="partner_id"/>
-                <field name="bank_reference"/>
-                <field name="journal_id"/>
-                <field name="payment_id"/>
-                <filter name="pending" string="Pending Remittances"
-                    domain="[('state', 'in', ['draft','bank_draft','submitted','processing','bank_executed','awaiting_supplier','on_hold'])]"/>
-                <field name="responsible_id"/>
-                <filter name="my_remittances" string="My Remittances" domain="[('responsible_id', '=', uid)]"/>
-                <filter name="overdue" string="Overdue Follow-up"
-                    domain="[('followup_date', '&lt;', context_today().strftime('%Y-%m-%d')), ('state', 'not in', ['confirmed','rejected','cancelled','returned'])]"/>
-                <filter name="waiting_supplier" string="Awaiting Supplier Confirmation" domain="[('state','=','awaiting_supplier')]"/>
-                <filter name="confirmed" string="Confirmed" domain="[('state','=','confirmed')]"/>
-                <filter name="exceptions" string="Exceptions" domain="[('state','in',['on_hold','rejected','cancelled','returned'])]"/>
+                <field name="name" />
+                <field name="partner_id" />
+                <field name="bank_reference" />
+                <field name="journal_id" />
+                <field name="payment_id" />
+                <filter
+                    name="pending"
+                    string="Pending Remittances"
+                    domain="[('state', 'in', ['draft','bank_draft','submitted','processing','bank_executed','awaiting_supplier','on_hold'])]"
+                />
+                <field name="responsible_id" />
+                <filter
+                    name="my_remittances"
+                    string="My Remittances"
+                    domain="[('responsible_id', '=', uid)]"
+                />
+                <filter
+                    name="overdue"
+                    string="Overdue Follow-up"
+                    domain="[('followup_date', '&lt;', context_today().strftime('%Y-%m-%d')), ('state', 'not in', ['confirmed','rejected','cancelled','returned'])]"
+                />
+                <filter
+                    name="waiting_supplier"
+                    string="Awaiting Supplier Confirmation"
+                    domain="[('state','=','awaiting_supplier')]"
+                />
+                <filter
+                    name="confirmed"
+                    string="Confirmed"
+                    domain="[('state','=','confirmed')]"
+                />
+                <filter
+                    name="exceptions"
+                    string="Exceptions"
+                    domain="[('state','in',['on_hold','rejected','cancelled','returned'])]"
+                />
                 <group>
-                    <filter name="by_state" string="Status" context="{'group_by':'state'}"/>
-                    <filter name="by_supplier" string="Supplier" context="{'group_by':'partner_id'}"/>
-                    <filter name="by_bank" string="Sending Bank Journal" context="{'group_by':'journal_id'}"/>
-                    <filter name="by_responsible" string="Responsible Officer" context="{'group_by':'responsible_id'}"/>
-                    <filter name="by_currency" string="Currency" context="{'group_by':'currency_id'}"/>
+                    <filter
+                        name="by_state"
+                        string="Status"
+                        context="{'group_by':'state'}"
+                    />
+                    <filter
+                        name="by_supplier"
+                        string="Supplier"
+                        context="{'group_by':'partner_id'}"
+                    />
+                    <filter
+                        name="by_bank"
+                        string="Sending Bank Journal"
+                        context="{'group_by':'journal_id'}"
+                    />
+                    <filter
+                        name="by_responsible"
+                        string="Responsible Officer"
+                        context="{'group_by':'responsible_id'}"
+                    />
+                    <filter
+                        name="by_currency"
+                        string="Currency"
+                        context="{'group_by':'currency_id'}"
+                    />
                 </group>
             </search>
         </field>
@@ -115,21 +177,33 @@
         <field name="name">account.remittance.tracking.kanban</field>
         <field name="model">account.remittance.tracking</field>
         <field name="arch" type="xml">
-            <kanban default_group_by="state" records_draggable="false" groups_draggable="false" group_create="false" group_edit="false" group_delete="false" quick_create="false">
-                <field name="currency_id"/>
+            <kanban
+                default_group_by="state"
+                records_draggable="false"
+                groups_draggable="false"
+                group_create="false"
+                group_edit="false"
+                group_delete="false"
+                quick_create="false"
+            >
+                <field name="currency_id" />
                 <templates>
                     <t t-name="card">
                         <div class="d-flex justify-content-between align-items-start">
-                            <field name="name" class="fw-bold fs-5"/>
-                            <field name="state" widget="badge"/>
+                            <field name="name" class="fw-bold fs-5" />
+                            <field name="state" widget="badge" />
                         </div>
-                        <field name="partner_id" class="fw-semibold"/>
-                        <div class="fs-4 fw-bold"><field name="amount"/></div>
-                        <field name="journal_id"/>
-                        <div class="text-muted"><field name="bank_reference"/></div>
+                        <field name="partner_id" class="fw-semibold" />
+                        <div class="fs-4 fw-bold">
+                            <field name="amount" />
+                        </div>
+                        <field name="journal_id" />
+                        <div class="text-muted">
+                            <field name="bank_reference" />
+                        </div>
                         <div class="d-flex justify-content-between mt-2">
-                            <field name="responsible_id"/>
-                            <field name="followup_date"/>
+                            <field name="responsible_id" />
+                            <field name="followup_date" />
                         </div>
                     </t>
                 </templates>
@@ -141,21 +215,25 @@
         <field name="model">account.remittance.tracking</field>
         <field name="arch" type="xml">
             <pivot string="Remittance Counts">
-                <field name="state" type="row"/>
-                <field name="currency_id" type="col"/>
-                <field name="amount" type="measure" invisible="1"/>
+                <field name="state" type="row" />
+                <field name="currency_id" type="col" />
+                <field name="amount" type="measure" invisible="1" />
             </pivot>
         </field>
     </record>
     <record id="view_payment_form_remittance" model="ir.ui.view">
         <field name="name">account.payment.form.remittance.tracking</field>
         <field name="model">account.payment</field>
-        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="inherit_id" ref="account.view_account_payment_form" />
         <field name="arch" type="xml">
             <xpath expr="//header" position="inside">
-                <button name="action_open_remittance_tracking" type="object" string="Track Remittance"
+                <button
+                    name="action_open_remittance_tracking"
+                    type="object"
+                    string="Track Remittance"
                     groups="account_payment_order.group_account_payment"
-                    invisible="payment_type != 'outbound' or partner_type != 'supplier'"/>
+                    invisible="payment_type != 'outbound' or partner_type != 'supplier'"
+                />
             </xpath>
         </field>
     </record>
@@ -163,9 +241,14 @@
         <field name="name">Bank Remittance Tracking</field>
         <field name="res_model">account.remittance.tracking</field>
         <field name="view_mode">list,kanban,form,pivot</field>
-        <field name="search_view_id" ref="view_remittance_search"/>
+        <field name="search_view_id" ref="view_remittance_search" />
     </record>
-    <menuitem id="menu_remittance_tracking" name="Bank Remittance Tracking"
-        parent="account.menu_finance_payables" action="action_remittance_tracking"
-        groups="account_payment_order.group_account_payment,account.group_account_readonly" sequence="22"/>
+    <menuitem
+        id="menu_remittance_tracking"
+        name="Bank Remittance Tracking"
+        parent="account.menu_finance_payables"
+        action="action_remittance_tracking"
+        groups="account_payment_order.group_account_payment,account.group_account_readonly"
+        sequence="22"
+    />
 </odoo>

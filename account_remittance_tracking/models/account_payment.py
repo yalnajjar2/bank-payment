@@ -12,7 +12,9 @@ class AccountPayment(models.Model):
         if not self.env.user.has_group("account_payment_order.group_account_payment"):
             raise UserError(self.env._("Only payment managers can open this action."))
         if self.payment_type != "outbound" or self.partner_type != "supplier":
-            raise UserError(self.env._("Only outbound supplier payments can be tracked here."))
+            raise UserError(
+                self.env._("Only outbound supplier payments can be tracked here.")
+            )
         existing = self.env["account.remittance.tracking"].search(
             [("payment_id", "=", self.id)], limit=1
         )
