@@ -111,6 +111,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__draft
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__draft
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__draft
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__draft
 msgid "Draft"
 msgstr ""
 
@@ -119,6 +120,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__bank_draft
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__bank_draft
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__bank_draft
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__bank_draft
 msgid "Draft at Sending Bank"
 msgstr ""
 
@@ -127,6 +129,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__submitted
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__submitted
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__submitted
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__submitted
 msgid "Submitted to Bank"
 msgstr ""
 
@@ -135,6 +138,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__processing
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__processing
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__processing
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__processing
 msgid "Bank Processing"
 msgstr ""
 
@@ -144,6 +148,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__awaiting_supplier
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__awaiting_supplier
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__awaiting_supplier
 msgid "Awaiting Supplier Confirmation"
 msgstr ""
 
@@ -152,6 +157,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__confirmed
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__confirmed
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__confirmed
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__confirmed
 msgid "Confirmed by Supplier"
 msgstr ""
 
@@ -160,6 +166,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__on_hold
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__on_hold
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__on_hold
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__on_hold
 msgid "On Hold"
 msgstr ""
 
@@ -168,6 +175,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__rejected
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__rejected
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__rejected
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__rejected
 msgid "Rejected"
 msgstr ""
 
@@ -176,6 +184,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__cancelled
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__cancelled
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__cancelled
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__cancelled
 msgid "Cancelled"
 msgstr ""
 
@@ -184,6 +193,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__returned
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__returned
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__returned
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__returned
 msgid "Returned"
 msgstr ""
 
@@ -397,6 +407,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__bank_executed
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__state__bank_executed
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__bank_executed
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__bank_executed
 msgid "Executed by Bank"
 msgstr ""
 
@@ -458,4 +469,95 @@ msgstr ""
 #. module: account_remittance_tracking
 #: code:addons/account_remittance_tracking/models/account_payment.py:0
 msgid "Only outbound supplier payments can be tracked here."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__pending_state
+msgid "Pending State"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__approval_requested_by
+msgid "Approval Requested By"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__approval_requested_at
+msgid "Approval Requested At"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__approval_note
+msgid "Approval Note"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__approval_evidence
+msgid "Approval Evidence"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_history__requested_by
+msgid "Requested By"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Approve Status"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Decline Approval"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+msgid "Pending Approval"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:res.groups,name:account_remittance_tracking.group_remittance_approver
+msgid "Remittance Approver"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+msgid "Approval fields are protected."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+msgid "This status requires independent approval."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+msgid "Resolve the pending approval before editing."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+msgid "Independent approval requested."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+msgid "Remittance approver permission required."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+msgid "No pending approval request."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+msgid "You cannot approve your own request."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+msgid "Independent approval declined."
 msgstr ""

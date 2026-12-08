@@ -17,6 +17,7 @@
                 <field name="responsible_id" optional="show" />
                 <field name="followup_date" optional="show" />
                 <field name="last_transition_at" />
+                <field name="pending_state" optional="show" />
                 <field
                     name="state"
                     widget="badge"
@@ -40,7 +41,22 @@
                         string="Change Status"
                         class="oe_highlight"
                         groups="account_payment_order.group_account_payment"
-                        invisible="state in ('cancelled', 'rejected', 'returned')"
+                        invisible="pending_state or state in ('cancelled', 'rejected', 'returned')"
+                    />
+                    <button
+                        name="action_approve_status"
+                        type="object"
+                        string="Approve Status"
+                        class="oe_highlight"
+                        groups="account_remittance_tracking.group_remittance_approver"
+                        invisible="not pending_state"
+                    />
+                    <button
+                        name="action_decline_status"
+                        type="object"
+                        string="Decline Approval"
+                        groups="account_remittance_tracking.group_remittance_approver"
+                        invisible="not pending_state"
                     />
                     <field
                         name="state"
@@ -76,6 +92,13 @@
                             <field name="payment_state" />
                         </group>
                     </group>
+                    <group string="Pending Approval" invisible="not pending_state">
+                        <field name="pending_state" />
+                        <field name="approval_requested_by" />
+                        <field name="approval_requested_at" />
+                        <field name="approval_note" />
+                        <field name="approval_evidence" />
+                    </group>
                     <group string="Status Audit">
                         <field name="last_transition_at" />
                         <field name="last_transition_by" />
@@ -88,6 +111,7 @@
                                 <list create="0" edit="0" delete="0">
                                     <field name="changed_at" />
                                     <field name="changed_by" />
+                                    <field name="requested_by" />
                                     <field name="from_state" />
                                     <field name="to_state" />
                                     <field name="bank_reference" />
@@ -127,6 +151,11 @@
                     name="overdue"
                     string="Overdue Follow-up"
                     domain="[('followup_date', '&lt;', context_today().strftime('%Y-%m-%d')), ('state', 'not in', ['confirmed','rejected','cancelled','returned'])]"
+                />
+                <filter
+                    name="approval_pending"
+                    string="Pending Approval"
+                    domain="[('pending_state', '!=', False)]"
                 />
                 <filter
                     name="waiting_supplier"

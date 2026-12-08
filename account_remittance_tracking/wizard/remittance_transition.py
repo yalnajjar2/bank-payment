@@ -17,11 +17,7 @@ class AccountRemittanceTransition(models.TransientModel):
 
     def action_apply(self):
         self.ensure_one()
-        self.remittance_id.write(
-            {
-                "state": self.state,
-                "transition_note": self.note,
-                "evidence_reference": self.evidence_reference,
-            }
+        self.remittance_id._request_status(
+            self.state, self.note, self.evidence_reference
         )
         return {"type": "ir.actions.act_window_close"}

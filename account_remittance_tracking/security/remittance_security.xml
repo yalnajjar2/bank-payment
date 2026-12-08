@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo>
+    <record id="group_remittance_approver" model="res.groups">
+        <field name="name">Remittance Approver</field>
+        <field name="implied_ids" eval="[(4, ref('account_payment_order.group_account_payment'))]" />
+    </record>
     <record id="remittance_company_rule" model="ir.rule">
         <field name="name">Remittance multi-company rule</field>
         <field name="model_id" ref="model_account_remittance_tracking" />

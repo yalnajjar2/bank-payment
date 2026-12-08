@@ -1,6 +1,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 from odoo.exceptions import UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
+from odoo.tests.common import new_test_user
 
 
 @tagged("post_install", "-at_install")
@@ -20,6 +21,12 @@ class TestRemittanceTracking(TransactionCase):
             }
         )
         cls.model = cls.env["account.remittance.tracking"]
+        cls.approver = new_test_user(
+            cls.env, login="remittance_checker",
+            groups="account_remittance_tracking.group_remittance_approver",
+            company_id=cls.env.company.id,
+            company_ids=[(6, 0, [cls.env.company.id])],
+        )
 
     def _create(self, **kwargs):
         return self.model.create(
@@ -32,13 +39,10 @@ class TestRemittanceTracking(TransactionCase):
         )
 
     def _change(self, rec, state):
-        rec.write(
-            {
-                "state": state,
-                "transition_note": "Recorded external evidence",
-                "evidence_reference": "TEST-EVIDENCE",
-            }
-        )
+        rec._request_status(state, "Recorded external evidence", "TEST-EVIDENCE")
+        if rec.pending_state:
+            rec.with_user(self.approver).action_approve_status()
+            rec.invalidate_recordset()
 
     def test_normal_lifecycle(self):
         rec = self._create(bank_reference="TEST-BANK-001")
@@ -161,3 +165,27 @@ class TestRemittanceTracking(TransactionCase):
             self._change(rec, "awaiting_supplier")
         self._change(rec, "submitted")
         self.assertEqual(rec.state, "submitted")
+
+    def test_independent_approval(self):
+        rec = self._create(bank_reference="BANK-APPROVAL")
+        self._change(rec, "bank_draft")
+        self._change(rec, "submitted")
+        with self.assertRaises(UserError):
+            rec.write({
+                "state": "bank_executed",
+                "transition_note": "Direct bypass",
+                "evidence_reference": "TEST",
+            })
+        rec._request_status("bank_executed", "Bank proof", "TEST")
+        self.assertEqual(rec.state, "submitted")
+        self.assertEqual(rec.pending_state, "bank_executed")
+        with self.assertRaises(UserError):
+            rec.action_approve_status()
+        with self.assertRaises(UserError):
+            rec.write({"bank_reference": "CHANGED"})
+        rec.with_user(self.approver).action_approve_status()
+        rec.invalidate_recordset()
+        self.assertEqual(rec.state, "bank_executed")
+        self.assertFalse(rec.pending_state)
+        self.assertEqual(rec.history_ids[0].requested_by, self.env.user)
+        self.assertEqual(rec.history_ids[0].changed_by, self.approver)

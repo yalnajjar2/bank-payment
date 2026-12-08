@@ -16,6 +16,8 @@ STATES = [
     ("returned", "Returned"),
 ]
 
+APPROVAL_STATES = {"bank_executed", "confirmed", "returned", "cancelled", "rejected"}
+
 TRANSITIONS = {
     "draft": {"bank_draft", "cancelled"},
     "bank_draft": {"submitted", "draft", "on_hold", "cancelled"},
@@ -150,6 +152,14 @@ class AccountRemittanceTracking(models.Model):
         string="Last Status Note", readonly=True, tracking=True, copy=False
     )
 
+    pending_state = fields.Selection(STATES, readonly=True, copy=False, index=True)
+    approval_requested_by = fields.Many2one(
+        "res.users", readonly=True, copy=False
+    )
+    approval_requested_at = fields.Datetime(readonly=True, copy=False)
+    approval_note = fields.Text(readonly=True, copy=False)
+    approval_evidence = fields.Char(readonly=True, copy=False)
+
     _unique_payment = models.Constraint(
         "UNIQUE(payment_id)", "A payment can only have one remittance tracking record."
     )
@@ -219,11 +229,27 @@ class AccountRemittanceTracking(models.Model):
                 last_transition_by=self.env.uid,
                 transition_note=False,
                 evidence_reference=False,
+                pending_state=False,
+                approval_requested_by=False,
+                approval_requested_at=False,
+                approval_note=False,
+                approval_evidence=False,
             )
         return super().create(vals_list)
 
     def write(self, vals):
+        return self._write_remittance(vals)
+
+    def _write_remittance(self, vals, approved=False):
         vals = dict(vals)
+        if {"pending_state", "approval_requested_by", "approval_requested_at",
+            "approval_note", "approval_evidence"}.intersection(vals):
+            raise UserError(self.env._("Approval fields are protected."))
+        if "state" in vals and vals["state"] in APPROVAL_STATES and not approved:
+            raise UserError(self.env._("This status requires independent approval."))
+        self._lock_remittance()
+        if not approved and any(self.mapped("pending_state")):
+            raise UserError(self.env._("Resolve the pending approval before editing."))
         audit_fields = {
             "name",
             "last_transition_at",
@@ -288,11 +314,26 @@ class AccountRemittanceTracking(models.Model):
                         "note": note,
                         "evidence_reference": evidence,
                         "bank_reference": rec.bank_reference,
+                        "requested_by": rec.approval_requested_by.id if approved else False,
                     }
                     for rec in self
                 ]
             )
         return result
+
+    def _lock_remittance(self):
+        self.check_access("write")
+        self.flush_recordset([
+            "state", "bank_reference", "journal_id", "pending_state",
+            "approval_requested_by", "approval_note", "approval_evidence",
+        ])
+        if self.ids:
+            self.env.cr.execute(
+                "SELECT id FROM account_remittance_tracking "
+                "WHERE id IN %s ORDER BY id FOR UPDATE",
+                [tuple(self.ids)],
+            )
+            self.invalidate_recordset()
 
     def _prepare_status_change(self, vals):
         self.check_access("write")
@@ -300,14 +341,7 @@ class AccountRemittanceTracking(models.Model):
             raise UserError(
                 self.env._("Only payment managers can change remittance status.")
             )
-        self.flush_recordset(["state", "bank_reference", "journal_id"])
-        if self.ids:
-            self.env.cr.execute(
-                "SELECT id FROM account_remittance_tracking "
-                "WHERE id IN %s ORDER BY id FOR UPDATE",
-                [tuple(self.ids)],
-            )
-            self.invalidate_recordset(["state", "bank_reference", "journal_id"])
+        self._lock_remittance()
         note = (vals.get("transition_note") or "").strip()
         if not note:
             raise UserError(self.env._("A status change requires a note."))
@@ -345,16 +379,85 @@ class AccountRemittanceTracking(models.Model):
             raise UserError(self.env._("This status transition is not allowed."))
         if target not in {"draft", "cancelled"} and not self.journal_id:
             raise UserError(self.env._("Select a bank journal before processing."))
-        if target == "bank_executed" and not (
-            vals.get("bank_reference", self.bank_reference) or ""
-        ).strip():
+        if (
+            target == "bank_executed"
+            and not (vals.get("bank_reference", self.bank_reference) or "").strip()
+        ):
             raise UserError(self.env._("Bank execution requires a bank reference."))
         if target in {"bank_executed", "confirmed", "returned"} and not evidence:
             raise UserError(self.env._("This status requires an evidence reference."))
 
+    def _request_status(self, target, note, evidence):
+        self.ensure_one()
+        self._lock_remittance()
+        if not self.env.user.has_group("account_payment_order.group_account_payment"):
+            raise UserError(
+                self.env._("Only payment managers can change remittance status.")
+            )
+        if self.pending_state:
+            raise UserError(self.env._("Resolve the pending approval before editing."))
+        if target not in APPROVAL_STATES:
+            return self.write({
+                "state": target, "transition_note": note,
+                "evidence_reference": evidence,
+            })
+        note = (note or "").strip()
+        evidence = (evidence or "").strip()
+        if not note:
+            raise UserError(self.env._("A status change requires a note."))
+        self._validate_status_change({"state": target}, evidence)
+        super().write({
+            "pending_state": target,
+            "approval_requested_by": self.env.uid,
+            "approval_requested_at": fields.Datetime.now(),
+            "approval_note": note,
+            "approval_evidence": evidence,
+        })
+        self.message_post(body=self.env._("Independent approval requested."))
+        return True
+
+    def _check_independent_approver(self):
+        self.ensure_one()
+        self._lock_remittance()
+        if not self.env.user.has_group(
+            "account_remittance_tracking.group_remittance_approver"
+        ):
+            raise UserError(self.env._("Remittance approver permission required."))
+        if not self.pending_state:
+            raise UserError(self.env._("No pending approval request."))
+        if self.approval_requested_by == self.env.user:
+            raise UserError(self.env._("You cannot approve your own request."))
+
+    def _clear_approval(self):
+        super().write({
+            "pending_state": False,
+            "approval_requested_by": False,
+            "approval_requested_at": False,
+            "approval_note": False,
+            "approval_evidence": False,
+        })
+
+    def action_approve_status(self):
+        self._check_independent_approver()
+        self._write_remittance({
+            "state": self.pending_state,
+            "transition_note": self.approval_note,
+            "evidence_reference": self.approval_evidence,
+        }, approved=True)
+        self._clear_approval()
+        return True
+
+    def action_decline_status(self):
+        self._check_independent_approver()
+        self.message_post(body=self.env._("Independent approval declined."))
+        self._clear_approval()
+        return True
+
     @api.ondelete(at_uninstall=False)
     def _unlink_except_draft(self):
-        if any(rec.state != "draft" or rec.history_ids for rec in self):
+        if any(
+            rec.state != "draft" or rec.history_ids or rec.pending_state for rec in self
+        ):
             raise UserError(
                 self.env._(
                     "Only draft remittances without status history can be deleted."
@@ -390,9 +493,8 @@ class AccountRemittanceHistory(models.Model):
     from_state = fields.Selection(STATES, string="Previous Status", required=True)
     to_state = fields.Selection(STATES, string="New Status", required=True)
     changed_at = fields.Datetime(required=True)
-    changed_by = fields.Many2one(
-        "res.users", required=True, ondelete="restrict"
-    )
+    changed_by = fields.Many2one("res.users", required=True, ondelete="restrict")
+    requested_by = fields.Many2one("res.users", ondelete="restrict")
     note = fields.Text(string="Reason / Evidence", required=True)
     evidence_reference = fields.Char()
     bank_reference = fields.Char()

@@ -113,6 +113,7 @@ msgstr "السبب / الإثبات"
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__draft
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__draft
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__draft
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__draft
 msgid "Draft"
 msgstr "مسودة"
 
@@ -121,6 +122,7 @@ msgstr "مسودة"
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__bank_draft
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__bank_draft
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__bank_draft
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__bank_draft
 msgid "Draft at Sending Bank"
 msgstr "مسودة لدى البنك المصدر"
 
@@ -129,6 +131,7 @@ msgstr "مسودة لدى البنك المصدر"
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__submitted
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__submitted
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__submitted
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__submitted
 msgid "Submitted to Bank"
 msgstr "مرسلة إلى البنك"
 
@@ -137,6 +140,7 @@ msgstr "مرسلة إلى البنك"
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__processing
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__processing
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__processing
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__processing
 msgid "Bank Processing"
 msgstr "قيد المعالجة البنكية"
 
@@ -146,6 +150,7 @@ msgstr "قيد المعالجة البنكية"
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__awaiting_supplier
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__awaiting_supplier
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__awaiting_supplier
 msgid "Awaiting Supplier Confirmation"
 msgstr "في انتظار تأكيد المورد"
 
@@ -154,6 +159,7 @@ msgstr "في انتظار تأكيد المورد"
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__confirmed
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__confirmed
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__confirmed
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__confirmed
 msgid "Confirmed by Supplier"
 msgstr "مؤكدة من المورد"
 
@@ -162,6 +168,7 @@ msgstr "مؤكدة من المورد"
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__on_hold
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__on_hold
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__on_hold
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__on_hold
 msgid "On Hold"
 msgstr "معلقة"
 
@@ -170,6 +177,7 @@ msgstr "معلقة"
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__rejected
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__rejected
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__rejected
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__rejected
 msgid "Rejected"
 msgstr "مرفوضة"
 
@@ -178,6 +186,7 @@ msgstr "مرفوضة"
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__cancelled
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__cancelled
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__cancelled
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__cancelled
 msgid "Cancelled"
 msgstr "ملغاة"
 
@@ -186,6 +195,7 @@ msgstr "ملغاة"
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__returned
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__returned
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__returned
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__returned
 msgid "Returned"
 msgstr "مرتجعة"
 
@@ -399,6 +409,7 @@ msgstr "مرجع الإثبات"
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__bank_executed
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__state__bank_executed
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__bank_executed
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__bank_executed
 msgid "Executed by Bank"
 msgstr "تم التنفيذ لدى البنك"
 
@@ -461,3 +472,94 @@ msgstr "يمكن لمسؤولي المدفوعات فقط فتح هذا الإج
 #: code:addons/account_remittance_tracking/models/account_payment.py:0
 msgid "Only outbound supplier payments can be tracked here."
 msgstr "يمكن متابعة المدفوعات الصادرة للموردين فقط من هنا."
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__pending_state
+msgid "Pending State"
+msgstr "الحالة المطلوب اعتمادها"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__approval_requested_by
+msgid "Approval Requested By"
+msgstr "طالب الاعتماد"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__approval_requested_at
+msgid "Approval Requested At"
+msgstr "تاريخ طلب الاعتماد"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__approval_note
+msgid "Approval Note"
+msgstr "ملاحظات طلب الاعتماد"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__approval_evidence
+msgid "Approval Evidence"
+msgstr "إثبات طلب الاعتماد"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_history__requested_by
+msgid "Requested By"
+msgstr "طالب الاعتماد"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Approve Status"
+msgstr "اعتماد الحالة"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Decline Approval"
+msgstr "رفض طلب الاعتماد"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+msgid "Pending Approval"
+msgstr "بانتظار الاعتماد"
+
+#. module: account_remittance_tracking
+#: model:res.groups,name:account_remittance_tracking.group_remittance_approver
+msgid "Remittance Approver"
+msgstr "معتمد الحوالات"
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+msgid "Approval fields are protected."
+msgstr "حقول الاعتماد محمية."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+msgid "This status requires independent approval."
+msgstr "تتطلب هذه الحالة اعتمادًا مستقلًا."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+msgid "Resolve the pending approval before editing."
+msgstr "يجب البت في طلب الاعتماد المعلق قبل التعديل."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+msgid "Independent approval requested."
+msgstr "تم تقديم طلب اعتماد مستقل."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+msgid "Remittance approver permission required."
+msgstr "يتطلب الإجراء صلاحية معتمد الحوالات."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+msgid "No pending approval request."
+msgstr "لا يوجد طلب اعتماد معلق."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+msgid "You cannot approve your own request."
+msgstr "لا يمكنك اعتماد الطلب الذي قدمته بنفسك."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+msgid "Independent approval declined."
+msgstr "تم رفض طلب الاعتماد المستقل."
