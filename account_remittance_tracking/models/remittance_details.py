@@ -1,4 +1,6 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
+import base64
+import binascii
 import uuid
 
 from odoo import api, fields, models
@@ -29,7 +31,7 @@ class AccountRemittanceTracking(models.Model):
         string="Charge Bearer",
     )
     fee_currency_id = fields.Many2one(
-        "res.currency", string="Fee Currency",
+        "res.currency",
         default=lambda self: self.env.company.currency_id,
     )
     bank_fee = fields.Monetary(currency_field="fee_currency_id", tracking=True)
@@ -80,7 +82,9 @@ class AccountRemittanceTracking(models.Model):
                     or bill.commercial_partner_id != rec.partner_id.commercial_partner_id
                 ):
                     raise ValidationError(
-                        self.env._("Link only posted bills of the same supplier and company.")
+                        self.env._(
+                            "Link only posted bills of the same supplier and company."
+                        )
                     )
 
     def write(self, vals):
@@ -90,8 +94,10 @@ class AccountRemittanceTracking(models.Model):
         }
         if controlled.intersection(vals):
             self._lock_remittance()
-            if any(rec.state in ("confirmed", "cancelled", "rejected", "returned")
-                   for rec in self):
+            if any(
+                rec.state in ("confirmed", "cancelled", "rejected", "returned")
+                for rec in self
+            ):
                 raise UserError(self.env._("Closed remittance details are locked."))
         return super().write(vals)
 
@@ -132,7 +138,23 @@ class AccountRemittanceDocument(models.Model):
                 raise UserError(
                     self.env._("Resolve the pending approval before editing.")
                 )
+            if rec.state in ("confirmed", "cancelled", "rejected", "returned"):
+                raise UserError(self.env._("Closed remittance details are locked."))
+            self._validate_document_data(vals.get("file_data"))
         return super().create(vals_list)
+
+    @api.model
+    def _validate_document_data(self, payload):
+        try:
+            raw = base64.b64decode(payload or b"", validate=True)
+        except (ValueError, TypeError, binascii.Error) as error:
+            raise ValidationError(
+                self.env._("Invalid supporting document data.")
+            ) from error
+        if not raw or len(raw) > 10 * 1024 * 1024:
+            raise ValidationError(
+                self.env._("Upload a nonempty document of at most 10 MB.")
+            )
 
     def write(self, vals):  # pylint: disable=method-required-super
         raise UserError(self.env._("Supporting documents are read-only once added."))

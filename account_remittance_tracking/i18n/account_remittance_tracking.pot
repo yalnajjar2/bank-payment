@@ -725,3 +725,13 @@ msgstr ""
 #: code:addons/account_remittance_tracking/models/remittance_details.py:0
 msgid "Supporting documents are read-only once added."
 msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Invalid supporting document data."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Upload a nonempty document of at most 10 MB."
+msgstr ""

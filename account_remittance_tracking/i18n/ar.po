@@ -727,3 +727,13 @@ msgstr "بيانات الحوالة المغلقة محمية من التعدي�
 #: code:addons/account_remittance_tracking/models/remittance_details.py:0
 msgid "Supporting documents are read-only once added."
 msgstr "المستندات المؤيدة للقراءة فقط بعد إضافتها."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Invalid supporting document data."
+msgstr "بيانات المستند المؤيد غير صالحة."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Upload a nonempty document of at most 10 MB."
+msgstr "أرفق مستندًا غير فارغ لا يتجاوز حجمه 10 ميغابايت."
