@@ -58,3 +58,26 @@ class TestRemittanceTracking(TransactionCase):
         self._change(rec, "bank_draft")
         with self.assertRaises(UserError):
             rec.write({"amount": 200})
+
+    def test_context_cannot_skip_draft(self):
+        rec = self.model.with_context(default_state="confirmed").create({
+            "partner_id": self.partner.id, "amount": 100,
+            "journal_id": self.journal.id,
+        })
+        self.assertEqual(rec.state, "draft")
+
+    def test_rejection_and_cancellation(self):
+        rec = self._create()
+        for state in ("bank_draft", "submitted", "rejected"):
+            self._change(rec, state)
+        self.assertEqual(rec.state, "rejected")
+        with self.assertRaises(UserError):
+            self._change(rec, "confirmed")
+        other = self._create()
+        self._change(other, "cancelled")
+        self.assertEqual(other.state, "cancelled")
+
+    def test_missing_bank_journal(self):
+        rec = self._create(journal_id=False)
+        with self.assertRaises(UserError):
+            self._change(rec, "bank_draft")

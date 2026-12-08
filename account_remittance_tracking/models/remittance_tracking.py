@@ -115,6 +115,7 @@ class AccountRemittanceTracking(models.Model):
             else:
                 vals["payment_reference_snapshot"] = False
             vals.update(
+                state="draft",
                 name=self.env["ir.sequence"].next_by_code("account.remittance.tracking") or "New",
                 last_transition_at=fields.Datetime.now(),
                 last_transition_by=self.env.uid,
