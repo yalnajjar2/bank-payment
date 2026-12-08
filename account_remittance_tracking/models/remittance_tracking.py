@@ -237,13 +237,19 @@ class AccountRemittanceTracking(models.Model):
             )
         return super().create(vals_list)
 
-    def write(self, vals):
+    def write(self, vals):  # pylint: disable=method-required-super
         return self._write_remittance(vals)
 
     def _write_remittance(self, vals, approved=False):
         vals = dict(vals)
-        if {"pending_state", "approval_requested_by", "approval_requested_at",
-            "approval_note", "approval_evidence"}.intersection(vals):
+        approval_fields = {
+            "pending_state",
+            "approval_requested_by",
+            "approval_requested_at",
+            "approval_note",
+            "approval_evidence",
+        }
+        if approval_fields.intersection(vals):
             raise UserError(self.env._("Approval fields are protected."))
         if "state" in vals and vals["state"] in APPROVAL_STATES and not approved:
             raise UserError(self.env._("This status requires independent approval."))
@@ -314,7 +320,9 @@ class AccountRemittanceTracking(models.Model):
                         "note": note,
                         "evidence_reference": evidence,
                         "bank_reference": rec.bank_reference,
-                        "requested_by": rec.approval_requested_by.id if approved else False,
+                        "requested_by": (
+                            rec.approval_requested_by.id if approved else False
+                        ),
                     }
                     for rec in self
                 ]
@@ -363,7 +371,11 @@ class AccountRemittanceTracking(models.Model):
         allowed = TRANSITIONS.get(self.state, set())
         if self.state == "on_hold":
             held = self.env["account.remittance.history"].search(
-                [("remittance_id", "=", self.id), ("to_state", "=", "on_hold")],
+                [
+                    ("remittance_id", "=", self.id),
+                    ("to_state", "=", "on_hold"),
+                    ("from_state", "!=", "on_hold"),
+                ],
                 limit=1,
             )
             if held:
@@ -413,7 +425,6 @@ class AccountRemittanceTracking(models.Model):
             "approval_note": note,
             "approval_evidence": evidence,
         })
-        self.message_post(body=self.env._("Independent approval requested."))
         return True
 
     def _check_independent_approver(self):
@@ -449,8 +460,21 @@ class AccountRemittanceTracking(models.Model):
 
     def action_decline_status(self):
         self._check_independent_approver()
-        self.message_post(body=self.env._("Independent approval declined."))
+        self.env["account.remittance.history"].sudo().create(
+            {
+            "remittance_id": self.id,
+            "from_state": self.state,
+            "to_state": self.state,
+            "changed_at": fields.Datetime.now(),
+            "changed_by": self.env.uid,
+            "requested_by": self.approval_requested_by.id,
+            "note": self.env._("Independent approval declined.") + "\n" + self.approval_note,
+            "evidence_reference": self.approval_evidence,
+            "bank_reference": self.bank_reference,
+            }
+        )
         self._clear_approval()
+        self.message_post(body=self.env._("Independent approval declined."))
         return True
 
     @api.ondelete(at_uninstall=False)

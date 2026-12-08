@@ -23,7 +23,7 @@ class TestRemittanceTracking(TransactionCase):
         cls.model = cls.env["account.remittance.tracking"]
         cls.approver = new_test_user(
             cls.env, login="remittance_checker",
-            groups="account_remittance_tracking.group_remittance_approver",
+            groups="base.group_user,account_remittance_tracking.group_remittance_approver",
             company_id=cls.env.company.id,
             company_ids=[(6, 0, [cls.env.company.id])],
         )
@@ -145,7 +145,7 @@ class TestRemittanceTracking(TransactionCase):
             self._change(rec, "bank_executed")
         rec.bank_reference = "BANK-002"
         with self.assertRaises(UserError):
-            rec.write({"state": "bank_executed", "transition_note": "Missing evidence"})
+            rec._request_status("bank_executed", "Missing evidence", False)
         self._change(rec, "bank_executed")
         self.assertEqual(rec.state, "bank_executed")
 
@@ -186,6 +186,18 @@ class TestRemittanceTracking(TransactionCase):
         rec.with_user(self.approver).action_approve_status()
         rec.invalidate_recordset()
         self.assertEqual(rec.state, "bank_executed")
+        self.assertFalse(rec.pending_state)
+        self.assertEqual(rec.history_ids[0].requested_by, self.env.user)
+        self.assertEqual(rec.history_ids[0].changed_by, self.approver)
+
+    def test_decline_does_not_change_status(self):
+        rec = self._create(bank_reference="BANK-DECLINE")
+        self._change(rec, "bank_draft")
+        self._change(rec, "submitted")
+        rec._request_status("bank_executed", "Bank proof", "TEST")
+        rec.with_user(self.approver).action_decline_status()
+        rec.invalidate_recordset()
+        self.assertEqual(rec.state, "submitted")
         self.assertFalse(rec.pending_state)
         self.assertEqual(rec.history_ids[0].requested_by, self.env.user)
         self.assertEqual(rec.history_ids[0].changed_by, self.approver)

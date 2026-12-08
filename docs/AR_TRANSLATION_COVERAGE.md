@@ -20,8 +20,8 @@ require review.
 | account_payment_purchase             |         10 |    10 |
 | account_payment_purchase_stock       |          3 |     3 |
 | account_payment_sale                 |          6 |     6 |
-| account_remittance_tracking          |         77 |    77 |
+| account_remittance_tracking          |         95 |    95 |
 
-Static review: 843 nonempty entries across 14 Arabic catalogs; no duplicate msgids or
+Static review: 861 nonempty entries across 14 Arabic catalogs; no duplicate msgids or
 mismatched printf-style placeholders found by the script-based review. Not a substitute
 for gettext or Odoo import checks.
