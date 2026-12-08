@@ -18,6 +18,10 @@
                 <field name="followup_date" optional="show" />
                 <field name="last_transition_at" />
                 <field name="pending_state" optional="show" />
+                <field name="age_days" optional="show" />
+                <field name="stage_days" optional="hide" />
+                <field name="overdue_days" optional="show" />
+                <field name="aging_band" optional="hide" />
                 <field
                     name="state"
                     widget="badge"
@@ -98,6 +102,12 @@
                         <field name="approval_requested_at" />
                         <field name="approval_note" />
                         <field name="approval_evidence" />
+                    </group>
+                    <group string="Follow-up Indicators">
+                        <field name="age_days" />
+                        <field name="stage_days" />
+                        <field name="overdue_days" />
+                        <field name="aging_band" />
                     </group>
                     <group string="Status Audit">
                         <field name="last_transition_at" />
@@ -314,6 +324,16 @@
             </pivot>
         </field>
     </record>
+    <record id="view_remittance_graph" model="ir.ui.view">
+        <field name="name">account.remittance.tracking.graph</field>
+        <field name="model">account.remittance.tracking</field>
+        <field name="arch" type="xml">
+            <graph string="Remittance Volume" type="bar">
+                <field name="state" />
+                <field name="amount" type="measure" invisible="1" />
+            </graph>
+        </field>
+    </record>
     <record id="view_payment_form_remittance" model="ir.ui.view">
         <field name="name">account.payment.form.remittance.tracking</field>
         <field name="model">account.payment</field>
@@ -333,7 +353,7 @@
     <record id="action_remittance_tracking" model="ir.actions.act_window">
         <field name="name">Bank Remittance Tracking</field>
         <field name="res_model">account.remittance.tracking</field>
-        <field name="view_mode">list,kanban,form,pivot</field>
+        <field name="view_mode">list,kanban,form,pivot,graph,activity</field>
         <field name="search_view_id" ref="view_remittance_search" />
     </record>
     <menuitem

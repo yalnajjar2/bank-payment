@@ -1,4 +1,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
+from datetime import timedelta
+
+from odoo import fields
 from odoo.exceptions import UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
 from odoo.tests.common import new_test_user
@@ -235,3 +238,20 @@ class TestRemittanceTracking(TransactionCase):
             doc.unlink()
         with self.assertRaises(UserError):
             rec.unlink()
+
+    def test_followup_age_and_activity(self):
+        today = fields.Date.context_today(self.model)
+        rec = self._create(followup_date=today - timedelta(days=5))
+        self.assertEqual(rec.overdue_days, 5)
+        self.assertTrue(rec.followup_overdue)
+        activity_type = self.env.ref(
+            "account_remittance_tracking.mail_activity_remittance_followup"
+        )
+        rec._schedule_overdue_activity(activity_type)
+        rec._schedule_overdue_activity(activity_type)
+        self.assertEqual(
+            len(rec.activity_ids.filtered(
+                lambda activity: activity.activity_type_id == activity_type
+            )),
+            1,
+        )

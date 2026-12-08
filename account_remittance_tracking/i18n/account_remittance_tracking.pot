@@ -735,3 +735,83 @@ msgstr ""
 #: code:addons/account_remittance_tracking/models/remittance_details.py:0
 msgid "Upload a nonempty document of at most 10 MB."
 msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__age_days
+msgid "Age Days"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__stage_days
+msgid "Stage Days"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__overdue_days
+msgid "Overdue Days"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__followup_overdue
+msgid "Followup Overdue"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__aging_band
+msgid "Aging Band"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__aging_band__current
+msgid "0–2 Days"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__aging_band__short
+msgid "3–7 Days"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__aging_band__medium
+msgid "8–15 Days"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__aging_band__long
+msgid "16–30 Days"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__aging_band__critical
+msgid "Over 30 Days"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__aging_band__closed
+msgid "Closed"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Follow-up Indicators"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_graph
+msgid "Remittance Volume"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:mail.activity.type,name:account_remittance_tracking.mail_activity_remittance_followup
+msgid "Remittance Follow-up"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.cron,name:account_remittance_tracking.ir_cron_remittance_followup
+msgid "Remittance Overdue Follow-up"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_aging.py:0
+msgid "Overdue remittance follow-up"
+msgstr ""
