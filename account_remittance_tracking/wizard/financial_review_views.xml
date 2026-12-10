@@ -10,7 +10,12 @@
                     <field name="note" />
                 </group>
                 <footer>
-                    <button name="action_apply" type="object" string="Confirm Financial Review" class="btn-primary" />
+                    <button
+                        name="action_apply"
+                        type="object"
+                        string="Confirm Financial Review"
+                        class="btn-primary"
+                    />
                     <button special="cancel" string="Cancel" class="btn-secondary" />
                 </footer>
             </form>

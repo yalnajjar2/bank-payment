@@ -222,7 +222,6 @@ class AccountRemittanceTracking(models.Model):
                 raise UserError(self.env._("Closed remittance details are locked."))
         return super().write(vals)
 
-
     age_days = fields.Integer(compute="_compute_followup_indicators")
     stage_days = fields.Integer(compute="_compute_followup_indicators")
     overdue_days = fields.Integer(compute="_compute_followup_indicators")
