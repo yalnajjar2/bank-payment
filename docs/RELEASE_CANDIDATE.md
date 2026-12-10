@@ -1,6 +1,6 @@
-# Bank Payment Arabic — Release Candidate 1
+# Bank Payment Arabic — Release Candidate 2
 
-Module version: 19.0.1.14.1
+Module version: 19.0.1.14.2
 
 Developer: Yahya alnajjar
 
@@ -8,21 +8,18 @@ Email: y.alnajjar@outlook.sa
 
 Created by: yahya alnajjar
 
-## Package
+## Changes from RC1
 
-- Odoo 19 source distribution with all 14 addons, Arabic catalogs, and license notices.
-- Installation target: Odoo.sh or self-hosted Odoo 19.
-- Install the `account_remittance_tracking` addon and its dependencies.
-- See [Arabic installation guide](INSTALL_AR.md).
-- The package workflow generates a ZIP archive and SHA-256 checksum from a pinned
-  commit.
+- Classify Bank Remittance Tracking as an application so it appears in the Apps list.
+- Add a dedicated Transfer Management app menu with direct bank and ordinary request
+  entries, tracking, control center, partial returns, and reporting.
+- Keep existing Accounting / Vendors menus and access groups unchanged.
+- Include Arabic menu translations and automated menu-link tests.
+- Use a new version and immutable package tag; do not overwrite RC1.
 
-## Validation
+## Package and acceptance
 
-The preceding code commit passed Odoo and OCB CI, including reloading the installed
-remittance module. This candidate does not change the addon code or module version. It
-adds release packaging and formats installation documentation.
-
-This is a pre-release for staging and user acceptance testing. Production approval
-requires actual Enterprise installation, database-upgrade validation, and financial and
-technical sign-off under [UAT release gates](UAT_RELEASE_GATE.md).
+- Includes 14 Odoo 19 addons and the Arabic installation guide (INSTALL_AR.md).
+- Install or upgrade account_remittance_tracking on staging; copying code alone does
+  not install the application.
+- This candidate requires new CI and Enterprise acceptance checks before production.

@@ -667,3 +667,21 @@ class TestRemittanceTracking(TransactionCase):
         )
         with self.assertRaises(UserError):
             rec.with_user(self.approver).action_escalate_overdue()
+
+    def test_transfer_app_menu_links_existing_request_actions(self):
+        root = self.env.ref("account_remittance_tracking.menu_remittance_app")
+        for menu_id, action_id in (
+            ("app_bank_requests", "action_bank_transfer_request"),
+            ("app_ordinary_requests", "action_ordinary_transfer_request"),
+        ):
+            menu = self.env.ref("account_remittance_tracking." + menu_id)
+            action = self.env.ref("account_remittance_tracking." + action_id)
+            self.assertEqual(menu.parent_id, root)
+            self.assertEqual(menu.action, action)
+            self.assertEqual(action.res_model, "account.transfer.request")
+        self.assertFalse(root.parent_id)
+        self.assertTrue(
+            self.env["ir.module.module"]
+            .search([("name", "=", "account_remittance_tracking")], limit=1)
+            .application
+        )

@@ -293,6 +293,7 @@ msgstr ""
 #: model:ir.actions.act_window,name:account_remittance_tracking.action_remittance_tracking
 #: model:ir.ui.menu,name:account_remittance_tracking.menu_remittance_tracking
 #: code:addons/account_remittance_tracking/models/account_payment.py:0
+#: model:ir.ui.menu,name:account_remittance_tracking.app_bank_tracking
 msgid "Bank Remittance Tracking"
 msgstr ""
 
@@ -1005,12 +1006,14 @@ msgstr ""
 #. module: account_remittance_tracking
 #: model:ir.actions.act_window,name:account_remittance_tracking.action_bank_transfer_request
 #: model:ir.ui.menu,name:account_remittance_tracking.menu_bank_transfer_request
+#: model:ir.ui.menu,name:account_remittance_tracking.app_bank_requests
 msgid "Bank Transfer Requests"
 msgstr ""
 
 #. module: account_remittance_tracking
 #: model:ir.actions.act_window,name:account_remittance_tracking.action_ordinary_transfer_request
 #: model:ir.ui.menu,name:account_remittance_tracking.menu_ordinary_transfer_request
+#: model:ir.ui.menu,name:account_remittance_tracking.app_ordinary_requests
 msgid "Ordinary Transfer Requests"
 msgstr ""
 
@@ -1097,6 +1100,7 @@ msgstr ""
 #. module: account_remittance_tracking
 #: model:ir.actions.act_window,name:account_remittance_tracking.action_ordinary_remittance_tracking
 #: model:ir.ui.menu,name:account_remittance_tracking.menu_ordinary_remittance_tracking
+#: model:ir.ui.menu,name:account_remittance_tracking.app_ordinary_tracking
 msgid "Ordinary Remittance Tracking"
 msgstr ""
 
@@ -1384,6 +1388,7 @@ msgstr ""
 #. module: account_remittance_tracking
 #: model:ir.actions.act_window,name:account_remittance_tracking.action_partial_returns
 #: model:ir.ui.menu,name:account_remittance_tracking.menu_partial_returns
+#: model:ir.ui.menu,name:account_remittance_tracking.app_partial_returns
 msgid "Partial Remittance Returns"
 msgstr ""
 
@@ -1509,6 +1514,7 @@ msgstr ""
 #: model:ir.ui.menu,name:account_remittance_tracking.menu_remittance_control_center
 #: model:ir.actions.server,name:account_remittance_tracking.action_remittance_control_center
 #: model:ir.model,name:account_remittance_tracking.model_account_remittance_control_center
+#: model:ir.ui.menu,name:account_remittance_tracking.app_control_center
 msgid "Remittance Control Center"
 msgstr ""
 
@@ -1783,6 +1789,7 @@ msgstr ""
 #: model:ir.actions.report,name:account_remittance_tracking.action_print_register_report
 #: model:ir.ui.menu,name:account_remittance_tracking.menu_register_report
 #: code:addons/account_remittance_tracking/wizard/register_report.py:0
+#: model:ir.ui.menu,name:account_remittance_tracking.app_register_report
 msgid "Remittance Register Report"
 msgstr ""
 
@@ -1942,4 +1949,9 @@ msgstr ""
 #. module: account_remittance_tracking
 #: model:ir.cron,cron_name:account_remittance_tracking.ir_cron_remittance_escalation
 msgid "Remittance Overdue Escalation"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.ui.menu,name:account_remittance_tracking.menu_remittance_app
+msgid "Transfer Management"
 msgstr ""
