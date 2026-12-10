@@ -553,3 +553,39 @@ class TestRemittanceTracking(TransactionCase):
             entry.write({"note": "Changed"})
         with self.assertRaises(UserError):
             entry.unlink()
+
+    def test_followup_log_reschedules_main_deadline(self):
+        today = fields.Date.context_today(self.model)
+        rec = self._create(followup_date=today - timedelta(days=1))
+        activity_type = self.env.ref(
+            "account_remittance_tracking.mail_activity_remittance_followup"
+        )
+        rec._schedule_overdue_activity(activity_type)
+        next_date = today + timedelta(days=3)
+        self.env["account.remittance.followup"].create(
+            {
+                "remittance_id": rec.id,
+                "note": "Provider promised an update",
+                "next_contact_date": next_date,
+            }
+        )
+        self.assertEqual(rec.followup_date, next_date)
+        self.assertEqual(rec.followup_log_count, 1)
+        self.assertEqual(
+            rec.activity_ids.filtered(
+                lambda activity: activity.activity_type_id == activity_type
+            ).date_deadline,
+            next_date,
+        )
+
+    def test_followup_due_today_creates_activity(self):
+        rec = self._create(followup_date=fields.Date.context_today(self.model))
+        activity_type = self.env.ref(
+            "account_remittance_tracking.mail_activity_remittance_followup"
+        )
+        rec._schedule_overdue_activity(activity_type)
+        self.assertTrue(
+            rec.activity_ids.filtered(
+                lambda activity: activity.activity_type_id == activity_type
+            )
+        )

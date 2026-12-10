@@ -1722,3 +1722,28 @@ msgstr "سجل إجراءات المتابعة"
 #: model:ir.model,name:account_remittance_tracking.model_account_remittance_followup
 msgid "Remittance Follow-up Entry"
 msgstr "إجراء متابعة حوالة"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__followup_log_count
+msgid "Followup Log Count"
+msgstr "عدد إجراءات المتابعة"
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Cannot reschedule a closed or pending remittance."
+msgstr "لا يمكن إعادة جدولة حوالة مغلقة أو بانتظار الاعتماد."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Scheduled remittance follow-up"
+msgstr "متابعة حوالة مجدولة"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+msgid "Follow-up Due Today"
+msgstr "متابعة مستحقة اليوم"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+msgid "No Follow-up Date"
+msgstr "دون موعد متابعة"

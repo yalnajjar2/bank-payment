@@ -23,6 +23,8 @@
                 <field name="age_days" optional="show" />
                 <field name="stage_days" optional="hide" />
                 <field name="overdue_days" optional="show" />
+                <field name="last_contact_at" optional="hide" />
+                <field name="followup_log_count" optional="hide" />
                 <field name="aging_band" optional="hide" />
                 <field
                     name="state"
@@ -186,6 +188,7 @@
                         <field name="overdue_days" />
                         <field name="aging_band" />
                         <field name="last_contact_at" />
+                        <field name="followup_log_count" />
                     </group>
                     <group string="Status Audit">
                         <field name="last_transition_at" />
@@ -350,6 +353,16 @@
                     name="overdue"
                     string="Overdue Follow-up"
                     domain="[('followup_date', '&lt;', context_today().strftime('%Y-%m-%d')), ('state', 'not in', ['confirmed','rejected','cancelled','returned'])]"
+                />
+                <filter
+                    name="due_today"
+                    string="Follow-up Due Today"
+                    domain="[('followup_date','=',context_today().strftime('%Y-%m-%d')),('state','not in',['confirmed','rejected','cancelled','returned'])]"
+                />
+                <filter
+                    name="no_followup"
+                    string="No Follow-up Date"
+                    domain="[('followup_date','=',False),('state','not in',['confirmed','rejected','cancelled','returned'])]"
                 />
                 <filter
                     name="approval_pending"
@@ -571,6 +584,8 @@
                 <field name="expected_receipt_date" optional="hide" />
                 <field name="followup_date" optional="show" />
                 <field name="overdue_days" optional="show" />
+                <field name="last_contact_at" optional="hide" />
+                <field name="followup_log_count" optional="hide" />
                 <field name="responsible_id" optional="show" />
                 <field name="payment_id" optional="hide" />
                 <field name="partial_return_amount" optional="hide" />
@@ -621,6 +636,8 @@
                 <field name="expected_receipt_date" optional="hide" />
                 <field name="followup_date" optional="show" />
                 <field name="overdue_days" optional="show" />
+                <field name="last_contact_at" optional="hide" />
+                <field name="followup_log_count" optional="hide" />
                 <field name="responsible_id" optional="show" />
                 <field name="payment_id" optional="hide" />
                 <field name="partial_return_amount" optional="hide" />

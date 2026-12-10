@@ -50,11 +50,14 @@ class AccountRemittanceTracking(models.Model):
     )
     last_contact_at = fields.Datetime(compute="_compute_last_contact", store=True)
 
+    followup_log_count = fields.Integer(compute="_compute_last_contact")
+
     @api.depends("followup_log_ids.create_date")
     def _compute_last_contact(self):
         for rec in self:
             dates = rec.followup_log_ids.mapped("create_date")
             rec.last_contact_at = max(filter(None, dates), default=False)
+            rec.followup_log_count = len(rec.followup_log_ids)
 
     def action_record_followup(self):
         self.ensure_one()
@@ -568,7 +571,7 @@ class AccountRemittanceTracking(models.Model):
         records = self.search(
             [
                 ("state", "not in", list(CLOSED_STATES)),
-                ("followup_date", "<", today),
+                ("followup_date", "<=", today),
                 ("responsible_id", "!=", False),
                 ("responsible_id.active", "=", True),
                 (
@@ -587,7 +590,9 @@ class AccountRemittanceTracking(models.Model):
     def _schedule_overdue_activity(self, activity_type):
         self.ensure_one()
         self._lock_remittance()
-        if self.state in CLOSED_STATES or not self.followup_overdue:
+        if self.state in CLOSED_STATES or not self.followup_date:
+            return
+        if self.followup_date > fields.Date.context_today(self):
             return
         if self.activity_ids.filtered(
             lambda activity: activity.activity_type_id == activity_type
@@ -601,7 +606,7 @@ class AccountRemittanceTracking(models.Model):
             activity_type_id=activity_type.id,
             date_deadline=self.followup_date,
             user_id=self.responsible_id.id,
-            summary=self.env._("Overdue remittance follow-up"),
+            summary=self.env._("Scheduled remittance follow-up"),
         )
 
 
@@ -903,6 +908,12 @@ class AccountRemittanceFollowup(models.Model):
             )
             rec.ensure_one()
             rec._lock_remittance()
+            if vals.get("next_contact_date") and (
+                rec.state in CLOSED_STATES or rec.pending_state
+            ):
+                raise UserError(
+                    self.env._("Cannot reschedule a closed or pending remittance.")
+                )
             if not (vals.get("note") or "").strip():
                 raise ValidationError(self.env._("Enter the follow-up outcome."))
             if vals.get("next_contact_date") and (
@@ -911,7 +922,22 @@ class AccountRemittanceFollowup(models.Model):
             ):
                 raise ValidationError(self.env._("Next contact cannot be in the past."))
         entries = super().create(vals_list)
+        for entry in entries:
+            if entry.next_contact_date:
+                entry._reschedule_followup()
         return entries
+
+    def _reschedule_followup(self):
+        self.ensure_one()
+        rec = self.remittance_id
+        rec.write({"followup_date": self.next_contact_date})
+        activity_type = self.env.ref(
+            "account_remittance_tracking.mail_activity_remittance_followup"
+        )
+        activities = rec.activity_ids.filtered(
+            lambda activity: activity.activity_type_id == activity_type
+        )
+        activities.write({"date_deadline": self.next_contact_date})
 
     def write(self, vals):  # pylint: disable=method-required-super
         raise UserError(self.env._("Follow-up history is read-only."))
