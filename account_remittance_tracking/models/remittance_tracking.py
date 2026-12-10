@@ -282,6 +282,11 @@ class AccountRemittanceTracking(models.Model):
         if approval_fields.intersection(vals):
             raise UserError(self.env._("Approval fields are protected."))
         self._check_approval_write(vals, approved)
+        if "bank_reference" in vals and any(
+            rec.state in {"confirmed", "returned", "cancelled", "rejected"}
+            for rec in self
+        ):
+            raise UserError(self.env._("Closed remittance details are locked."))
         audit_fields = {
             "name",
             "last_transition_at",
@@ -470,10 +475,10 @@ class AccountRemittanceTracking(models.Model):
             raise UserError(self.env._("This status transition is not allowed."))
         if target not in {"draft", "cancelled"} and not self.journal_id:
             raise UserError(self.env._("Select a bank journal before processing."))
-        if (
-            target == "bank_executed"
-            and not (vals.get("bank_reference", self.bank_reference) or "").strip()
-        ):
+        reference = vals.get("bank_reference", self.bank_reference)
+        if self.channel == "ordinary":
+            reference = self.provider_transaction_reference or reference
+        if target == "bank_executed" and not (reference or "").strip():
             raise UserError(self.env._("Bank execution requires a bank reference."))
         if target in {"bank_executed", "confirmed", "returned"} and not evidence:
             raise UserError(self.env._("This status requires an evidence reference."))

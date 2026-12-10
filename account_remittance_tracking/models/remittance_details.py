@@ -23,6 +23,60 @@ class AccountRemittanceTracking(models.Model):
         required=True,
         tracking=True,
     )
+    request_reference = fields.Char(
+        compute="_compute_register_milestones", store=True, index=True
+    )
+    submitted_to_provider_at = fields.Datetime(
+        compute="_compute_register_milestones", store=True, index=True
+    )
+    executed_at = fields.Datetime(
+        compute="_compute_register_milestones", store=True, index=True
+    )
+    supplier_confirmed_at = fields.Datetime(
+        compute="_compute_register_milestones", store=True, index=True
+    )
+    returned_at = fields.Datetime(
+        compute="_compute_register_milestones", store=True, index=True
+    )
+    beneficiary_bank_id = fields.Many2one(
+        "res.partner.bank", compute="_compute_beneficiary_bank"
+    )
+    ordinary_network = fields.Char(string="Transfer Network", tracking=True, index=True)
+    payout_location = fields.Char(tracking=True)
+    provider_transaction_reference = fields.Char(tracking=True, index=True)
+    expected_receipt_date = fields.Date(tracking=True, index=True)
+
+    @api.depends(
+        "transfer_request_ids.name",
+        "history_ids.from_state",
+        "history_ids.to_state",
+        "history_ids.changed_at",
+    )
+    def _compute_register_milestones(self):
+        stages = {
+            "submitted": "submitted_to_provider_at",
+            "bank_executed": "executed_at",
+            "confirmed": "supplier_confirmed_at",
+            "returned": "returned_at",
+        }
+        for rec in self:
+            rec.request_reference = ", ".join(rec.transfer_request_ids.mapped("name"))
+            for field in stages.values():
+                rec[field] = False
+            for event in rec.history_ids.sorted(lambda h: (h.changed_at, h.id)):
+                if event.from_state != event.to_state and event.to_state in stages:
+                    field = stages[event.to_state]
+                    if not rec[field]:
+                        rec[field] = event.changed_at
+
+    @api.depends("transfer_request_ids.beneficiary_bank_id", "payment_id.partner_bank_id")
+    def _compute_beneficiary_bank(self):
+        for rec in self:
+            rec.beneficiary_bank_id = (
+                rec.transfer_request_ids.beneficiary_bank_id
+                or rec.payment_id.partner_bank_id
+            )
+
     swift_reference = fields.Char(string="SWIFT Reference", copy=False, index=True)
     uetr = fields.Char(string="UETR", copy=False, index=True)
     charge_bearer = fields.Selection(
@@ -318,6 +372,15 @@ class AccountRemittanceTracking(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
+            for key in (
+                "request_reference",
+                "submitted_to_provider_at",
+                "executed_at",
+                "supplier_confirmed_at",
+                "returned_at",
+                "beneficiary_bank_id",
+            ):
+                vals.pop(key, None)
             if "partial_return_ids" in vals or self.env.context.get(
                 "default_partial_return_ids"
             ):
@@ -372,6 +435,16 @@ class AccountRemittanceTracking(models.Model):
                     )
 
     def write(self, vals):
+        protected = {
+            "request_reference",
+            "submitted_to_provider_at",
+            "executed_at",
+            "supplier_confirmed_at",
+            "returned_at",
+            "beneficiary_bank_id",
+        }
+        if protected.intersection(vals):
+            raise UserError(self.env._("Audit fields cannot be changed manually."))
         if "partial_return_ids" in vals:
             raise UserError(self.env._("Create partial returns separately."))
         review_fields = {
@@ -392,6 +465,9 @@ class AccountRemittanceTracking(models.Model):
             "bank_fee",
             "invoice_ids",
             "document_ids",
+            "ordinary_network",
+            "payout_location",
+            "provider_transaction_reference",
         }
         if controlled.intersection(vals):
             self._lock_remittance()

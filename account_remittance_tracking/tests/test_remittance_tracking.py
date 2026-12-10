@@ -510,3 +510,28 @@ class TestRemittanceTracking(TransactionCase):
         partial.with_user(self.approver).action_approve()
         with self.assertRaises(UserError):
             partial._complete_refund_review(self.env["account.payment"], "Review")
+
+    def test_register_milestones_are_derived_from_history(self):
+        rec = self._create(bank_reference="TIMELINE-01")
+        for state in ("bank_draft", "submitted", "bank_executed"):
+            self._change(rec, state)
+        self.assertTrue(rec.submitted_to_provider_at)
+        self.assertTrue(rec.executed_at)
+        self.assertFalse(rec.supplier_confirmed_at)
+        with self.assertRaises(UserError):
+            rec.write({"executed_at": fields.Datetime.now()})
+        for state in ("awaiting_supplier", "confirmed"):
+            self._change(rec, state)
+        self.assertTrue(rec.supplier_confirmed_at)
+
+    def test_ordinary_provider_reference_supports_execution(self):
+        rec = self._create(
+            channel="ordinary",
+            provider_name="Exchange house",
+            ordinary_network="Local network",
+            provider_transaction_reference="ORD-001",
+        )
+        for state in ("bank_draft", "submitted", "bank_executed"):
+            self._change(rec, state)
+        self.assertTrue(rec.executed_at)
+        self.assertEqual(rec.provider_transaction_reference, "ORD-001")

@@ -1531,3 +1531,93 @@ msgstr "تعكس المؤشرات الشركة الحالية وصلاحيات �
 #: code:addons/account_remittance_tracking/wizard/control_center.py:0
 msgid "Unknown control center metric."
 msgstr "مؤشر رقابي غير معروف."
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__request_reference
+msgid "Request Reference"
+msgstr "مرجع طلب التحويل"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__submitted_to_provider_at
+msgid "Submitted To Provider At"
+msgstr "تاريخ الإرسال للجهة المنفذة"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__executed_at
+msgid "Executed At"
+msgstr "تاريخ التنفيذ"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__supplier_confirmed_at
+msgid "Supplier Confirmed At"
+msgstr "تاريخ تأكيد المستفيد"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__returned_at
+msgid "Returned At"
+msgstr "تاريخ الارتجاع"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__beneficiary_bank_id
+msgid "Beneficiary Bank"
+msgstr "حساب المستفيد البنكي"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__ordinary_network
+msgid "Transfer Network"
+msgstr "شبكة التحويل"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__payout_location
+msgid "Payout Location"
+msgstr "مكان صرف الحوالة"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__provider_transaction_reference
+msgid "Provider Transaction Reference"
+msgstr "رقم الحوالة لدى الجهة المنفذة"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__expected_receipt_date
+msgid "Expected Receipt Date"
+msgstr "تاريخ الاستلام المتوقع"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Execution Timeline"
+msgstr "التسلسل الزمني للتنفيذ"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Ordinary Transfer Details"
+msgstr "بيانات الحوالة العادية"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Fees and Supplier Bills"
+msgstr "الرسوم وفواتير المورد"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_bank_remittance_register
+msgid "Bank Remittance Register"
+msgstr "سجل متابعة الحوالات البنكية"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_ordinary_remittance_register
+msgid "Ordinary Remittance Register"
+msgstr "سجل متابعة الحوالات العادية"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+msgid "Not Yet Executed"
+msgstr "لم تنفذ بعد"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+msgid "Receipt Date Exceeded"
+msgstr "تجاوزت موعد الاستلام المتوقع"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+msgid "Partial Returns"
+msgstr "ارتجاعات جزئية"
