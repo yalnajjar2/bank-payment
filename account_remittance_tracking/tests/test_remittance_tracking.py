@@ -648,8 +648,11 @@ class TestRemittanceTracking(TransactionCase):
         activity_type = self.env.ref(
             "account_remittance_tracking.mail_activity_remittance_escalation"
         )
-        rec.action_escalate_overdue()
-        rec.action_escalate_overdue()
+        with self.assertRaises(UserError):
+            rec.action_escalate_overdue()
+        rec.with_user(self.approver).action_escalate_overdue()
+        rec.with_user(self.approver).action_escalate_overdue()
+        rec.invalidate_recordset()
         activities = rec.activity_ids.filtered(
             lambda activity: activity.activity_type_id == activity_type
         )
@@ -663,4 +666,4 @@ class TestRemittanceTracking(TransactionCase):
             escalation_officer_id=self.approver.id,
         )
         with self.assertRaises(UserError):
-            rec.action_escalate_overdue()
+            rec.with_user(self.approver).action_escalate_overdue()

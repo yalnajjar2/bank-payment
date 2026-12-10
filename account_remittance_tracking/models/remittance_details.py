@@ -134,9 +134,11 @@ class AccountRemittanceTracking(models.Model):
             or self.company_id not in officer.company_ids
         ):
             return False
-        if not self.with_user(officer).with_context(
-            allowed_company_ids=[self.company_id.id]
-        ).has_access("read"):
+        if (
+            not self.with_user(officer)
+            .with_context(allowed_company_ids=[self.company_id.id])
+            .has_access("read")
+        ):
             return False
         activity_type = self.env.ref(
             "account_remittance_tracking.mail_activity_remittance_escalation"
@@ -693,9 +695,11 @@ class AccountRemittanceTracking(models.Model):
             return
         if self.company_id not in self.responsible_id.company_ids:
             return
-        if not self.with_user(self.responsible_id).with_context(
-            allowed_company_ids=[self.company_id.id]
-        ).has_access("read"):
+        if (
+            not self.with_user(self.responsible_id)
+            .with_context(allowed_company_ids=[self.company_id.id])
+            .has_access("read")
+        ):
             return
         self.activity_schedule(
             activity_type_id=activity_type.id,
