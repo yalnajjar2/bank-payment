@@ -100,6 +100,7 @@ class AccountRemittanceTracking(models.Model):
             ("open", "Operationally Open"),
             ("exception", "Accounting Exception"),
             ("partial_return", "Partial Return Review Required"),
+            ("partial_reviewed", "Partial Returns Reviewed"),
             ("exception_resolved", "Accounting Exception Resolved"),
             ("pending", "Pending Accounting Checks"),
             ("ready", "Ready for Financial Review"),
@@ -111,6 +112,11 @@ class AccountRemittanceTracking(models.Model):
     @api.depends(
         "state",
         "partial_return_ids.state",
+        "partial_return_ids.accounting_reviewed_by",
+        "partial_return_ids.refund_payment_id.state",
+        "partial_return_ids.refund_payment_id.move_id.state",
+        "partial_return_ids.refund_payment_id.is_matched",
+        "partial_return_ids.refund_payment_id.reconciled_statement_line_ids",
         "payment_id.state",
         "payment_id.move_id.state",
         "payment_id.is_matched",
@@ -133,8 +139,18 @@ class AccountRemittanceTracking(models.Model):
     )
     def _compute_financial_state(self):
         for rec in self:
-            if rec.partial_return_ids.filtered(lambda r: r.state == "approved"):
-                rec.financial_state = "partial_return"
+            partials = rec.partial_return_ids.filtered(lambda r: r.state == "approved")
+            pending = rec.partial_return_ids.filtered(lambda r: r.state == "pending")
+            if pending or partials:
+                rec.financial_state = (
+                    "partial_reviewed"
+                    if not pending
+                    and rec.state == "confirmed"
+                    and rec.payment_id.move_id.state == "posted"
+                    and rec.payment_id.is_matched
+                    and all(p._refund_checks_pass() for p in partials)
+                    else "partial_return"
+                )
             elif rec.state in {"rejected", "cancelled", "returned"}:
                 rec.financial_state = (
                     "exception_resolved"
@@ -219,7 +235,7 @@ class AccountRemittanceTracking(models.Model):
         self._lock_remittance()
         if not self.env.user.has_group("account.group_account_manager"):
             raise UserError(self.env._("Accounting manager permission required."))
-        if self.partial_return_amount:
+        if self.partial_return_ids.filtered(lambda r: r.state != "rejected"):
             raise UserError(
                 self.env._("Partial returns require separate accounting review.")
             )
@@ -262,8 +278,10 @@ class AccountRemittanceTracking(models.Model):
         self._lock_remittance()
         if not self.env.user.has_group("account.group_account_manager"):
             raise UserError(self.env._("Accounting manager permission required."))
-        if self.partial_return_amount:
-            raise UserError(self.env._("Partial returns require separate accounting review."))
+        if self.partial_return_ids.filtered(lambda r: r.state != "rejected"):
+            raise UserError(
+                self.env._("Partial returns require separate accounting review.")
+            )
         if self.state != "confirmed" or not self._financial_checks_pass():
             raise UserError(
                 self.env._("Complete the accounting checks before closure.")
@@ -298,6 +316,10 @@ class AccountRemittanceTracking(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
+            if "partial_return_ids" in vals or self.env.context.get(
+                "default_partial_return_ids"
+            ):
+                raise UserError(self.env._("Create partial returns separately."))
             vals.update(
                 accounting_reviewed_by=False,
                 accounting_reviewed_at=False,
@@ -348,6 +370,8 @@ class AccountRemittanceTracking(models.Model):
                     )
 
     def write(self, vals):
+        if "partial_return_ids" in vals:
+            raise UserError(self.env._("Create partial returns separately."))
         review_fields = {
             "accounting_reviewed_by",
             "accounting_reviewed_at",
@@ -566,6 +590,16 @@ class AccountRemittancePartialReturn(models.Model):
     reviewed_by = fields.Many2one("res.users", readonly=True, copy=False)
     reviewed_at = fields.Datetime(readonly=True, copy=False)
 
+    refund_payment_id = fields.Many2one(
+        "account.payment", readonly=True, copy=False, ondelete="restrict"
+    )
+    accounting_reviewed_by = fields.Many2one("res.users", readonly=True, copy=False)
+    accounting_reviewed_at = fields.Datetime(readonly=True, copy=False)
+    accounting_review_note = fields.Text(readonly=True, copy=False)
+
+    _unique_refund = models.Constraint(
+        "UNIQUE(refund_payment_id)", "A refund payment can only be used once."
+    )
     _unique_reference = models.Constraint(
         "UNIQUE(remittance_id, reference)",
         "Return reference must be unique per remittance.",
@@ -591,7 +625,8 @@ class AccountRemittancePartialReturn(models.Model):
         ):
             raise ValidationError(
                 self.env._(
-                    "Cumulative partial returns must be positive and below the original amount."
+                    "Cumulative partial returns must be positive "
+                    "and below the original amount."
                 )
             )
         if not (self.reference or "").strip() or not (self.note or "").strip():
@@ -609,6 +644,10 @@ class AccountRemittancePartialReturn(models.Model):
                 reviewed_by=False,
                 reviewed_at=False,
                 reference=(vals.get("reference") or "").strip(),
+                refund_payment_id=False,
+                accounting_reviewed_by=False,
+                accounting_reviewed_at=False,
+                accounting_review_note=False,
             )
         records = super().create(vals_list)
         for rec in records.sorted(lambda r: r.remittance_id.id):
@@ -641,6 +680,69 @@ class AccountRemittancePartialReturn(models.Model):
                 "state": target,
                 "reviewed_by": self.env.uid,
                 "reviewed_at": fields.Datetime.now(),
+            }
+        )
+
+    def _valid_refund_payment(self, payment):
+        self.ensure_one()
+        return bool(
+            payment
+            and payment.payment_type == "inbound"
+            and payment.partner_type == "supplier"
+            and payment.company_id == self.company_id
+            and payment.partner_id == self.remittance_id.partner_id
+            and payment.currency_id == self.currency_id
+            and self.currency_id.compare_amounts(payment.amount, self.amount) == 0
+            and payment.move_id.state == "posted"
+            and payment.state in {"paid", "in_process"}
+            and payment.journal_id.type == "bank"
+            and payment.is_matched
+            and payment.reconciled_statement_line_ids
+        )
+
+    def _refund_checks_pass(self):
+        self.ensure_one()
+        return bool(
+            self.accounting_reviewed_by
+            and self._valid_refund_payment(self.refund_payment_id)
+        )
+
+    def action_review_refund(self):
+        self.ensure_one()
+        self.check_access("read")
+        if not self.env.user.has_group("account.group_account_manager"):
+            raise UserError(self.env._("Accounting manager permission required."))
+        if self.state != "approved" or self.accounting_reviewed_by:
+            raise UserError(
+                self.env._("Only unreviewed approved returns can be reviewed.")
+            )
+        return {
+            "type": "ir.actions.act_window",
+            "res_model": "account.remittance.refund.review",
+            "name": self.env._("Review Refund Payment"),
+            "view_mode": "form",
+            "target": "new",
+            "context": {"default_return_id": self.id},
+        }
+
+    def _complete_refund_review(self, payment, note):
+        self.ensure_one()
+        self.remittance_id._lock_remittance()
+        self.invalidate_recordset()
+        self.action_review_refund()
+        payment.check_access("read")
+        if not self._valid_refund_payment(payment):
+            raise UserError(
+                self.env._("Select a matched inbound supplier payment for this return.")
+            )
+        if not (note or "").strip():
+            raise UserError(self.env._("Enter the financial review reference."))
+        return super(AccountRemittancePartialReturn, self.sudo()).write(
+            {
+                "refund_payment_id": payment.id,
+                "accounting_reviewed_by": self.env.uid,
+                "accounting_reviewed_at": fields.Datetime.now(),
+                "accounting_review_note": note.strip(),
             }
         )
 

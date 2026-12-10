@@ -578,6 +578,7 @@ class AccountRemittanceTracking(models.Model):
             or rec.history_ids
             or rec.pending_state
             or rec.document_ids
+            or rec.partial_return_ids
             for rec in self
         ):
             raise UserError(

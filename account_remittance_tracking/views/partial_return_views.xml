@@ -21,6 +21,13 @@
                         groups="account_remittance_tracking.group_remittance_approver"
                         invisible="state != 'pending' or not id"
                     />
+                    <button
+                        name="action_review_refund"
+                        type="object"
+                        string="Review Refund Payment"
+                        groups="account.group_account_manager"
+                        invisible="state != 'approved' or accounting_reviewed_by"
+                    />
                     <field name="state" widget="statusbar" />
                 </header>
                 <sheet>
@@ -34,6 +41,10 @@
                         <field name="create_uid" />
                         <field name="reviewed_by" />
                         <field name="reviewed_at" />
+                        <field name="refund_payment_id" />
+                        <field name="accounting_reviewed_by" />
+                        <field name="accounting_reviewed_at" />
+                        <field name="accounting_review_note" />
                     </group>
                 </sheet>
                 <chatter />

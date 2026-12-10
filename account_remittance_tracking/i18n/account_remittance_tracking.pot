@@ -1441,3 +1441,43 @@ msgstr ""
 #: model:ir.model.constraint,message:account_remittance_tracking.constraint_account_remittance_partial_return_unique_reference
 msgid "Return reference must be unique per remittance."
 msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__financial_state__partial_reviewed
+msgid "Partial Returns Reviewed"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_partial_return__refund_payment_id
+msgid "Refund Payment"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model,name:account_remittance_tracking.model_account_remittance_refund_review
+msgid "Partial Return Financial Review"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.constraint,message:account_remittance_tracking.constraint_account_remittance_partial_return_unique_refund
+msgid "A refund payment can only be used once."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_partial_return_form
+msgid "Review Refund Payment"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Only unreviewed approved returns can be reviewed."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Select a matched inbound supplier payment for this return."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Create partial returns separately."
+msgstr ""

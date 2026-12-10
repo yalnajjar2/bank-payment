@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_refund_review_form" model="ir.ui.view">
+        <field name="name">account.remittance.refund.review.form</field>
+        <field name="model">account.remittance.refund.review</field>
+        <field name="arch" type="xml">
+            <form string="Review Refund Payment">
+                <group>
+                    <field name="return_id" />
+                    <field name="payment_id" />
+                    <field name="note" />
+                </group>
+                <footer>
+                    <button
+                        name="action_apply"
+                        type="object"
+                        string="Confirm Financial Review"
+                        class="btn-primary"
+                    />
+                    <button special="cancel" string="Cancel" class="btn-secondary" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

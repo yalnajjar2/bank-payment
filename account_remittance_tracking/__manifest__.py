@@ -18,6 +18,7 @@
         "data/remittance_followup.xml",
         "wizard/remittance_transition_views.xml",
         "wizard/financial_review_views.xml",
+        "wizard/refund_review_views.xml",
         "views/remittance_tracking_views.xml",
         "views/transfer_request_views.xml",
         "views/payment_order_remittance.xml",
