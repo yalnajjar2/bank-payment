@@ -51,7 +51,6 @@ class AccountRemittanceTracking(models.Model):
         copy=False,
     )
 
-
     bank_matched = fields.Boolean(related="payment_id.is_matched")
     payment_reconciled = fields.Boolean(related="payment_id.is_reconciled")
     accounting_reviewed_by = fields.Many2one("res.users", readonly=True, copy=False)
@@ -68,13 +67,14 @@ class AccountRemittanceTracking(models.Model):
         compute="_compute_financial_state",
     )
 
-
     @api.depends(
         "state",
         "payment_id.state",
         "payment_id.move_id.state",
         "payment_id.is_matched",
         "payment_id.is_reconciled",
+        "payment_id.reconciled_statement_line_ids",
+        "payment_id.reconciled_bill_ids",
         "invoice_ids",
         "accounting_reviewed_by",
         "channel",
@@ -104,7 +104,7 @@ class AccountRemittanceTracking(models.Model):
         ):
             return False
         if self.invoice_ids and (
-            self.invoice_ids - payment.reconciled_bill_ids
+            not payment.is_reconciled or self.invoice_ids - payment.reconciled_bill_ids
         ):
             return False
         return True
@@ -115,7 +115,9 @@ class AccountRemittanceTracking(models.Model):
         if not self.env.user.has_group("account.group_account_manager"):
             raise UserError(self.env._("Accounting manager permission required."))
         if self.state != "confirmed" or not self._financial_checks_pass():
-            raise UserError(self.env._("Complete the accounting checks before closure."))
+            raise UserError(
+                self.env._("Complete the accounting checks before closure.")
+            )
         if self.pending_state:
             raise UserError(self.env._("Resolve the pending approval before editing."))
         if self.accounting_reviewed_by:
@@ -135,11 +137,23 @@ class AccountRemittanceTracking(models.Model):
         note = (note or "").strip()
         if not note:
             raise UserError(self.env._("Enter the financial review reference."))
-        return super().write({
-            "accounting_reviewed_by": self.env.uid,
-            "accounting_reviewed_at": fields.Datetime.now(),
-            "accounting_review_note": note,
-        })
+        return super().write(
+            {
+                "accounting_reviewed_by": self.env.uid,
+                "accounting_reviewed_at": fields.Datetime.now(),
+                "accounting_review_note": note,
+            }
+        )
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            vals.update(
+                accounting_reviewed_by=False,
+                accounting_reviewed_at=False,
+                accounting_review_note=False,
+            )
+        return super().create(vals_list)
 
     @api.constrains("uetr", "transfer_method", "bank_fee", "fee_currency_id")
     def _check_transfer_details(self):
@@ -182,8 +196,12 @@ class AccountRemittanceTracking(models.Model):
                     )
 
     def write(self, vals):
-        if {"accounting_reviewed_by", "accounting_reviewed_at",
-            "accounting_review_note"}.intersection(vals):
+        review_fields = {
+            "accounting_reviewed_by",
+            "accounting_reviewed_at",
+            "accounting_review_note",
+        }
+        if review_fields.intersection(vals):
             raise UserError(self.env._("Financial review fields are protected."))
         controlled = {
             "transfer_method",

@@ -21,6 +21,7 @@
         "views/remittance_tracking_views.xml",
         "views/transfer_request_views.xml",
         "views/payment_order_remittance.xml",
+        "report/transfer_reports.xml",
     ],
     "installable": True,
     "application": False,

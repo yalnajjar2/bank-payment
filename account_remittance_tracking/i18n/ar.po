@@ -38,6 +38,8 @@ msgstr "العملة"
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__amount
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__amount
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "Amount"
 msgstr "المبلغ"
 
@@ -49,6 +51,8 @@ msgstr "دفتر يومية البنك المصدر"
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__payment_id
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "Linked Payment"
 msgstr "الدفعة المرتبطة"
 
@@ -70,12 +74,16 @@ msgstr "حالة الدفع المحاسبية"
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__bank_reference
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_history__bank_reference
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "Bank Reference"
 msgstr "المرجع البنكي"
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__state
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__remittance_state
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "Remittance Status"
 msgstr "حالة الحوالة"
 
@@ -250,6 +258,8 @@ msgstr "الحالات الاستثنائية"
 
 #. module: account_remittance_tracking
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "Status"
 msgstr "الحالة"
 
@@ -579,11 +589,15 @@ msgstr "طريقة الحوالة"
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__swift_reference
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "SWIFT Reference"
 msgstr "مرجع سويفت"
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__uetr
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "UETR"
 msgstr "المرجع الفريد لتتبع الحوالة (UETR)"
 
@@ -841,6 +855,8 @@ msgstr "المستفيد"
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__journal_id
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "Journal"
 msgstr "دفتر اليومية"
 
@@ -852,21 +868,29 @@ msgstr "طريقة الدفع"
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__provider_name
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__provider_name
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "Transfer Provider"
 msgstr "الجهة المنفذة"
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__purpose
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "Purpose"
 msgstr "الغرض من التحويل"
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__requested_date
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "Requested Date"
 msgstr "تاريخ التنفيذ المطلوب"
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__submitted_by
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "Submitted By"
 msgstr "مقدم الطلب"
 
@@ -877,6 +901,8 @@ msgstr "تاريخ تقديم الطلب"
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__reviewed_by
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "Reviewed By"
 msgstr "مراجع الطلب"
 
@@ -887,6 +913,8 @@ msgstr "تاريخ المراجعة"
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__tracking_id
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "Tracking"
 msgstr "سجل المتابعة"
 
@@ -926,6 +954,8 @@ msgstr "طلب مرفوض"
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_transfer_request_form
 #: model:ir.model,name:account_remittance_tracking.model_account_transfer_request
 #: model:ir.sequence,name:account_remittance_tracking.seq_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "Transfer Request"
 msgstr "طلب تحويل"
 
@@ -1094,6 +1124,8 @@ msgstr "ملاحظات المراجعة المالية"
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__financial_state
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "Financial State"
 msgstr "الحالة المالية"
 
@@ -1173,3 +1205,45 @@ msgstr "مرجع المراجعة المالية"
 #: model:ir.model,name:account_remittance_tracking.model_account_remittance_financial_review
 msgid "Remittance Financial Review"
 msgstr "المراجعة المالية للحوالة"
+
+#. module: account_remittance_tracking
+#: model:ir.actions.report,name:account_remittance_tracking.action_print_transfer_request
+msgid "Transfer Request Document"
+msgstr "مستند طلب التحويل"
+
+#. module: account_remittance_tracking
+#: model:ir.actions.report,name:account_remittance_tracking.action_print_remittance
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+msgid "Remittance Tracking Statement"
+msgstr "بيان متابعة الحوالة"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+msgid "Reference:"
+msgstr "المرجع:"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+msgid "Transfer Channel"
+msgstr "نوع التحويل"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+msgid "Beneficiary"
+msgstr "المستفيد"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+msgid "Internal request only. Not proof of transfer execution."
+msgstr "طلب داخلي فقط؛ لا يُعد إثباتًا لتنفيذ الحوالة."
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+msgid "Internal tracking statement. Not a bank-issued receipt."
+msgstr "بيان متابعة داخلي؛ لا يُعد إشعارًا صادرًا عن البنك."

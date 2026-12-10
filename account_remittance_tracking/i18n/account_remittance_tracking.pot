@@ -36,6 +36,8 @@ msgstr ""
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__amount
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__amount
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "Amount"
 msgstr ""
 
@@ -47,6 +49,8 @@ msgstr ""
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__payment_id
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "Linked Payment"
 msgstr ""
 
@@ -68,12 +72,16 @@ msgstr ""
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__bank_reference
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_history__bank_reference
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "Bank Reference"
 msgstr ""
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__state
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__remittance_state
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "Remittance Status"
 msgstr ""
 
@@ -248,6 +256,8 @@ msgstr ""
 
 #. module: account_remittance_tracking
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "Status"
 msgstr ""
 
@@ -577,11 +587,15 @@ msgstr ""
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__swift_reference
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "SWIFT Reference"
 msgstr ""
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__uetr
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "UETR"
 msgstr ""
 
@@ -839,6 +853,8 @@ msgstr ""
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__journal_id
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "Journal"
 msgstr ""
 
@@ -850,21 +866,29 @@ msgstr ""
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__provider_name
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__provider_name
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "Transfer Provider"
 msgstr ""
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__purpose
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "Purpose"
 msgstr ""
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__requested_date
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "Requested Date"
 msgstr ""
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__submitted_by
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "Submitted By"
 msgstr ""
 
@@ -875,6 +899,8 @@ msgstr ""
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__reviewed_by
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "Reviewed By"
 msgstr ""
 
@@ -885,6 +911,8 @@ msgstr ""
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__tracking_id
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "Tracking"
 msgstr ""
 
@@ -924,6 +952,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_transfer_request_form
 #: model:ir.model,name:account_remittance_tracking.model_account_transfer_request
 #: model:ir.sequence,name:account_remittance_tracking.seq_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "Transfer Request"
 msgstr ""
 
@@ -1092,6 +1122,8 @@ msgstr ""
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__financial_state
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "Financial State"
 msgstr ""
 
@@ -1170,4 +1202,46 @@ msgstr ""
 #. module: account_remittance_tracking
 #: model:ir.model,name:account_remittance_tracking.model_account_remittance_financial_review
 msgid "Remittance Financial Review"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.actions.report,name:account_remittance_tracking.action_print_transfer_request
+msgid "Transfer Request Document"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.actions.report,name:account_remittance_tracking.action_print_remittance
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+msgid "Remittance Tracking Statement"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+msgid "Reference:"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+msgid "Transfer Channel"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+msgid "Beneficiary"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+msgid "Internal request only. Not proof of transfer execution."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+msgid "Internal tracking statement. Not a bank-issued receipt."
 msgstr ""

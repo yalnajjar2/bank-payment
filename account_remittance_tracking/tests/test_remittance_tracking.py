@@ -346,3 +346,11 @@ class TestRemittanceTracking(TransactionCase):
             rec.action_financial_review()
         with self.assertRaises(UserError):
             rec.write({"accounting_reviewed_by": self.env.uid})
+
+    def test_financial_review_cannot_be_injected_on_create(self):
+        rec = self._create(
+            accounting_reviewed_by=self.env.uid,
+            accounting_review_note="Forged",
+        )
+        self.assertFalse(rec.accounting_reviewed_by)
+        self.assertFalse(rec.accounting_review_note)
