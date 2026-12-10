@@ -79,7 +79,11 @@ class AccountPayment(models.Model):
         return super().write(vals)
 
     def action_post(self):
-        for request in self._linked_approved_requests().filtered("beneficiary_bank_id"):
+        for request in self._linked_approved_requests():
+            if request.tracking_id.state in {"cancelled", "rejected", "returned"}:
+                raise UserError(
+                    self.env._("Cannot post a cancelled or returned transfer.")
+                )
             request._validate_bank_before_execution()
             if request.payment_id.partner_bank_id != request.beneficiary_bank_id:
                 raise UserError(

@@ -57,6 +57,7 @@ class AccountRemittanceTracking(models.Model):
     accounting_reviewed_by = fields.Many2one("res.users", readonly=True, copy=False)
     accounting_reviewed_at = fields.Datetime(readonly=True, copy=False)
     accounting_review_note = fields.Text(readonly=True, copy=False)
+    no_posting_reviewed = fields.Boolean(readonly=True, copy=False)
     exception_resolution_move_id = fields.Many2one(
         "account.move",
         readonly=True,
@@ -86,7 +87,11 @@ class AccountRemittanceTracking(models.Model):
         "payment_id.reconciled_bill_ids",
         "invoice_ids",
         "accounting_reviewed_by",
+        "no_posting_reviewed",
         "exception_resolution_move_id.state",
+        "history_ids.to_state",
+        "history_ids.from_state",
+        "transfer_request_ids",
         "exception_resolution_move_id.reversed_entry_id",
         "exception_resolution_move_id.line_ids.balance",
         "exception_resolution_move_id.line_ids.amount_currency",
@@ -130,10 +135,23 @@ class AccountRemittanceTracking(models.Model):
 
     def _exception_checks_pass(self):
         self.ensure_one()
+        if not self.accounting_reviewed_by:
+            return False
+        if self.no_posting_reviewed:
+            return self._can_resolve_unposted_exception()
+        return self._valid_exception_reversal(self.exception_resolution_move_id)
+
+    def _can_resolve_unposted_exception(self):
+        self.ensure_one()
+        payment = self.payment_id
+        executed = {"bank_executed", "confirmed", "awaiting_supplier"}
         return bool(
-            self.accounting_reviewed_by
-            and self.exception_resolution_move_id
-            and self._valid_exception_reversal(self.exception_resolution_move_id)
+            self.state in {"cancelled", "rejected"}
+            and self.transfer_request_ids
+            and not self.history_ids.filtered(
+                lambda h: h.from_state in executed or h.to_state in executed
+            )
+            and (not payment or (payment.state == "canceled" and not payment.move_id))
         )
 
     def _valid_exception_reversal(self, reversal):
@@ -169,7 +187,7 @@ class AccountRemittanceTracking(models.Model):
             raise UserError(self.env._("Accounting manager permission required."))
         if self.state not in {"returned", "rejected", "cancelled"}:
             raise UserError(self.env._("Only an accounting exception can be resolved."))
-        if self.pending_state or self.exception_resolution_move_id:
+        if self.pending_state or self._exception_checks_pass():
             raise UserError(self.env._("Resolve the pending approval before editing."))
         return {
             "type": "ir.actions.act_window",
@@ -186,7 +204,8 @@ class AccountRemittanceTracking(models.Model):
         if not (note or "").strip():
             raise UserError(self.env._("Enter the financial review reference."))
         reversal.check_access("read")
-        if not self._valid_exception_reversal(reversal):
+        unposted = not reversal and self._can_resolve_unposted_exception()
+        if not unposted and not self._valid_exception_reversal(reversal):
             raise UserError(
                 self.env._("Select a posted full reversal of the original payment.")
             )
@@ -196,6 +215,7 @@ class AccountRemittanceTracking(models.Model):
                 "accounting_reviewed_at": fields.Datetime.now(),
                 "accounting_review_note": note.strip(),
                 "exception_resolution_move_id": reversal.id,
+                "no_posting_reviewed": unposted,
             }
         )
 
@@ -243,6 +263,7 @@ class AccountRemittanceTracking(models.Model):
                 accounting_reviewed_at=False,
                 accounting_review_note=False,
                 exception_resolution_move_id=False,
+                no_posting_reviewed=False,
             )
         return super().create(vals_list)
 
@@ -292,6 +313,7 @@ class AccountRemittanceTracking(models.Model):
             "accounting_reviewed_at",
             "accounting_review_note",
             "exception_resolution_move_id",
+            "no_posting_reviewed",
         }
         if review_fields.intersection(vals):
             raise UserError(self.env._("Financial review fields are protected."))

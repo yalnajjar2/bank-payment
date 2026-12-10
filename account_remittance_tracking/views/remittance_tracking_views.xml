@@ -148,6 +148,7 @@
                         <field name="accounting_reviewed_at" />
                         <field name="accounting_review_note" />
                         <field name="exception_resolution_move_id" />
+                        <field name="no_posting_reviewed" />
                     </group>
                     <group string="Follow-up Indicators">
                         <field name="age_days" />

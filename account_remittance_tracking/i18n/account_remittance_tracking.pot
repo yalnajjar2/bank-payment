@@ -1346,3 +1346,13 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_transfer_request_form
 msgid "Create Replacement Request"
 msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__no_posting_reviewed
+msgid "No Posting Reviewed"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/account_payment.py:0
+msgid "Cannot post a cancelled or returned transfer."
+msgstr ""

@@ -429,3 +429,28 @@ class TestRemittanceTracking(TransactionCase):
         self.assertEqual(revision.previous_request_id, request)
         self.assertEqual(request.action_create_revision()["res_id"], revision.id)
         self.assertFalse(revision.tracking_id)
+
+    def test_cancelled_approved_request_without_payment_can_close(self):
+        request = self.env["account.transfer.request"].create(
+            {
+                "channel": "ordinary",
+                "provider_name": "Exchange house",
+                "partner_id": self.partner.id,
+                "amount": 100,
+                "journal_id": self.journal.id,
+                "payment_method_line_id": (
+                    self.journal.outbound_payment_method_line_ids[:1].id
+                ),
+                "purpose": "Transfer",
+            }
+        )
+        request.action_submit()
+        request.with_user(self.approver).action_approve()
+        request.invalidate_recordset()
+        rec = request.tracking_id
+        self._change(rec, "cancelled")
+        rec._complete_exception_review("No payment created", self.env["account.move"])
+        self.assertEqual(rec.financial_state, "exception_resolved")
+        self.assertTrue(rec.no_posting_reviewed)
+        with self.assertRaises(UserError):
+            request.action_create_payment()
