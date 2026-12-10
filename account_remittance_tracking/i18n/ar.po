@@ -130,8 +130,8 @@ msgstr "مسودة"
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__bank_draft
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__bank_draft
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__bank_draft
-msgid "Draft at Sending Bank"
-msgstr "مسودة لدى البنك المصدر"
+msgid "Draft at Bank / Transfer Provider"
+msgstr "مسودة لدى البنك / جهة التحويل"
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__state__submitted
@@ -139,8 +139,8 @@ msgstr "مسودة لدى البنك المصدر"
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__submitted
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__submitted
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__submitted
-msgid "Submitted to Bank"
-msgstr "مرسلة إلى البنك"
+msgid "Submitted to Bank / Provider"
+msgstr "مرسلة إلى البنك / جهة التحويل"
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__state__processing
@@ -148,8 +148,8 @@ msgstr "مرسلة إلى البنك"
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__processing
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__processing
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__processing
-msgid "Bank Processing"
-msgstr "قيد المعالجة البنكية"
+msgid "Transfer Processing"
+msgstr "قيد معالجة التحويل"
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__state__awaiting_supplier
@@ -417,8 +417,8 @@ msgstr "مرجع الإثبات"
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__state__bank_executed
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__bank_executed
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__bank_executed
-msgid "Executed by Bank"
-msgstr "تم التنفيذ لدى البنك"
+msgid "Executed by Bank / Provider"
+msgstr "تم التنفيذ لدى البنك / جهة التحويل"
 
 #. module: account_remittance_tracking
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
@@ -1035,3 +1035,24 @@ msgstr "يمكن حذف الطلبات في المسودة فقط."
 #: code:addons/account_remittance_tracking/models/transfer_request.py:0
 msgid "Approved request details are locked."
 msgstr "بيانات طلب التحويل المعتمد محمية."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/account_payment_order.py:0
+msgid "Confirm an outbound payment order first."
+msgstr "اعتمد أمر دفع صادر أولًا."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/account_payment_order.py:0
+msgid "No outbound supplier payments to track."
+msgstr "لا توجد مدفوعات صادرة للموردين للمتابعة."
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_payment_order_remittance
+msgid "Track Order Remittances"
+msgstr "متابعة حوالات أمر الدفع"
+
+#. module: account_remittance_tracking
+#: model:ir.actions.act_window,name:account_remittance_tracking.action_ordinary_remittance_tracking
+#: model:ir.ui.menu,name:account_remittance_tracking.menu_ordinary_remittance_tracking
+msgid "Ordinary Remittance Tracking"
+msgstr "متابعة الحوالات العادية"

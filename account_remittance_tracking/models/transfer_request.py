@@ -136,7 +136,7 @@ class AccountTransferRequest(models.Model):
     def action_approve(self):
         self._check_request_reviewer()
         self._check_request_details()
-        tracking = self.env["account.remittance.tracking"].create({
+        tracking = self.env["account.remittance.tracking"].with_context(default_payment_id=False).create({
             "channel": self.channel,
             "provider_name": self.provider_name,
             "company_id": self.company_id.id,
@@ -199,5 +199,7 @@ class AccountTransferRequest(models.Model):
 
     @api.ondelete(at_uninstall=False)
     def _unlink_except_draft(self):
-        if any(rec.state != "draft" for rec in self):
-            raise UserError(self.env._("Only draft requests can be deleted."))
+        for rec in self.sorted("id"):
+            rec._lock_request()
+            if rec.state != "draft":
+                raise UserError(self.env._("Only draft requests can be deleted."))

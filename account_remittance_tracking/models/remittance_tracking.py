@@ -4,10 +4,10 @@ from odoo.exceptions import UserError, ValidationError
 
 STATES = [
     ("draft", "Draft"),
-    ("bank_draft", "Draft at Sending Bank"),
-    ("submitted", "Submitted to Bank"),
-    ("processing", "Bank Processing"),
-    ("bank_executed", "Executed by Bank"),
+    ("bank_draft", "Draft at Bank / Transfer Provider"),
+    ("submitted", "Submitted to Bank / Provider"),
+    ("processing", "Transfer Processing"),
+    ("bank_executed", "Executed by Bank / Provider"),
     ("awaiting_supplier", "Awaiting Supplier Confirmation"),
     ("confirmed", "Confirmed by Supplier"),
     ("on_hold", "On Hold"),
@@ -211,7 +211,7 @@ class AccountRemittanceTracking(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
-            if "history_ids" in vals or "transfer_request_ids" in vals:
+            if "history_ids" in vals or "transfer_request_ids" in vals or self.env.context.get("default_transfer_request_ids"):
                 raise UserError(self.env._("Status history is read-only."))
             if not vals.get("payment_id") and self.env.context.get(
                 "default_payment_id"

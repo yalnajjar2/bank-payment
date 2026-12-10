@@ -19,6 +19,7 @@
         "wizard/remittance_transition_views.xml",
         "views/remittance_tracking_views.xml",
         "views/transfer_request_views.xml",
+        "views/payment_order_remittance.xml",
     ],
     "installable": True,
     "application": False,

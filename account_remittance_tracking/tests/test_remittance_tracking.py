@@ -281,6 +281,14 @@ class TestRemittanceTracking(TransactionCase):
             request.tracking_id.write({"amount": 200})
         with self.assertRaises(UserError):
             request.tracking_id._request_status("bank_draft", "Test", False)
+        request.action_create_payment()
+        payment = request.tracking_id.payment_id
+        self.assertEqual(payment.state, "draft")
+        self.assertEqual(payment.amount, 100)
+        request.action_create_payment()
+        self.assertEqual(request.tracking_id.payment_id, payment)
+        request.tracking_id._request_status("bank_draft", "Test", False)
+        self.assertEqual(request.remittance_state, "bank_draft")
 
     def test_ordinary_request_provider_required(self):
         method = self.journal.outbound_payment_method_line_ids[:1]
@@ -293,3 +301,24 @@ class TestRemittanceTracking(TransactionCase):
                 "payment_method_line_id": method.id,
                 "purpose": "Exchange house transfer",
             })
+
+    def test_ordinary_transfer_request(self):
+        method = self.journal.outbound_payment_method_line_ids[:1]
+        request = self.env["account.transfer.request"].create(
+            {
+                "channel": "ordinary",
+                "provider_name": "Exchange house",
+                "partner_id": self.partner.id,
+                "amount": 100,
+                "journal_id": self.journal.id,
+                "payment_method_line_id": method.id,
+                "purpose": "Ordinary transfer",
+            }
+        )
+        request.action_submit()
+        request.with_user(self.approver).action_approve()
+        request.invalidate_recordset()
+        self.assertEqual(request.tracking_id.channel, "ordinary")
+        self.assertEqual(request.tracking_id.provider_name, "Exchange house")
+        request.action_create_payment()
+        self.assertEqual(request.payment_id.state, "draft")

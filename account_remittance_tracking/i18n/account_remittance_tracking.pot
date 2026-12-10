@@ -128,7 +128,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__bank_draft
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__bank_draft
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__bank_draft
-msgid "Draft at Sending Bank"
+msgid "Draft at Bank / Transfer Provider"
 msgstr ""
 
 #. module: account_remittance_tracking
@@ -137,7 +137,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__submitted
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__submitted
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__submitted
-msgid "Submitted to Bank"
+msgid "Submitted to Bank / Provider"
 msgstr ""
 
 #. module: account_remittance_tracking
@@ -146,7 +146,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__processing
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__processing
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__processing
-msgid "Bank Processing"
+msgid "Transfer Processing"
 msgstr ""
 
 #. module: account_remittance_tracking
@@ -415,7 +415,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__state__bank_executed
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__bank_executed
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__bank_executed
-msgid "Executed by Bank"
+msgid "Executed by Bank / Provider"
 msgstr ""
 
 #. module: account_remittance_tracking
@@ -1032,4 +1032,25 @@ msgstr ""
 #. module: account_remittance_tracking
 #: code:addons/account_remittance_tracking/models/transfer_request.py:0
 msgid "Approved request details are locked."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/account_payment_order.py:0
+msgid "Confirm an outbound payment order first."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/account_payment_order.py:0
+msgid "No outbound supplier payments to track."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_payment_order_remittance
+msgid "Track Order Remittances"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.actions.act_window,name:account_remittance_tracking.action_ordinary_remittance_tracking
+#: model:ir.ui.menu,name:account_remittance_tracking.menu_ordinary_remittance_tracking
+msgid "Ordinary Remittance Tracking"
 msgstr ""

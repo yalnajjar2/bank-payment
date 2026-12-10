@@ -79,16 +79,16 @@
                         <group string="Remittance Details">
                             <field
                                 name="company_id"
-                                readonly="state != 'draft'"
+                                readonly="state != 'draft' or transfer_request_ids"
                                 groups="base.group_multi_company"
                             />
                             <field name="partner_id" readonly="state != 'draft' or transfer_request_ids" />
-                            <field name="transfer_request_ids" invisible="1" />
+                            <field name="transfer_request_ids" widget="many2many_tags" readonly="1" />
                             <field name="channel" readonly="state != 'draft' or transfer_request_ids" />
                             <field name="provider_name" readonly="state != 'draft' or transfer_request_ids" />
-                            <field name="currency_id" readonly="state != 'draft'" />
-                            <field name="amount" readonly="state != 'draft'" />
-                            <field name="journal_id" readonly="state != 'draft'" />
+                            <field name="currency_id" readonly="state != 'draft' or transfer_request_ids" />
+                            <field name="amount" readonly="state != 'draft' or transfer_request_ids" />
+                            <field name="journal_id" readonly="state != 'draft' or transfer_request_ids" />
                             <field name="bank_reference" />
                             <field name="responsible_id" />
                             <field name="followup_date" />
@@ -374,7 +374,25 @@
         <field name="res_model">account.remittance.tracking</field>
         <field name="view_mode">list,kanban,form,pivot,graph,activity</field>
         <field name="search_view_id" ref="view_remittance_search" />
+        <field name="domain">[('channel','=','bank')]</field>
+        <field name="context">{'default_channel':'bank'}</field>
     </record>
+    <record id="action_ordinary_remittance_tracking" model="ir.actions.act_window">
+        <field name="name">Ordinary Remittance Tracking</field>
+        <field name="res_model">account.remittance.tracking</field>
+        <field name="view_mode">list,kanban,form,pivot,graph,activity</field>
+        <field name="search_view_id" ref="view_remittance_search" />
+        <field name="domain">[('channel','=','ordinary')]</field>
+        <field name="context">{'default_channel':'ordinary'}</field>
+    </record>
+    <menuitem
+        id="menu_ordinary_remittance_tracking"
+        name="Ordinary Remittance Tracking"
+        parent="account.menu_finance_payables"
+        action="action_ordinary_remittance_tracking"
+        groups="account_payment_order.group_account_payment,account.group_account_readonly"
+        sequence="23"
+    />
     <menuitem
         id="menu_remittance_tracking"
         name="Bank Remittance Tracking"
