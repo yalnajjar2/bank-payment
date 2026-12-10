@@ -444,9 +444,6 @@ class AccountRemittanceTracking(models.Model):
         self.ensure_one()
         target = vals["state"]
         self._check_request_link(vals, set())
-        if target in {"bank_draft", "submitted", "bank_executed"}:
-            for request in self.transfer_request_ids.filtered("beneficiary_bank_id"):
-                request._validate_bank_before_execution()
         if target not in {"draft", "cancelled", "rejected", "returned"}:
             for request in self.transfer_request_ids:
                 request._validate_bank_before_execution()

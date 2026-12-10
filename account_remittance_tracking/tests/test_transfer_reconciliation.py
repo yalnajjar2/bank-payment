@@ -11,15 +11,22 @@ class TestTransferReconciliation(AccountTestInvoicingCommon):
     def test_bank_request_closes_only_after_native_reconciliation(self):
         journal = self.company_data["default_journal_bank"]
         supplier = self.partner_a
-        bank = self.env["res.partner.bank"].create(
+        bank = self.env["res.partner.bank"].sudo().create(
             {
                 "acc_number": "RMT-CLOSE-001",
                 "partner_id": supplier.id,
-                "allow_out_payment": True,
             }
         )
+        maker = new_test_user(
+            self.env.sudo(),
+            login="transfer_reconciliation_maker",
+            groups="base.group_user,account.group_account_manager,"
+            "account_payment_order.group_account_payment",
+            company_id=self.env.company.id,
+            company_ids=[(6, 0, [self.env.company.id])],
+        )
         checker = new_test_user(
-            self.env,
+            self.env.sudo(),
             login="transfer_reconciliation_checker",
             groups="base.group_user,"
             "account_remittance_tracking.group_remittance_approver",
@@ -29,7 +36,7 @@ class TestTransferReconciliation(AccountTestInvoicingCommon):
         bill = self.init_invoice(
             "in_invoice", partner=supplier, amounts=[100], taxes=[], post=True
         )
-        request = self.env["account.transfer.request"].create(
+        request = self.env["account.transfer.request"].with_user(maker).create(
             {
                 "channel": "bank",
                 "partner_id": supplier.id,
@@ -63,19 +70,20 @@ class TestTransferReconciliation(AccountTestInvoicingCommon):
             remittance._complete_financial_review("Premature")
 
         bank.acc_number = "RMT-CLOSE-CHANGED"
-        with self.assertRaises(UserError):
+        with self.assertRaisesRegex(UserError, "approved beneficiary bank account"):
             payment.action_post()
         bank.acc_number = "RMT-CLOSE-001"
+        bank.allow_out_payment = True
         payment.action_post()
         self.assertEqual(payment.move_id.state, "posted")
         liquidity, counterpart, _writeoffs = payment._seek_for_lines()
-        bill_payable = bill.line_ids.filtered(
+        bill_payable = bill.with_user(maker).line_ids.filtered(
             lambda line: line.account_type == "liability_payable"
         )
         (counterpart | bill_payable).reconcile()
         self.assertEqual(remittance.financial_state, "pending")
 
-        statement = self.env["account.bank.statement.line"].create(
+        statement = payment.env["account.bank.statement.line"].create(
             {
                 "payment_ref": "RMT-BANK-EVIDENCE",
                 "journal_id": journal.id,
@@ -94,7 +102,7 @@ class TestTransferReconciliation(AccountTestInvoicingCommon):
         self.assertEqual(remittance.financial_state, "ready")
         remittance._complete_financial_review("REVIEW-CLOSE-001")
         self.assertEqual(remittance.financial_state, "closed")
-        self.assertEqual(remittance.accounting_reviewed_by, self.env.user)
+        self.assertEqual(remittance.accounting_reviewed_by, maker)
 
         remittance._request_status("returned", "Transfer returned", "REF-RETURN")
         remittance.with_user(checker).action_approve_status()
