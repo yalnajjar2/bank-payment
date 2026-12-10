@@ -93,6 +93,13 @@
                         string="Record Follow-up"
                         groups="account_payment_order.group_account_payment"
                     />
+                    <button
+                        name="action_escalate_overdue"
+                        type="object"
+                        string="Escalate Overdue Remittance"
+                        groups="account_remittance_tracking.group_remittance_approver"
+                        invisible="overdue_days &lt; 3 or not escalation_officer_id"
+                    />
                     <field
                         name="state"
                         widget="statusbar"
@@ -189,6 +196,10 @@
                         <field name="aging_band" />
                         <field name="last_contact_at" />
                         <field name="followup_log_count" />
+                        <field
+                            name="escalation_officer_id"
+                            groups="account_remittance_tracking.group_remittance_approver"
+                        />
                     </group>
                     <group string="Status Audit">
                         <field name="last_transition_at" />

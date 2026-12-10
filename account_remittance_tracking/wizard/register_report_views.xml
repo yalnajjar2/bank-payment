@@ -11,6 +11,8 @@
                         <field name="currency_id" />
                         <field name="channel" />
                         <field name="open_only" />
+                        <field name="pending_receipt_only" />
+                        <field name="provider_name" />
                     </group>
                     <group>
                         <field name="partner_id" />

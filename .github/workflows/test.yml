@@ -65,6 +65,9 @@ jobs:
         run: oca_init_test_database
       - name: Run tests
         run: oca_run_tests
+      - name: Reload installed remittance module
+        run: |
+          /opt/odoo-venv/bin/odoo -d "${PGDATABASE:-odoo}" -u account_remittance_tracking --http-interface=127.0.0.1 --stop-after-init
       - name: Upload screenshots from JS tests
         uses: actions/upload-artifact@v4
         if: ${{ failure() }}

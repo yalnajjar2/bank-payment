@@ -619,3 +619,69 @@ class TestRemittanceTracking(TransactionCase):
         self.assertIn(bank, records)
         self.assertNotIn(ordinary, records)
         self.assertTrue(all(rec.currency_id == bank.currency_id for rec in records))
+
+    def test_provider_report_pending_receipts_and_duration_samples(self):
+        rec = self._create(bank_reference="SUMMARY-01")
+        for state in ("bank_draft", "submitted", "bank_executed"):
+            self._change(rec, state)
+        wizard = self.env["account.remittance.register.report"].create(
+            {"currency_id": rec.currency_id.id, "pending_receipt_only": True}
+        )
+        self.assertIn(rec, wizard._report_records())
+        summary = wizard._provider_summary(rec)[0]
+        self.assertEqual(summary["pending_count"], 1)
+        self.assertEqual(summary["pending_amount"], 100)
+        self.assertEqual(summary["execution_hours_count"], 1)
+        self.assertIsNone(summary["receipt_hours"])
+        for state in ("awaiting_supplier", "confirmed"):
+            self._change(rec, state)
+        self.assertNotIn(rec, wizard._report_records())
+        summary = wizard._provider_summary(rec)[0]
+        self.assertEqual(summary["pending_amount"], 0)
+        self.assertEqual(summary["receipt_hours_count"], 1)
+
+    def test_overdue_escalation_does_not_duplicate_activity(self):
+        rec = self._create(
+            followup_date=fields.Date.context_today(self.model) - timedelta(days=3),
+            escalation_officer_id=self.approver.id,
+        )
+        activity_type = self.env.ref(
+            "account_remittance_tracking.mail_activity_remittance_escalation"
+        )
+        with self.assertRaises(UserError):
+            rec.action_escalate_overdue()
+        rec.with_user(self.approver).action_escalate_overdue()
+        rec.with_user(self.approver).action_escalate_overdue()
+        rec.invalidate_recordset()
+        activities = rec.activity_ids.filtered(
+            lambda activity: activity.activity_type_id == activity_type
+        )
+        self.assertEqual(len(activities), 1)
+        self.assertEqual(activities.user_id, self.approver)
+        self.assertEqual(rec.state, "draft")
+
+    def test_escalation_requires_overdue_threshold(self):
+        rec = self._create(
+            followup_date=fields.Date.context_today(self.model) - timedelta(days=2),
+            escalation_officer_id=self.approver.id,
+        )
+        with self.assertRaises(UserError):
+            rec.with_user(self.approver).action_escalate_overdue()
+
+    def test_transfer_app_menu_links_existing_request_actions(self):
+        root = self.env.ref("account_remittance_tracking.menu_remittance_app")
+        for menu_id, action_id in (
+            ("app_bank_requests", "action_bank_transfer_request"),
+            ("app_ordinary_requests", "action_ordinary_transfer_request"),
+        ):
+            menu = self.env.ref("account_remittance_tracking." + menu_id)
+            action = self.env.ref("account_remittance_tracking." + action_id)
+            self.assertEqual(menu.parent_id, root)
+            self.assertEqual(menu.action, action)
+            self.assertEqual(action.res_model, "account.transfer.request")
+        self.assertFalse(root.parent_id)
+        self.assertTrue(
+            self.env["ir.module.module"]
+            .search([("name", "=", "account_remittance_tracking")], limit=1)
+            .application
+        )

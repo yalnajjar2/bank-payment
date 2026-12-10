@@ -12,13 +12,13 @@ permissions:
 
 jobs:
   static:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Install gettext
-        run: sudo apt-get update && sudo apt-get install -y gettext
+        run: command -v msgfmt || (sudo apt-get update && sudo apt-get install -y gettext)
       - name: Check source and catalogs
         run: |
           python3 scripts/check_ar_release.py
