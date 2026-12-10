@@ -1,7 +1,9 @@
 # Acceptance and deployment gate — Odoo 19 Enterprise
 
 Developer: Yahya alnajjar
+
 Email: y.alnajjar@outlook.sa
+
 Created by: yahya alnajjar
 
 Do not merge or deploy to production until all gates pass.

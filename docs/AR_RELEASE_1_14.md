@@ -1,7 +1,9 @@
 # الإصدار 19.0.1.14.0
 
 Developer: Yahya alnajjar
+
 Email: y.alnajjar@outlook.sa
+
 Created by: yahya alnajjar
 
 - تقرير أداء البنك أو جهة التحويل بعملة واحدة.
