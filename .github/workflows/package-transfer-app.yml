@@ -1,0 +1,84 @@
+name: Build standalone Transfer Management package
+
+on:
+  push:
+    branches: ["19.0-ar-remittance-release"]
+    paths:
+      - ".github/workflows/package-transfer-app.yml"
+      - "docs/TRANSFER_APP_RELEASE.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify dependency closure
+        run: |
+          python3 scripts/check_ar_release.py
+          python3 - <<'PY'
+          import ast
+          from pathlib import Path
+          bundle = {"account_remittance_tracking", "account_payment_order", "account_payment_mode"}
+          standard = {"account", "mail", "base_iban"}
+          for addon in bundle:
+              manifest = ast.literal_eval(Path(addon, "__manifest__.py").read_text())
+              assert set(manifest["depends"]) <= bundle | standard, addon
+              assert manifest["version"].startswith("19.0."), addon
+          assert ast.literal_eval(Path("account_remittance_tracking", "__manifest__.py").read_text())["application"]
+          PY
+      - name: Build standalone archives
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          bundle=transfer-management-19.0.1.14.2-rc2
+          single=account_remittance_tracking-19.0.1.14.2-rc2
+          git archive --format=zip -o "dist/$bundle.zip" HEAD \
+            account_remittance_tracking account_payment_order account_payment_mode \
+            LICENSE docs/TRANSFER_APP_RELEASE.md docs/INSTALL_AR.md docs/UAT_RELEASE_GATE.md docs/DEVELOPER.md
+          git archive --format=zip -o "dist/$single.zip" HEAD account_remittance_tracking LICENSE
+          python3 -m zipfile -t "dist/$bundle.zip"
+          python3 -m zipfile -t "dist/$single.zip"
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          expected = {
+              "transfer-management-19.0.1.14.2-rc2.zip": {
+                  "account_remittance_tracking", "account_payment_order", "account_payment_mode"
+              },
+              "account_remittance_tracking-19.0.1.14.2-rc2.zip": {"account_remittance_tracking"},
+          }
+          for archive, modules in expected.items():
+              with ZipFile(Path("dist", archive)) as z:
+                  found = {n.split("/")[0] for n in z.namelist() if n.endswith("/__manifest__.py")}
+                  assert found == modules, found
+          PY
+          (cd dist && sha256sum ./*.zip > SHA256SUMS.txt)
+          git rev-parse HEAD > dist/COMMIT.txt
+      - name: Upload packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: transfer-management-standalone-rc2
+          path: dist/
+          if-no-files-found: error
+      - name: Publish standalone prerelease
+        if: github.ref == 'refs/heads/19.0-ar-remittance-release' && github.repository == 'yalnajjar2/bank-payment'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=transfer-management-v19.0.1.14.2-rc2
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Existing candidate preserved."
+            exit 0
+          fi
+          gh release create "$tag" dist/* --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "Transfer Management 19.0.1.14.2 — Standalone RC2" \
+            --notes-file docs/TRANSFER_APP_RELEASE.md --prerelease --latest=false

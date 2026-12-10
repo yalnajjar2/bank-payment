@@ -20,6 +20,6 @@ Created by: yahya alnajjar
 ## Package and acceptance
 
 - Includes 14 Odoo 19 addons and the Arabic installation guide (INSTALL_AR.md).
-- Install or upgrade account_remittance_tracking on staging; copying code alone does
-  not install the application.
+- Install or upgrade account_remittance_tracking on staging; copying code alone does not
+  install the application.
 - This candidate requires new CI and Enterprise acceptance checks before production.
