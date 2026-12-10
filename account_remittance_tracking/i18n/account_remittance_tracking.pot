@@ -1619,3 +1619,104 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
 msgid "Partial Returns"
 msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__followup_log_ids
+msgid "Followup Log"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__last_contact_at
+msgid "Last Contact At"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_followup__contacted_party
+msgid "Contacted Party"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_followup__contact_method
+msgid "Contact Method"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_followup__contact_reference
+msgid "Contact Reference"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_followup__next_contact_date
+msgid "Next Contact Date"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_followup__contacted_party__provider
+msgid "Bank or Transfer Provider"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_followup__contacted_party__supplier
+msgid "Supplier or Beneficiary"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_followup__contacted_party__internal
+msgid "Internal Department"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_followup__contact_method__phone
+msgid "Phone"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_followup__contact_method__email
+msgid "Email"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_followup__contact_method__portal
+msgid "Provider Portal"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_followup__contact_method__other
+msgid "Other"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Create follow-up entries separately."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Enter the follow-up outcome."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Next contact cannot be in the past."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Follow-up history is read-only."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Record Follow-up"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Follow-up Log"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model,name:account_remittance_tracking.model_account_remittance_followup
+msgid "Remittance Follow-up Entry"
+msgstr ""

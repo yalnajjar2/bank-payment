@@ -14,3 +14,5 @@ access_partial_return_readonly,Partial return read,model_account_remittance_part
 access_refund_review_manager,Refund review manager,model_account_remittance_refund_review,account.group_account_manager,1,1,1,1
 access_control_center_manager,Remittance control center manager,model_account_remittance_control_center,account_payment_order.group_account_payment,1,1,1,1
 access_control_center_readonly,Remittance control center read,model_account_remittance_control_center,account.group_account_readonly,1,1,1,1
+access_followup_log_manager,Follow-up log manager,model_account_remittance_followup,account_payment_order.group_account_payment,1,0,1,0
+access_followup_log_readonly,Follow-up log read,model_account_remittance_followup,account.group_account_readonly,1,0,0,0

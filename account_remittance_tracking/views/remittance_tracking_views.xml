@@ -85,6 +85,12 @@
                         groups="account_payment_order.group_account_payment"
                         invisible="pending_state or state not in ('bank_executed','awaiting_supplier','confirmed')"
                     />
+                    <button
+                        name="action_record_followup"
+                        type="object"
+                        string="Record Follow-up"
+                        groups="account_payment_order.group_account_payment"
+                    />
                     <field
                         name="state"
                         widget="statusbar"
@@ -173,6 +179,7 @@
                         <field name="stage_days" />
                         <field name="overdue_days" />
                         <field name="aging_band" />
+                        <field name="last_contact_at" />
                     </group>
                     <group string="Status Audit">
                         <field name="last_transition_at" />
@@ -240,6 +247,19 @@
                                         <field name="note" />
                                     </group>
                                 </form>
+                            </field>
+                        </page>
+                        <page string="Follow-up Log" name="followup_log">
+                            <field name="followup_log_ids" readonly="1">
+                                <list create="0" edit="0" delete="0">
+                                    <field name="create_date" />
+                                    <field name="create_uid" />
+                                    <field name="contacted_party" />
+                                    <field name="contact_method" />
+                                    <field name="contact_reference" />
+                                    <field name="note" />
+                                    <field name="next_contact_date" />
+                                </list>
                             </field>
                         </page>
                         <page string="Status History" name="history">
@@ -555,5 +575,23 @@
         <field name="view_mode">list</field>
         <field name="view_id" ref="view_ordinary_remittance_register" />
         <field name="act_window_id" ref="action_ordinary_remittance_tracking" />
+    </record>
+    <record id="view_remittance_followup_form" model="ir.ui.view">
+        <field name="name">account.remittance.followup.form</field>
+        <field name="model">account.remittance.followup</field>
+        <field name="arch" type="xml">
+            <form edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <field name="remittance_id" />
+                        <field name="contacted_party" />
+                        <field name="contact_method" />
+                        <field name="contact_reference" />
+                        <field name="note" />
+                        <field name="next_contact_date" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
     </record>
 </odoo>

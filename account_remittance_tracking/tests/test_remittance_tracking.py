@@ -535,3 +535,21 @@ class TestRemittanceTracking(TransactionCase):
             self._change(rec, state)
         self.assertTrue(rec.executed_at)
         self.assertEqual(rec.provider_transaction_reference, "ORD-001")
+
+    def test_followup_log_preserves_contact_history(self):
+        rec = self._create()
+        entry = self.env["account.remittance.followup"].create(
+            {
+                "remittance_id": rec.id,
+                "contacted_party": "provider",
+                "contact_method": "phone",
+                "note": "Provider requested more time",
+            }
+        )
+        self.assertTrue(rec.last_contact_at)
+        self.assertEqual(rec.followup_log_ids, entry)
+        self.assertEqual(rec.state, "draft")
+        with self.assertRaises(UserError):
+            entry.write({"note": "Changed"})
+        with self.assertRaises(UserError):
+            entry.unlink()

@@ -45,6 +45,28 @@ class AccountRemittanceTracking(models.Model):
     payout_location = fields.Char(tracking=True)
     provider_transaction_reference = fields.Char(tracking=True, index=True)
     expected_receipt_date = fields.Date(tracking=True, index=True)
+    followup_log_ids = fields.One2many(
+        "account.remittance.followup", "remittance_id", readonly=True, copy=False
+    )
+    last_contact_at = fields.Datetime(compute="_compute_last_contact", store=True)
+
+    @api.depends("followup_log_ids.create_date")
+    def _compute_last_contact(self):
+        for rec in self:
+            dates = rec.followup_log_ids.mapped("create_date")
+            rec.last_contact_at = max(filter(None, dates), default=False)
+
+    def action_record_followup(self):
+        self.ensure_one()
+        self.check_access("write")
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.env._("Record Follow-up"),
+            "res_model": "account.remittance.followup",
+            "view_mode": "form",
+            "target": "current",
+            "context": {"default_remittance_id": self.id},
+        }
 
     @api.depends(
         "transfer_request_ids.name",
@@ -69,7 +91,9 @@ class AccountRemittanceTracking(models.Model):
                     if not rec[field]:
                         rec[field] = event.changed_at
 
-    @api.depends("transfer_request_ids.beneficiary_bank_id", "payment_id.partner_bank_id")
+    @api.depends(
+        "transfer_request_ids.beneficiary_bank_id", "payment_id.partner_bank_id"
+    )
     def _compute_beneficiary_bank(self):
         for rec in self:
             rec.beneficiary_bank_id = (
@@ -381,6 +405,10 @@ class AccountRemittanceTracking(models.Model):
                 "beneficiary_bank_id",
             ):
                 vals.pop(key, None)
+            if "followup_log_ids" in vals or self.env.context.get(
+                "default_followup_log_ids"
+            ):
+                raise UserError(self.env._("Create follow-up entries separately."))
             if "partial_return_ids" in vals or self.env.context.get(
                 "default_partial_return_ids"
             ):
@@ -435,6 +463,8 @@ class AccountRemittanceTracking(models.Model):
                     )
 
     def write(self, vals):
+        if {"followup_log_ids", "last_contact_at"}.intersection(vals):
+            raise UserError(self.env._("Create follow-up entries separately."))
         protected = {
             "request_reference",
             "submitted_to_provider_at",
@@ -831,3 +861,61 @@ class AccountRemittancePartialReturn(models.Model):
     @api.ondelete(at_uninstall=False)
     def _unlink_except_uninstall(self):
         raise UserError(self.env._("Partial return records cannot be edited."))
+
+
+class AccountRemittanceFollowup(models.Model):
+    _name = "account.remittance.followup"
+    _description = "Remittance Follow-up Entry"
+    _order = "create_date desc, id desc"
+
+    remittance_id = fields.Many2one(
+        "account.remittance.tracking", required=True, ondelete="restrict", index=True
+    )
+    company_id = fields.Many2one(related="remittance_id.company_id", store=True)
+    contacted_party = fields.Selection(
+        [
+            ("provider", "Bank or Transfer Provider"),
+            ("supplier", "Supplier or Beneficiary"),
+            ("internal", "Internal Department"),
+        ],
+        required=True,
+        default="provider",
+    )
+    contact_method = fields.Selection(
+        [
+            ("phone", "Phone"),
+            ("email", "Email"),
+            ("portal", "Provider Portal"),
+            ("other", "Other"),
+        ],
+        required=True,
+        default="phone",
+    )
+    contact_reference = fields.Char()
+    note = fields.Text(required=True)
+    next_contact_date = fields.Date()
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            rec = self.env["account.remittance.tracking"].browse(
+                vals.get("remittance_id")
+            )
+            rec.ensure_one()
+            rec._lock_remittance()
+            if not (vals.get("note") or "").strip():
+                raise ValidationError(self.env._("Enter the follow-up outcome."))
+            if vals.get("next_contact_date") and (
+                fields.Date.to_date(vals["next_contact_date"])
+                < fields.Date.context_today(self)
+            ):
+                raise ValidationError(self.env._("Next contact cannot be in the past."))
+        entries = super().create(vals_list)
+        return entries
+
+    def write(self, vals):  # pylint: disable=method-required-super
+        raise UserError(self.env._("Follow-up history is read-only."))
+
+    @api.ondelete(at_uninstall=False)
+    def _unlink_except_uninstall(self):
+        raise UserError(self.env._("Follow-up history is read-only."))
