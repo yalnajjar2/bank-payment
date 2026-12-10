@@ -384,3 +384,24 @@ class TestRemittanceTracking(TransactionCase):
             rec._complete_exception_review("Review", self.env["account.move"])
         with self.assertRaises(UserError):
             rec.write({"exception_resolution_move_id": False})
+
+    def test_beneficiary_account_change_blocks_approval(self):
+        bank = self.env["res.partner.bank"].create(
+            {"partner_id": self.partner.id, "acc_number": "TEST-ACCOUNT-02"}
+        )
+        request = self.env["account.transfer.request"].create(
+            {
+                "partner_id": self.partner.id,
+                "beneficiary_bank_id": bank.id,
+                "amount": 100,
+                "journal_id": self.journal.id,
+                "payment_method_line_id": (
+                    self.journal.outbound_payment_method_line_ids[:1].id
+                ),
+                "purpose": "Bank transfer",
+            }
+        )
+        request.action_submit()
+        bank.acc_number = "TEST-ACCOUNT-03"
+        with self.assertRaises(UserError):
+            request.with_user(self.approver).action_approve()

@@ -42,6 +42,12 @@
                                         <span t-field="o.partner_id" />
                                     </td>
                                 </tr>
+                                <tr t-if="o.beneficiary_bank_snapshot">
+                                    <th>Beneficiary Bank Account</th>
+                                    <td>
+                                        <span t-field="o.beneficiary_bank_snapshot" />
+                                    </td>
+                                </tr>
                                 <tr>
                                     <th>Amount</th>
                                     <td>

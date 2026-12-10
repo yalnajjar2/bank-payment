@@ -2,6 +2,7 @@
 import base64
 import binascii
 import uuid
+from collections import defaultdict
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
@@ -57,7 +58,10 @@ class AccountRemittanceTracking(models.Model):
     accounting_reviewed_at = fields.Datetime(readonly=True, copy=False)
     accounting_review_note = fields.Text(readonly=True, copy=False)
     exception_resolution_move_id = fields.Many2one(
-        "account.move", readonly=True, copy=False, check_company=True,
+        "account.move",
+        readonly=True,
+        copy=False,
+        check_company=True,
         ondelete="restrict",
     )
     financial_state = fields.Selection(
@@ -84,6 +88,10 @@ class AccountRemittanceTracking(models.Model):
         "accounting_reviewed_by",
         "exception_resolution_move_id.state",
         "exception_resolution_move_id.reversed_entry_id",
+        "exception_resolution_move_id.line_ids.balance",
+        "exception_resolution_move_id.line_ids.amount_currency",
+        "payment_id.move_id.line_ids.balance",
+        "payment_id.move_id.line_ids.amount_currency",
         "channel",
     )
     def _compute_financial_state(self):
@@ -91,7 +99,8 @@ class AccountRemittanceTracking(models.Model):
             if rec.state in {"rejected", "cancelled", "returned"}:
                 rec.financial_state = (
                     "exception_resolved"
-                    if rec._exception_checks_pass() else "exception"
+                    if rec._exception_checks_pass()
+                    else "exception"
                 )
             elif rec.state != "confirmed":
                 rec.financial_state = "open"
@@ -130,16 +139,27 @@ class AccountRemittanceTracking(models.Model):
     def _valid_exception_reversal(self, reversal):
         self.ensure_one()
         original = self.payment_id.move_id
-        return bool(
+        if not (
             original
+            and reversal
             and original.state == "posted"
             and reversal.state == "posted"
             and reversal.company_id == self.company_id
             and reversal.reversed_entry_id == original
             and reversal.currency_id == original.currency_id
-            and self.company_id.currency_id.compare_amounts(
-                abs(reversal.amount_total_signed), abs(original.amount_total_signed)
-            ) == 0
+        ):
+            return False
+        # Check the actual accounting lines, not the net total of a journal entry.
+        balances = defaultdict(float)
+        amounts = defaultdict(float)
+        for line in original.line_ids | reversal.line_ids:
+            key = (line.account_id, line.partner_id, line.currency_id)
+            balances[key] += line.balance
+            amounts[key] += line.amount_currency
+        return all(
+            self.company_id.currency_id.is_zero(balances[key])
+            and (key[2] or self.company_id.currency_id).is_zero(amounts[key])
+            for key in balances
         )
 
     def action_exception_review(self):

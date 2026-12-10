@@ -1,5 +1,5 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
-from odoo import fields, models
+from odoo import api, fields, models
 
 
 class AccountRemittanceFinancialReview(models.TransientModel):
@@ -13,10 +13,13 @@ class AccountRemittanceFinancialReview(models.TransientModel):
     is_exception = fields.Boolean(compute="_compute_is_exception")
     reversal_move_id = fields.Many2one("account.move", string="Reversal Entry")
 
+    @api.depends("remittance_id.state")
     def _compute_is_exception(self):
         for wizard in self:
             wizard.is_exception = wizard.remittance_id.state in {
-                "returned", "rejected", "cancelled",
+                "returned",
+                "rejected",
+                "cancelled",
             }
 
     def action_apply(self):

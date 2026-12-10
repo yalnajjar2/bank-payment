@@ -1250,6 +1250,7 @@ msgstr "بيان متابعة داخلي؛ لا يُعد إشعارًا صادر
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__beneficiary_bank_id
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
 msgid "Beneficiary Bank Account"
 msgstr "حساب المستفيد البنكي"
 
