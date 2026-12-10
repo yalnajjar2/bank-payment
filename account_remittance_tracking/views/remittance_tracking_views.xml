@@ -78,6 +78,13 @@
                         groups="account.group_account_manager"
                         invisible="financial_state != 'exception' or pending_state"
                     />
+                    <button
+                        name="action_record_partial_return"
+                        type="object"
+                        string="Record Partial Return"
+                        groups="account_payment_order.group_account_payment"
+                        invisible="pending_state or state not in ('bank_executed','awaiting_supplier','confirmed')"
+                    />
                     <field
                         name="state"
                         widget="statusbar"
@@ -149,6 +156,9 @@
                         <field name="accounting_review_note" />
                         <field name="exception_resolution_move_id" />
                         <field name="no_posting_reviewed" />
+                        <field name="partial_return_amount" />
+                        <field name="remaining_transfer_amount" />
+                        <field name="partial_return_ids" readonly="1" />
                     </group>
                     <group string="Follow-up Indicators">
                         <field name="age_days" />

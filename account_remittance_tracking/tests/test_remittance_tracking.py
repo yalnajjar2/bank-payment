@@ -454,3 +454,35 @@ class TestRemittanceTracking(TransactionCase):
         self.assertTrue(rec.no_posting_reviewed)
         with self.assertRaises(UserError):
             request.action_create_payment()
+
+    def test_partial_return_requires_independent_review(self):
+        rec = self._create(bank_reference="PARTIAL-01")
+        for state in ("bank_draft", "submitted", "bank_executed"):
+            self._change(rec, state)
+        model = self.env["account.remittance.partial.return"]
+        partial = model.create(
+            {
+                "remittance_id": rec.id,
+                "amount": 30,
+                "reference": "RETURN-30",
+                "note": "External credit evidence",
+            }
+        )
+        with self.assertRaises(UserError):
+            partial.action_approve()
+        partial.with_user(self.approver).action_approve()
+        rec.invalidate_recordset()
+        self.assertEqual(rec.partial_return_amount, 30)
+        self.assertEqual(rec.remaining_transfer_amount, 70)
+        self.assertEqual(rec.financial_state, "partial_return")
+        with self.assertRaises(UserError):
+            partial.write({"amount": 50})
+        with self.assertRaises(ValidationError), self.env.cr.savepoint():
+            model.create(
+                {
+                    "remittance_id": rec.id,
+                    "amount": 70,
+                    "reference": "RETURN-70",
+                    "note": "Would exhaust original amount",
+                }
+            )

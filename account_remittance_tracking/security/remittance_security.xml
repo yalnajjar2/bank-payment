@@ -27,4 +27,9 @@
         <field name="model_id" ref="model_account_transfer_request" />
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+    <record id="partial_return_company_rule" model="ir.rule">
+        <field name="name">Partial return multi-company rule</field>
+        <field name="model_id" ref="model_account_remittance_partial_return" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>

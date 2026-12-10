@@ -3,7 +3,7 @@
 {
     "name": "Bank Remittance Tracking",
     "summary": "Track outbound remittances independently of accounting status",
-    "version": "19.0.1.9.0",
+    "version": "19.0.1.10.0",
     "category": "Accounting/Accounting",
     "license": "AGPL-3",
     "author": "Community contributors",
@@ -21,6 +21,7 @@
         "views/remittance_tracking_views.xml",
         "views/transfer_request_views.xml",
         "views/payment_order_remittance.xml",
+        "views/partial_return_views.xml",
         "report/transfer_reports.xml",
     ],
     "installable": True,

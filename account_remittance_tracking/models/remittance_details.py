@@ -52,6 +52,36 @@ class AccountRemittanceTracking(models.Model):
         copy=False,
     )
 
+    partial_return_ids = fields.One2many(
+        "account.remittance.partial.return", "remittance_id", readonly=True, copy=False
+    )
+    partial_return_amount = fields.Monetary(compute="_compute_partial_return_amount")
+    remaining_transfer_amount = fields.Monetary(
+        compute="_compute_partial_return_amount"
+    )
+
+    @api.depends("amount", "partial_return_ids.amount", "partial_return_ids.state")
+    def _compute_partial_return_amount(self):
+        for rec in self:
+            rec.partial_return_amount = sum(
+                rec.partial_return_ids.filtered(lambda r: r.state == "approved").mapped(
+                    "amount"
+                )
+            )
+            rec.remaining_transfer_amount = rec.amount - rec.partial_return_amount
+
+    def action_record_partial_return(self):
+        self.ensure_one()
+        self.check_access("write")
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.env._("Record Partial Return"),
+            "res_model": "account.remittance.partial.return",
+            "view_mode": "form",
+            "target": "current",
+            "context": {"default_remittance_id": self.id},
+        }
+
     bank_matched = fields.Boolean(related="payment_id.is_matched")
     payment_reconciled = fields.Boolean(related="payment_id.is_reconciled")
     accounting_reviewed_by = fields.Many2one("res.users", readonly=True, copy=False)
@@ -69,6 +99,7 @@ class AccountRemittanceTracking(models.Model):
         [
             ("open", "Operationally Open"),
             ("exception", "Accounting Exception"),
+            ("partial_return", "Partial Return Review Required"),
             ("exception_resolved", "Accounting Exception Resolved"),
             ("pending", "Pending Accounting Checks"),
             ("ready", "Ready for Financial Review"),
@@ -79,6 +110,7 @@ class AccountRemittanceTracking(models.Model):
 
     @api.depends(
         "state",
+        "partial_return_ids.state",
         "payment_id.state",
         "payment_id.move_id.state",
         "payment_id.is_matched",
@@ -101,7 +133,9 @@ class AccountRemittanceTracking(models.Model):
     )
     def _compute_financial_state(self):
         for rec in self:
-            if rec.state in {"rejected", "cancelled", "returned"}:
+            if rec.partial_return_ids.filtered(lambda r: r.state == "approved"):
+                rec.financial_state = "partial_return"
+            elif rec.state in {"rejected", "cancelled", "returned"}:
                 rec.financial_state = (
                     "exception_resolved"
                     if rec._exception_checks_pass()
@@ -185,6 +219,10 @@ class AccountRemittanceTracking(models.Model):
         self._lock_remittance()
         if not self.env.user.has_group("account.group_account_manager"):
             raise UserError(self.env._("Accounting manager permission required."))
+        if self.partial_return_amount:
+            raise UserError(
+                self.env._("Partial returns require separate accounting review.")
+            )
         if self.state not in {"returned", "rejected", "cancelled"}:
             raise UserError(self.env._("Only an accounting exception can be resolved."))
         if self.pending_state or self._exception_checks_pass():
@@ -224,6 +262,8 @@ class AccountRemittanceTracking(models.Model):
         self._lock_remittance()
         if not self.env.user.has_group("account.group_account_manager"):
             raise UserError(self.env._("Accounting manager permission required."))
+        if self.partial_return_amount:
+            raise UserError(self.env._("Partial returns require separate accounting review."))
         if self.state != "confirmed" or not self._financial_checks_pass():
             raise UserError(
                 self.env._("Complete the accounting checks before closure.")
@@ -493,3 +533,123 @@ class AccountRemittanceDocument(models.Model):
     @api.ondelete(at_uninstall=False)
     def _unlink_except_uninstall(self):
         raise UserError(self.env._("Supporting documents are read-only once added."))
+
+
+class AccountRemittancePartialReturn(models.Model):
+    _name = "account.remittance.partial.return"
+    _description = "Partial Remittance Return"
+    _inherit = ["mail.thread"]
+    _order = "id desc"
+    _check_company_auto = True
+
+    remittance_id = fields.Many2one(
+        "account.remittance.tracking", required=True, ondelete="restrict", index=True
+    )
+    company_id = fields.Many2one(related="remittance_id.company_id", store=True)
+    currency_id = fields.Many2one(related="remittance_id.currency_id")
+    amount = fields.Monetary(required=True, tracking=True)
+    return_date = fields.Date(required=True, default=fields.Date.context_today)
+    reference = fields.Char(required=True)
+    note = fields.Text(required=True)
+    state = fields.Selection(
+        [
+            ("pending", "Pending Review"),
+            ("approved", "Approved"),
+            ("rejected", "Rejected"),
+        ],
+        default="pending",
+        readonly=True,
+        required=True,
+        tracking=True,
+        copy=False,
+    )
+    reviewed_by = fields.Many2one("res.users", readonly=True, copy=False)
+    reviewed_at = fields.Datetime(readonly=True, copy=False)
+
+    _unique_reference = models.Constraint(
+        "UNIQUE(remittance_id, reference)",
+        "Return reference must be unique per remittance.",
+    )
+
+    def _validate_partial_return(self):
+        self.ensure_one()
+        rec = self.remittance_id
+        if rec.state not in {"bank_executed", "awaiting_supplier", "confirmed"}:
+            raise UserError(
+                self.env._("Partial returns require an executed remittance.")
+            )
+        if rec.pending_state:
+            raise UserError(self.env._("Resolve the pending approval before editing."))
+        total = sum(
+            rec.partial_return_ids.filtered(
+                lambda r: r.state == "approved" and r != self
+            ).mapped("amount")
+        )
+        if (
+            rec.currency_id.compare_amounts(self.amount, 0) <= 0
+            or rec.currency_id.compare_amounts(total + self.amount, rec.amount) >= 0
+        ):
+            raise ValidationError(
+                self.env._(
+                    "Cumulative partial returns must be positive and below the original amount."
+                )
+            )
+        if not (self.reference or "").strip() or not (self.note or "").strip():
+            raise ValidationError(
+                self.env._("Provide a return reference and evidence note.")
+            )
+        if self.return_date > fields.Date.context_today(self):
+            raise ValidationError(self.env._("Return date cannot be in the future."))
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            vals.update(
+                state="pending",
+                reviewed_by=False,
+                reviewed_at=False,
+                reference=(vals.get("reference") or "").strip(),
+            )
+        records = super().create(vals_list)
+        for rec in records.sorted(lambda r: r.remittance_id.id):
+            rec.remittance_id._lock_remittance()
+            rec._validate_partial_return()
+        return records
+
+    def write(self, vals):  # pylint: disable=method-required-super
+        raise UserError(self.env._("Partial return records cannot be edited."))
+
+    def _review(self, target):
+        self.ensure_one()
+        self.check_access("read")
+        self.remittance_id._lock_remittance()
+        self.invalidate_recordset()
+        if not self.env.user.has_group(
+            "account_remittance_tracking.group_remittance_approver"
+        ):
+            raise UserError(self.env._("Remittance approver permission required."))
+        if self.state != "pending":
+            raise UserError(
+                self.env._("Only pending partial returns can be reviewed.")
+            )
+        if self.create_uid == self.env.user:
+            raise UserError(self.env._("You cannot approve your own request."))
+        if target == "approved":
+            self._validate_partial_return()
+        return super(AccountRemittancePartialReturn, self.sudo()).write(
+            {
+                "state": target,
+                "reviewed_by": self.env.uid,
+                "reviewed_at": fields.Datetime.now(),
+            }
+        )
+
+    def action_approve(self):
+        return self._review("approved")
+
+    def action_reject(self):
+        return self._review("rejected")
+
+    @api.ondelete(at_uninstall=False)
+    def _unlink_except_uninstall(self):
+        raise UserError(self.env._("Partial return records cannot be edited."))

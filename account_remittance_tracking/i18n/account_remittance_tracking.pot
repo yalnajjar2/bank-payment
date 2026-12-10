@@ -1356,3 +1356,88 @@ msgstr ""
 #: code:addons/account_remittance_tracking/models/account_payment.py:0
 msgid "Cannot post a cancelled or returned transfer."
 msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model,name:account_remittance_tracking.model_account_remittance_partial_return
+msgid "Partial Remittance Return"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.actions.act_window,name:account_remittance_tracking.action_partial_returns
+msgid "Partial Remittance Returns"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__partial_return_ids
+msgid "Partial Return"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__partial_return_amount
+msgid "Partial Return Amount"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__remaining_transfer_amount
+msgid "Remaining Transfer Amount"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__financial_state__partial_return
+msgid "Partial Return Review Required"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Record Partial Return"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Partial returns require separate accounting review."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Cumulative partial returns must be positive and below the original amount."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Partial returns require an executed remittance."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Provide a return reference and evidence note."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Return date cannot be in the future."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Partial return records cannot be edited."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Only pending partial returns can be reviewed."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_partial_return__state__pending
+msgid "Pending Review"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_partial_return__return_date
+msgid "Return Date"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.constraint,message:account_remittance_tracking.constraint_account_remittance_partial_return_unique_reference
+msgid "Return reference must be unique per remittance."
+msgstr ""
