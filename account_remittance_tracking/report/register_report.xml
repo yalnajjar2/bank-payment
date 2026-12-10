@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="action_print_register_report" model="ir.actions.report">
+        <field name="name">Remittance Register Report</field>
+        <field name="model">account.remittance.register.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">account_remittance_tracking.report_register</field>
+    </record>
+    <template id="report_register">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="company" t-value="o.company_id" />
+                <t t-call="web.external_layout">
+                    <div class="page" dir="auto">
+                        <t t-set="records" t-value="o._report_records()" />
+                        <h2>Remittance Register Report</h2>
+                        <p>
+                            <span t-field="o.company_id" /> —
+                            <span t-field="o.currency_id" />
+                        </p>
+                        <p>
+                            <strong>Record Count: </strong>
+                            <span t-out="len(records)" />
+                        </p>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Reference</th>
+                                    <th>Beneficiary</th>
+                                    <th>Transfer Channel</th>
+                                    <th>Amount</th>
+                                    <th>Remittance Status</th>
+                                    <th>Financial State</th>
+                                    <th>Next Follow-up Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="records" t-as="record">
+                                    <td><span t-field="record.name" /></td>
+                                    <td><span t-field="record.partner_id" /></td>
+                                    <td><span t-field="record.channel" /></td>
+                                    <td><span t-field="record.amount" /></td>
+                                    <td><span t-field="record.state" /></td>
+                                    <td><span t-field="record.financial_state" /></td>
+                                    <td><span t-field="record.followup_date" /></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p>
+                            <strong>Original Transfer Total: </strong>
+                            <span t-out="sum(records.mapped('amount'))"
+                                t-options="{'widget':'monetary','display_currency':o.currency_id}" />
+                        </p>
+                        <p>Original amounts only. This is not a bank balance or an accounting statement.</p>
+                        <p class="text-muted">Yahya alnajjar</p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

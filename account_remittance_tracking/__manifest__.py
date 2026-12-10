@@ -25,6 +25,8 @@
         "views/partial_return_views.xml",
         "wizard/control_center_views.xml",
         "report/transfer_reports.xml",
+        "wizard/register_report_views.xml",
+        "report/register_report.xml",
     ],
     "installable": True,
     "application": False,

@@ -16,3 +16,5 @@ access_control_center_manager,Remittance control center manager,model_account_re
 access_control_center_readonly,Remittance control center read,model_account_remittance_control_center,account.group_account_readonly,1,1,1,1
 access_followup_log_manager,Follow-up log manager,model_account_remittance_followup,account_payment_order.group_account_payment,1,0,1,0
 access_followup_log_readonly,Follow-up log read,model_account_remittance_followup,account.group_account_readonly,1,0,0,0
+access_register_report_manager,Register report manager,model_account_remittance_register_report,account_payment_order.group_account_payment,1,1,1,1
+access_register_report_readonly,Register report read,model_account_remittance_register_report,account.group_account_readonly,1,1,1,1

@@ -11,6 +11,7 @@ msgstr ""
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__name
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
 msgid "Reference"
 msgstr "المرجع"
 
@@ -40,6 +41,7 @@ msgstr "العملة"
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__amount
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
 msgid "Amount"
 msgstr "المبلغ"
 
@@ -84,6 +86,7 @@ msgstr "المرجع البنكي"
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__remittance_state
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
 msgid "Remittance Status"
 msgstr "حالة الحوالة"
 
@@ -387,6 +390,7 @@ msgstr "لا يمكن حذف إلا الحوالات في حالة المسود�
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__followup_date
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
 msgid "Next Follow-up Date"
 msgstr "موعد المتابعة القادم"
 
@@ -1134,6 +1138,7 @@ msgstr "ملاحظات المراجعة المالية"
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__financial_state
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
 msgid "Financial State"
 msgstr "الحالة المالية"
 
@@ -1235,12 +1240,14 @@ msgstr "المرجع:"
 #. module: account_remittance_tracking
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
 msgid "Transfer Channel"
 msgstr "نوع التحويل"
 
 #. module: account_remittance_tracking
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
 msgid "Beneficiary"
 msgstr "المستفيد"
 
@@ -1765,3 +1772,69 @@ msgstr "الحوالات البنكية المفتوحة"
 #: code:addons/account_remittance_tracking/wizard/control_center.py:0
 msgid "Open Ordinary Remittances"
 msgstr "الحوالات العادية المفتوحة"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_register_report
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+#: model:ir.model,name:account_remittance_tracking.model_account_remittance_register_report
+#: model:ir.actions.act_window,name:account_remittance_tracking.action_register_report
+#: model:ir.actions.report,name:account_remittance_tracking.action_print_register_report
+#: model:ir.ui.menu,name:account_remittance_tracking.menu_register_report
+#: code:addons/account_remittance_tracking/wizard/register_report.py:0
+msgid "Remittance Register Report"
+msgstr "تقرير سجل الحوالات"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_register_report
+msgid "Created From (UTC)"
+msgstr "تاريخ الإنشاء من (UTC)"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_register_report
+msgid "Created To (UTC)"
+msgstr "تاريخ الإنشاء إلى (UTC)"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_register_report
+msgid "View Register"
+msgstr "عرض السجل"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_register_report
+msgid "Print Register"
+msgstr "طباعة السجل"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Record Count:"
+msgstr "عدد الحوالات:"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Original Transfer Total:"
+msgstr "إجمالي مبالغ الحوالات الأصلية:"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Original amounts only. This is not a bank balance or an accounting statement."
+msgstr "المبالغ الأصلية فقط؛ لا يمثل التقرير رصيدًا بنكيًا أو كشفًا محاسبيًا."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/wizard/register_report.py:0
+msgid "Select an active company."
+msgstr "حدد شركة مفعلة."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/wizard/register_report.py:0
+msgid "The start date must precede the end date."
+msgstr "يجب ألا يتجاوز تاريخ البداية تاريخ النهاية."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/wizard/register_report.py:0
+msgid "Narrow the report to at most 500 remittances."
+msgstr "ضيّق نطاق التقرير إلى 500 حوالة كحد أقصى."
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_register_report__open_only
+msgid "Open Only"
+msgstr "الحوالات المفتوحة فقط"

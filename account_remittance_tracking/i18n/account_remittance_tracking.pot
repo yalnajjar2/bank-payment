@@ -9,6 +9,7 @@ msgstr ""
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__name
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
 msgid "Reference"
 msgstr ""
 
@@ -38,6 +39,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__amount
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
 msgid "Amount"
 msgstr ""
 
@@ -82,6 +84,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__remittance_state
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
 msgid "Remittance Status"
 msgstr ""
 
@@ -385,6 +388,7 @@ msgstr ""
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__followup_date
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
 msgid "Next Follow-up Date"
 msgstr ""
 
@@ -1132,6 +1136,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__financial_state
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
 msgid "Financial State"
 msgstr ""
 
@@ -1233,12 +1238,14 @@ msgstr ""
 #. module: account_remittance_tracking
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
 msgid "Transfer Channel"
 msgstr ""
 
 #. module: account_remittance_tracking
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
 msgid "Beneficiary"
 msgstr ""
 
@@ -1762,4 +1769,70 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
 #: code:addons/account_remittance_tracking/wizard/control_center.py:0
 msgid "Open Ordinary Remittances"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_register_report
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+#: model:ir.model,name:account_remittance_tracking.model_account_remittance_register_report
+#: model:ir.actions.act_window,name:account_remittance_tracking.action_register_report
+#: model:ir.actions.report,name:account_remittance_tracking.action_print_register_report
+#: model:ir.ui.menu,name:account_remittance_tracking.menu_register_report
+#: code:addons/account_remittance_tracking/wizard/register_report.py:0
+msgid "Remittance Register Report"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_register_report
+msgid "Created From (UTC)"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_register_report
+msgid "Created To (UTC)"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_register_report
+msgid "View Register"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_register_report
+msgid "Print Register"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Record Count:"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Original Transfer Total:"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Original amounts only. This is not a bank balance or an accounting statement."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/wizard/register_report.py:0
+msgid "Select an active company."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/wizard/register_report.py:0
+msgid "The start date must precede the end date."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/wizard/register_report.py:0
+msgid "Narrow the report to at most 500 remittances."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_register_report__open_only
+msgid "Open Only"
 msgstr ""

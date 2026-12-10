@@ -608,3 +608,14 @@ class TestRemittanceTracking(TransactionCase):
                 remittance_metric=metric
             ).action_open_metric()
             self.assertIn(record, self.model.search(action["domain"]))
+
+    def test_register_report_filters_by_channel_and_currency(self):
+        bank = self._create()
+        ordinary = self._create(channel="ordinary", provider_name="Exchange house")
+        wizard = self.env["account.remittance.register.report"].create(
+            {"channel": "bank", "currency_id": bank.currency_id.id}
+        )
+        records = wizard._report_records()
+        self.assertIn(bank, records)
+        self.assertNotIn(ordinary, records)
+        self.assertTrue(all(rec.currency_id == bank.currency_id for rec in records))
