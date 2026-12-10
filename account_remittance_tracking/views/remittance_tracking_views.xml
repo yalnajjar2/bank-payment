@@ -135,9 +135,15 @@
                                 name="journal_id"
                                 readonly="state != 'draft' or transfer_request_ids"
                             />
-                            <field name="bank_reference" readonly="pending_state or state in ('confirmed','returned','cancelled','rejected')" />
+                            <field
+                                name="bank_reference"
+                                readonly="pending_state or state in ('confirmed','returned','cancelled','rejected')"
+                            />
                             <field name="request_reference" />
-                            <field name="expected_receipt_date" readonly="pending_state" />
+                            <field
+                                name="expected_receipt_date"
+                                readonly="pending_state"
+                            />
                             <field name="responsible_id" />
                             <field name="followup_date" />
                         </group>
@@ -188,8 +194,14 @@
                         <field name="evidence_reference" />
                     </group>
                     <notebook>
-                        <page string="Bank Transfer Details" name="bank_details" invisible="channel != 'bank'">
-                            <group><field name="beneficiary_bank_id" /></group>
+                        <page
+                            string="Bank Transfer Details"
+                            name="bank_details"
+                            invisible="channel != 'bank'"
+                        >
+                            <group>
+                                <field name="beneficiary_bank_id" />
+                            </group>
                             <group>
                                 <group>
                                     <field
@@ -212,18 +224,42 @@
                                 </group>
                             </group>
                         </page>
-                        <page string="Ordinary Transfer Details" name="ordinary_details" invisible="channel != 'ordinary'">
+                        <page
+                            string="Ordinary Transfer Details"
+                            name="ordinary_details"
+                            invisible="channel != 'ordinary'"
+                        >
                             <group>
-                                <field name="ordinary_network" readonly="pending_state or state in ('confirmed','returned','cancelled','rejected')" />
-                                <field name="provider_transaction_reference" readonly="pending_state or state in ('confirmed','returned','cancelled','rejected')" />
-                                <field name="payout_location" readonly="pending_state or state in ('confirmed','returned','cancelled','rejected')" />
+                                <field
+                                    name="ordinary_network"
+                                    readonly="pending_state or state in ('confirmed','returned','cancelled','rejected')"
+                                />
+                                <field
+                                    name="provider_transaction_reference"
+                                    readonly="pending_state or state in ('confirmed','returned','cancelled','rejected')"
+                                />
+                                <field
+                                    name="payout_location"
+                                    readonly="pending_state or state in ('confirmed','returned','cancelled','rejected')"
+                                />
                             </group>
                         </page>
                         <page string="Fees and Supplier Bills" name="fees_bills">
                             <group>
-                                <field name="fee_currency_id" readonly="pending_state or state in ('confirmed','returned','cancelled','rejected')" />
-                                <field name="bank_fee" readonly="pending_state or state in ('confirmed','returned','cancelled','rejected')" />
-                                <field name="invoice_ids" widget="many2many_tags" readonly="pending_state or state in ('confirmed','returned','cancelled','rejected')" options="{'no_create': True}" />
+                                <field
+                                    name="fee_currency_id"
+                                    readonly="pending_state or state in ('confirmed','returned','cancelled','rejected')"
+                                />
+                                <field
+                                    name="bank_fee"
+                                    readonly="pending_state or state in ('confirmed','returned','cancelled','rejected')"
+                                />
+                                <field
+                                    name="invoice_ids"
+                                    widget="many2many_tags"
+                                    readonly="pending_state or state in ('confirmed','returned','cancelled','rejected')"
+                                    options="{'no_create': True}"
+                                />
                             </group>
                         </page>
                         <page string="Supporting Documents" name="documents">
@@ -336,15 +372,27 @@
                     domain="[('state','in',['on_hold','rejected','cancelled','returned'])]"
                 />
                 <separator />
-                <filter name="unexecuted" string="Not Yet Executed"
-                    domain="[('state','in',['draft','bank_draft','submitted','processing','on_hold']),('executed_at','=',False)]" />
-                <filter name="receipt_late" string="Receipt Date Exceeded"
-                    domain="[('expected_receipt_date','&lt;',context_today().strftime('%Y-%m-%d')),('state','not in',['confirmed','cancelled','rejected','returned'])]" />
-                <filter name="partial_return" string="Partial Returns"
-                    domain="[('partial_return_ids','any',[('state','=','approved')])]" />
+                <filter
+                    name="unexecuted"
+                    string="Not Yet Executed"
+                    domain="[('state','in',['draft','bank_draft','submitted','processing','on_hold']),('executed_at','=',False)]"
+                />
+                <filter
+                    name="receipt_late"
+                    string="Receipt Date Exceeded"
+                    domain="[('expected_receipt_date','&lt;',context_today().strftime('%Y-%m-%d')),('state','not in',['confirmed','cancelled','rejected','returned'])]"
+                />
+                <filter
+                    name="partial_return"
+                    string="Partial Returns"
+                    domain="[('partial_return_ids','any',[('state','=','approved')])]"
+                />
                 <group>
-                    <filter name="by_provider" string="Transfer Provider"
-                        context="{'group_by':'provider_name'}" />
+                    <filter
+                        name="by_provider"
+                        string="Transfer Provider"
+                        context="{'group_by':'provider_name'}"
+                    />
                     <filter
                         name="by_state"
                         string="Status"
@@ -499,16 +547,22 @@
         <field name="model">account.remittance.tracking</field>
         <field name="priority">30</field>
         <field name="arch" type="xml">
-            <list string="Bank Remittance Register" default_order="followup_date asc, id desc">
+            <list
+                string="Bank Remittance Register"
+                default_order="followup_date asc, id desc"
+            >
                 <field name="name" />
                 <field name="request_reference" optional="show" />
                 <field name="partner_id" string="Beneficiary" />
                 <field name="currency_id" />
                 <field name="amount" />
-                <field name="state" widget="badge"
+                <field
+                    name="state"
+                    widget="badge"
                     decoration-success="state == 'confirmed'"
                     decoration-warning="state in ('on_hold','awaiting_supplier')"
-                    decoration-danger="state in ('rejected','returned','cancelled')" />
+                    decoration-danger="state in ('rejected','returned','cancelled')"
+                />
                 <field name="pending_state" optional="hide" />
                 <field name="financial_state" widget="badge" optional="show" />
                 <field name="submitted_to_provider_at" optional="hide" />
@@ -529,7 +583,10 @@
             </list>
         </field>
     </record>
-    <record id="action_bank_remittance_register_list" model="ir.actions.act_window.view">
+    <record
+        id="action_bank_remittance_register_list"
+        model="ir.actions.act_window.view"
+    >
         <field name="sequence">1</field>
         <field name="view_mode">list</field>
         <field name="view_id" ref="view_bank_remittance_register" />
@@ -540,16 +597,22 @@
         <field name="model">account.remittance.tracking</field>
         <field name="priority">30</field>
         <field name="arch" type="xml">
-            <list string="Ordinary Remittance Register" default_order="followup_date asc, id desc">
+            <list
+                string="Ordinary Remittance Register"
+                default_order="followup_date asc, id desc"
+            >
                 <field name="name" />
                 <field name="request_reference" optional="show" />
                 <field name="partner_id" string="Beneficiary" />
                 <field name="currency_id" />
                 <field name="amount" />
-                <field name="state" widget="badge"
+                <field
+                    name="state"
+                    widget="badge"
                     decoration-success="state == 'confirmed'"
                     decoration-warning="state in ('on_hold','awaiting_supplier')"
-                    decoration-danger="state in ('rejected','returned','cancelled')" />
+                    decoration-danger="state in ('rejected','returned','cancelled')"
+                />
                 <field name="pending_state" optional="hide" />
                 <field name="financial_state" widget="badge" optional="show" />
                 <field name="submitted_to_provider_at" optional="hide" />
@@ -570,7 +633,10 @@
             </list>
         </field>
     </record>
-    <record id="action_ordinary_remittance_register_list" model="ir.actions.act_window.view">
+    <record
+        id="action_ordinary_remittance_register_list"
+        model="ir.actions.act_window.view"
+    >
         <field name="sequence">1</field>
         <field name="view_mode">list</field>
         <field name="view_id" ref="view_ordinary_remittance_register" />
