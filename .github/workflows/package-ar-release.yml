@@ -1,0 +1,42 @@
+name: Build Arabic deployment package
+
+on:
+  push:
+    branches: ["19.0-ar-remittance-release"]
+    paths:
+      - "docs/RELEASE_CANDIDATE.md"
+      - ".github/workflows/package-ar-release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate source
+        run: python3 scripts/check_ar_release.py
+      - name: Create deployment archive and checksum
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          name="bank-payment-ar-19.0.1.14.1-rc1"
+          mapfile -t addons < <(git ls-files '*/__manifest__.py' | sed 's|/__manifest__.py$||' | sort)
+          test "${#addons[@]}" -eq 14
+          git archive --format=zip --prefix="$name/" -o "dist/$name.zip" HEAD \
+            "${addons[@]}" LICENSE README.md requirements.txt docs
+          python3 -m zipfile -t "dist/$name.zip"
+          (cd dist && sha256sum "$name.zip" > "$name.zip.sha256")
+          git rev-parse HEAD > dist/COMMIT.txt
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: bank-payment-ar-19.0.1.14.1-rc1
+          path: dist/
+          if-no-files-found: error
+          retention-days: 90
