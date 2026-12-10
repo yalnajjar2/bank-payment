@@ -33,6 +33,14 @@ class AccountTransferRequest(models.Model):
         required=True,
         domain="[('journal_id', '=', journal_id), ('payment_type', '=', 'outbound')]",
     )
+    beneficiary_bank_id = fields.Many2one(
+        "res.partner.bank",
+        string="Beneficiary Bank Account",
+        check_company=True,
+        ondelete="restrict",
+        domain="[('partner_id', '=', partner_id)]",
+    )
+    beneficiary_bank_snapshot = fields.Char(readonly=True, copy=False)
     provider_name = fields.Char(string="Transfer Provider")
     purpose = fields.Text(required=True)
     requested_date = fields.Date(default=fields.Date.context_today, required=True)
@@ -75,9 +83,13 @@ class AccountTransferRequest(models.Model):
         "journal_id",
         "provider_name",
         "payment_method_line_id",
+        "beneficiary_bank_id",
+        "partner_id",
+        "company_id",
     )
     def _check_request_details(self):
         for rec in self:
+            rec._check_beneficiary_bank()
             if rec.currency_id.compare_amounts(rec.amount, 0) <= 0:
                 raise ValidationError(self.env._("Remittance amount must be positive."))
             if rec.channel == "bank" and rec.journal_id.type != "bank":
@@ -98,6 +110,26 @@ class AccountTransferRequest(models.Model):
                     )
                 )
 
+    def _check_beneficiary_bank(self):
+        self.ensure_one()
+        bank = self.beneficiary_bank_id
+        if bank and bank.partner_id != self.partner_id:
+            raise ValidationError(
+                self.env._("The bank account must belong to the beneficiary.")
+            )
+
+    def _validate_bank_before_execution(self):
+        self.ensure_one()
+        self._check_beneficiary_bank()
+        if self.channel == "bank" and not self.beneficiary_bank_id:
+            raise UserError(self.env._("Select the beneficiary bank account."))
+        if self.beneficiary_bank_id and (
+            self.beneficiary_bank_id.acc_number != self.beneficiary_bank_snapshot
+        ):
+            raise UserError(
+                self.env._("The approved beneficiary bank account has changed.")
+            )
+
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
@@ -109,6 +141,7 @@ class AccountTransferRequest(models.Model):
                 reviewed_by=False,
                 reviewed_at=False,
                 tracking_id=False,
+                beneficiary_bank_snapshot=False,
             )
         return super().create(vals_list)
 
@@ -131,6 +164,7 @@ class AccountTransferRequest(models.Model):
             "reviewed_by",
             "reviewed_at",
             "tracking_id",
+            "beneficiary_bank_snapshot",
         }
         if protected.intersection(vals):
             raise UserError(self.env._("Request workflow fields are protected."))
@@ -145,6 +179,8 @@ class AccountTransferRequest(models.Model):
         if self.state != "draft":
             raise UserError(self.env._("Only draft requests can be submitted."))
         self._check_request_details()
+        if self.channel == "bank" and not self.beneficiary_bank_id:
+            raise UserError(self.env._("Select the beneficiary bank account."))
         if not (self.purpose or "").strip():
             raise UserError(self.env._("Specify the purpose of the transfer."))
         return super().write(
@@ -152,6 +188,7 @@ class AccountTransferRequest(models.Model):
                 "state": "submitted",
                 "submitted_by": self.env.uid,
                 "submitted_at": fields.Datetime.now(),
+                "beneficiary_bank_snapshot": self.beneficiary_bank_id.acc_number,
             }
         )
 
@@ -169,6 +206,7 @@ class AccountTransferRequest(models.Model):
     def action_approve(self):
         self._check_request_reviewer()
         self._check_request_details()
+        self._validate_bank_before_execution()
         tracking = (
             self.env["account.remittance.tracking"]
             .with_context(default_payment_id=False)
@@ -225,6 +263,7 @@ class AccountTransferRequest(models.Model):
                     self.env._("Create the payment before starting execution.")
                 )
             self._check_request_details()
+            self._validate_bank_before_execution()
             payment = (
                 self.env["account.payment"]
                 .with_company(self.company_id)
@@ -233,6 +272,7 @@ class AccountTransferRequest(models.Model):
                         "payment_type": "outbound",
                         "partner_type": "supplier",
                         "partner_id": self.partner_id.id,
+                        "partner_bank_id": self.beneficiary_bank_id.id,
                         "company_id": self.company_id.id,
                         "currency_id": self.currency_id.id,
                         "amount": self.amount,

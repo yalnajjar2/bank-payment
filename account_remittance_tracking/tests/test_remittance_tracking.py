@@ -261,9 +261,13 @@ class TestRemittanceTracking(TransactionCase):
     def test_transfer_request_approval_and_tracking(self):
         method = self.journal.outbound_payment_method_line_ids[:1]
         self.assertTrue(method)
+        bank = self.env["res.partner.bank"].create(
+            {"partner_id": self.partner.id, "acc_number": "TEST-ACCOUNT-01"}
+        )
         request = self.env["account.transfer.request"].create(
             {
                 "partner_id": self.partner.id,
+                "beneficiary_bank_id": bank.id,
                 "amount": 100,
                 "journal_id": self.journal.id,
                 "payment_method_line_id": method.id,
@@ -273,6 +277,7 @@ class TestRemittanceTracking(TransactionCase):
         with self.assertRaises(UserError):
             request.write({"state": "approved"})
         request.action_submit()
+        self.assertEqual(request.beneficiary_bank_snapshot, bank.acc_number)
         with self.assertRaises(UserError):
             request.action_approve()
         request.with_user(self.approver).action_approve()
@@ -287,6 +292,7 @@ class TestRemittanceTracking(TransactionCase):
         payment = request.tracking_id.payment_id
         self.assertEqual(payment.state, "draft")
         self.assertEqual(payment.amount, 100)
+        self.assertEqual(payment.partner_bank_id, bank)
         with self.assertRaises(UserError):
             payment.write({"amount": 200})
         with self.assertRaises(UserError):
@@ -354,3 +360,18 @@ class TestRemittanceTracking(TransactionCase):
         )
         self.assertFalse(rec.accounting_reviewed_by)
         self.assertFalse(rec.accounting_review_note)
+
+    def test_bank_request_requires_beneficiary_account(self):
+        request = self.env["account.transfer.request"].create(
+            {
+                "partner_id": self.partner.id,
+                "amount": 100,
+                "journal_id": self.journal.id,
+                "payment_method_line_id": (
+                    self.journal.outbound_payment_method_line_ids[:1].id
+                ),
+                "purpose": "Bank transfer",
+            }
+        )
+        with self.assertRaises(UserError):
+            request.action_submit()

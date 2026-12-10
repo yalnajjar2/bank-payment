@@ -1247,3 +1247,28 @@ msgstr "طلب داخلي فقط؛ لا يُعد إثباتًا لتنفيذ ا�
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "Internal tracking statement. Not a bank-issued receipt."
 msgstr "بيان متابعة داخلي؛ لا يُعد إشعارًا صادرًا عن البنك."
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__beneficiary_bank_id
+msgid "Beneficiary Bank Account"
+msgstr "حساب المستفيد البنكي"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__beneficiary_bank_snapshot
+msgid "Beneficiary Bank Snapshot"
+msgstr "رقم الحساب عند تقديم الطلب"
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "The bank account must belong to the beneficiary."
+msgstr "يجب أن يكون الحساب البنكي مملوكًا للمستفيد."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Select the beneficiary bank account."
+msgstr "حدد الحساب البنكي للمستفيد."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "The approved beneficiary bank account has changed."
+msgstr "تغير رقم الحساب البنكي المعتمد للمستفيد."

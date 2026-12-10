@@ -1245,3 +1245,28 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 msgid "Internal tracking statement. Not a bank-issued receipt."
 msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__beneficiary_bank_id
+msgid "Beneficiary Bank Account"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__beneficiary_bank_snapshot
+msgid "Beneficiary Bank Snapshot"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "The bank account must belong to the beneficiary."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Select the beneficiary bank account."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "The approved beneficiary bank account has changed."
+msgstr ""

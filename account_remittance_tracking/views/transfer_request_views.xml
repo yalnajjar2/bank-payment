@@ -99,6 +99,7 @@
                             />
                             <field name="tracking_id" />
                             <field name="payment_id" />
+                            <field name="beneficiary_bank_id" readonly="state != 'draft'" required="channel == 'bank'" options="{'no_create': True}" />
                             <field name="remittance_state" />
                         </group>
                     </group>

@@ -62,6 +62,7 @@ class AccountPayment(models.Model):
             "payment_method_line_id",
             "payment_type",
             "partner_type",
+            "partner_bank_id",
         }
         changed = protected.intersection(vals)
         if changed:

@@ -376,6 +376,8 @@ class AccountRemittanceTracking(models.Model):
                     or rec.currency_id.compare_amounts(payment.amount, rec.amount)
                     or payment.payment_method_line_id
                     != rec.transfer_request_ids.payment_method_line_id
+                    or payment.partner_bank_id
+                    != rec.transfer_request_ids.beneficiary_bank_id
                 ):
                     raise UserError(
                         self.env._("Linked payment must match the remittance details.")
@@ -442,6 +444,9 @@ class AccountRemittanceTracking(models.Model):
         self.ensure_one()
         target = vals["state"]
         self._check_request_link(vals, set())
+        if target not in {"draft", "cancelled", "rejected", "returned"}:
+            for request in self.transfer_request_ids:
+                request._validate_bank_before_execution()
         allowed = TRANSITIONS.get(self.state, set())
         if self.state == "on_hold":
             held = self.env["account.remittance.history"].search(
