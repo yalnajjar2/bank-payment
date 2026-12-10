@@ -1,0 +1,1838 @@
+# Translation of Odoo Server.
+# Arabic remittance tracking catalog.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo 19.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__name
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Reference"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__company_id
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_history__company_id
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_document__company_id
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__company_id
+msgid "Company"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__partner_id
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+msgid "Supplier"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__currency_id
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__amount
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__amount
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Amount"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__journal_id
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+msgid "Sending Bank Journal"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__payment_id
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+msgid "Linked Payment"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__payment_reference_snapshot
+msgid "Original Payment Reference"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__payment_order_id
+msgid "Payment Order"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__payment_state
+msgid "Accounting Payment Status"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__bank_reference
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_history__bank_reference
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+msgid "Bank Reference"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__state
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__remittance_state
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Remittance Status"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__last_transition_at
+msgid "Last Status Change"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__last_transition_by
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_history__changed_by
+msgid "Changed By"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__transition_note
+msgid "Last Status Note"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_transition__remittance_id
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_history__remittance_id
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_document__remittance_id
+msgid "Remittance"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_transition__state
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_history__to_state
+msgid "New Status"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_transition__note
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_history__note
+msgid "Reason / Evidence"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__state__draft
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__draft
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__draft
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__draft
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__draft
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_transfer_request__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__state__bank_draft
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__bank_draft
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__bank_draft
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__bank_draft
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__bank_draft
+msgid "Draft at Bank / Transfer Provider"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__state__submitted
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__submitted
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__submitted
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__submitted
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__submitted
+msgid "Submitted to Bank / Provider"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__state__processing
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__processing
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__processing
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__processing
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__processing
+msgid "Transfer Processing"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__state__awaiting_supplier
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__awaiting_supplier
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__awaiting_supplier
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__awaiting_supplier
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__awaiting_supplier
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
+#: code:addons/account_remittance_tracking/wizard/control_center.py:0
+msgid "Awaiting Supplier Confirmation"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__state__confirmed
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__confirmed
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__confirmed
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__confirmed
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__confirmed
+msgid "Confirmed by Supplier"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__state__on_hold
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__on_hold
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__on_hold
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__on_hold
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__on_hold
+msgid "On Hold"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__state__rejected
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__rejected
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__rejected
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__rejected
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__rejected
+msgid "Rejected"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__state__cancelled
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__cancelled
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__cancelled
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__cancelled
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__cancelled
+msgid "Cancelled"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__state__returned
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__returned
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__returned
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__returned
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__returned
+msgid "Returned"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+#: model:ir.model,name:account_remittance_tracking.model_account_remittance_tracking
+#: model:ir.sequence,name:account_remittance_tracking.seq_remittance_tracking
+msgid "Bank Remittance"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Change Status"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Remittance Details"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Accounting Link"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Status Audit"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+msgid "Pending Remittances"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+msgid "Confirmed"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+msgid "Exceptions"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+msgid "Status"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_transition_form
+#: model:ir.model,name:account_remittance_tracking.model_account_remittance_transition
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#, python-format
+msgid "Change Remittance Status"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_transition_form
+msgid "Record the bank or supplier evidence and reason."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_transition_form
+msgid "Apply"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_transition_form
+msgid "Cancel"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.actions.act_window,name:account_remittance_tracking.action_remittance_tracking
+#: model:ir.ui.menu,name:account_remittance_tracking.menu_remittance_tracking
+#: code:addons/account_remittance_tracking/models/account_payment.py:0
+msgid "Bank Remittance Tracking"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.rule,name:account_remittance_tracking.remittance_company_rule
+msgid "Remittance multi-company rule"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#, python-format
+msgid "A payment can only have one remittance tracking record."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#, python-format
+msgid "Remittance amount must be positive."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#, python-format
+msgid "Select a bank journal."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#, python-format
+msgid "Linked payment must match the remittance details."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#, python-format
+msgid "A new remittance must start in Draft."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#, python-format
+msgid "Audit fields cannot be changed manually."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#, python-format
+msgid "Remittance details can only be changed in Draft."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#, python-format
+msgid "Only payment managers can change remittance status."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#, python-format
+msgid "Save remittance details before changing status."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#, python-format
+msgid "A status change requires a note."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#, python-format
+msgid "This status transition is not allowed."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#, python-format
+msgid "Select a bank journal before processing."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#, python-format
+msgid "A status note requires a status change."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#, python-format
+msgid "Only draft remittances can be deleted."
+msgstr ""
+
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__followup_date
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Next Follow-up Date"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__responsible_id
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+msgid "Responsible Officer"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__evidence_reference
+msgid "Latest Evidence Reference"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__history_ids
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Status History"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_history__from_state
+msgid "Previous Status"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_history__changed_at
+msgid "Changed At"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_history__evidence_reference
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_transition__evidence_reference
+msgid "Evidence Reference"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__bank_executed
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__bank_executed
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__state__bank_executed
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_transition__state__bank_executed
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__bank_executed
+msgid "Executed by Bank / Provider"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+msgid "My Remittances"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
+#: code:addons/account_remittance_tracking/wizard/control_center.py:0
+msgid "Overdue Follow-up"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_pivot
+msgid "Remittance Counts"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_payment_form_remittance
+msgid "Track Remittance"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model,name:account_remittance_tracking.model_account_remittance_history
+msgid "Remittance Status History"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.rule,name:account_remittance_tracking.remittance_history_company_rule
+msgid "Remittance history multi-company rule"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+msgid "Bank execution requires a bank reference."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+msgid "This status requires an evidence reference."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+msgid "Only draft remittances without status history can be deleted."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+msgid "Status history is read-only."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/account_payment.py:0
+msgid "Only payment managers can open this action."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/account_payment.py:0
+msgid "Only outbound supplier payments can be tracked here."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__pending_state
+msgid "Pending State"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__approval_requested_by
+msgid "Approval Requested By"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__approval_requested_at
+msgid "Approval Requested At"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__approval_note
+msgid "Approval Note"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__approval_evidence
+msgid "Approval Evidence"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_history__requested_by
+msgid "Requested By"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Approve Status"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Decline Approval"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
+#: code:addons/account_remittance_tracking/wizard/control_center.py:0
+msgid "Pending Approval"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:res.groups,name:account_remittance_tracking.group_remittance_approver
+msgid "Remittance Approver"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+msgid "Approval fields are protected."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+msgid "This status requires independent approval."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Resolve the pending approval before editing."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+msgid "Independent approval requested."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+msgid "Remittance approver permission required."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+msgid "No pending approval request."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+msgid "You cannot approve your own request."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_tracking.py:0
+msgid "Independent approval declined."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__transfer_method
+msgid "Transfer Method"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__swift_reference
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+msgid "SWIFT Reference"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__uetr
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+msgid "UETR"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__charge_bearer
+msgid "Charge Bearer"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__fee_currency_id
+msgid "Fee Currency"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__bank_fee
+msgid "Bank Fee"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__invoice_ids
+msgid "Supplier Bills"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__document_ids
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Supporting Documents"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_document__name
+msgid "Name"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_document__document_type
+msgid "Document Type"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_document__file_name
+msgid "File Name"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_document__file_data
+msgid "Document File"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_document__note
+msgid "Note"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__transfer_method__local
+msgid "Local Bank Transfer"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__transfer_method__swift
+msgid "SWIFT Transfer"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__transfer_method__other
+msgid "Other Transfer Method"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__charge_bearer__our
+msgid "OUR - Sender Pays"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__charge_bearer__sha
+msgid "SHA - Shared Charges"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__charge_bearer__ben
+msgid "BEN - Beneficiary Pays"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_document__document_type__bank
+msgid "Bank Execution Evidence"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_document__document_type__supplier
+msgid "Supplier Receipt Evidence"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_document__document_type__return
+msgid "Return Evidence"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_document__document_type__other
+msgid "Other Evidence"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Bank Transfer Details"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model,name:account_remittance_tracking.model_account_remittance_document
+msgid "Remittance Supporting Document"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.rule,name:account_remittance_tracking.remittance_document_company_rule
+msgid "Remittance document multi-company rule"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Enter non-negative bank fees with a fee currency."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "UETR must be a canonical version 4 UUID."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "A UETR is only valid for a SWIFT transfer."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Link only posted bills of the same supplier and company."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Closed remittance details are locked."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Supporting documents are read-only once added."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Invalid supporting document data."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Upload a nonempty document of at most 10 MB."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__age_days
+msgid "Age Days"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__stage_days
+msgid "Stage Days"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__overdue_days
+msgid "Overdue Days"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__followup_overdue
+msgid "Followup Overdue"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__aging_band
+msgid "Aging Band"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__aging_band__current
+msgid "0–2 Days"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__aging_band__short
+msgid "3–7 Days"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__aging_band__medium
+msgid "8–15 Days"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__aging_band__long
+msgid "16–30 Days"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__aging_band__critical
+msgid "Over 30 Days"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__aging_band__closed
+msgid "Closed"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Follow-up Indicators"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_graph
+msgid "Remittance Volume"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:mail.activity.type,name:account_remittance_tracking.mail_activity_remittance_followup
+msgid "Remittance Follow-up"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.cron,name:account_remittance_tracking.ir_cron_remittance_followup
+msgid "Remittance Overdue Follow-up"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Overdue remittance follow-up"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_activity
+msgid "Remittance Activities"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__channel
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__channel
+msgid "Channel"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__partner_id
+msgid "Partner"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__journal_id
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+msgid "Journal"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__payment_method_line_id
+msgid "Payment Method Line"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__provider_name
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__provider_name
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+msgid "Transfer Provider"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__purpose
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+msgid "Purpose"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__requested_date
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+msgid "Requested Date"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__submitted_by
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+msgid "Submitted By"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__submitted_at
+msgid "Submitted At"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__reviewed_by
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+msgid "Reviewed By"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__reviewed_at
+msgid "Reviewed At"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__tracking_id
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+msgid "Tracking"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__transfer_request_ids
+msgid "Transfer Requests"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_transfer_request__channel__bank
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__channel__bank
+msgid "Bank Transfer"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_transfer_request__channel__ordinary
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__channel__ordinary
+msgid "Ordinary Transfer"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_transfer_request__state__submitted
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
+#: code:addons/account_remittance_tracking/wizard/control_center.py:0
+msgid "Awaiting Request Approval"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_transfer_request__state__approved
+msgid "Request Approved"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_transfer_request__state__rejected
+msgid "Request Rejected"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_transfer_request_form
+#: model:ir.model,name:account_remittance_tracking.model_account_transfer_request
+#: model:ir.sequence,name:account_remittance_tracking.seq_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+msgid "Transfer Request"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_transfer_request_form
+msgid "Submit Request"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_transfer_request_form
+msgid "Approve Request"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_transfer_request_form
+msgid "Reject Request"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_transfer_request_form
+msgid "Create Draft Payment"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_transfer_request_form
+msgid "Open Tracking"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_transfer_request_form
+msgid "Request Audit"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.actions.act_window,name:account_remittance_tracking.action_bank_transfer_request
+#: model:ir.ui.menu,name:account_remittance_tracking.menu_bank_transfer_request
+msgid "Bank Transfer Requests"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.actions.act_window,name:account_remittance_tracking.action_ordinary_transfer_request
+#: model:ir.ui.menu,name:account_remittance_tracking.menu_ordinary_transfer_request
+msgid "Ordinary Transfer Requests"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Select a bank or cash journal."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Specify the ordinary transfer provider."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Select an outbound payment method of the selected journal."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Request workflow fields are protected."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Only draft requests can be edited."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Only draft requests can be submitted."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Specify the purpose of the transfer."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Only submitted requests can be reviewed."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Approve the request before creating a payment."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Create the payment before starting execution."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Approve the request before opening tracking."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Only draft requests can be deleted."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Approved request details are locked."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/account_payment_order.py:0
+msgid "Confirm an outbound payment order first."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/account_payment_order.py:0
+msgid "No outbound supplier payments to track."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_payment_order_remittance
+msgid "Track Order Remittances"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.actions.act_window,name:account_remittance_tracking.action_ordinary_remittance_tracking
+#: model:ir.ui.menu,name:account_remittance_tracking.menu_ordinary_remittance_tracking
+msgid "Ordinary Remittance Tracking"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/account_payment.py:0
+msgid "Approved request payment details are locked."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/account_payment.py:0
+msgid "A payment linked to an approved transfer request cannot be deleted."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__bank_matched
+msgid "Bank Matched"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__payment_reconciled
+msgid "Payment Reconciled"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__accounting_reviewed_by
+msgid "Accounting Reviewed By"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__accounting_reviewed_at
+msgid "Accounting Reviewed At"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__accounting_review_note
+msgid "Accounting Review Note"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__financial_state
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Financial State"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__financial_state__open
+msgid "Operationally Open"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__financial_state__exception
+msgid "Accounting Exception"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__financial_state__pending
+msgid "Pending Accounting Checks"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__financial_state__ready
+msgid "Ready for Financial Review"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__financial_state__closed
+msgid "Financially Closed"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Accounting manager permission required."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Complete the accounting checks before closure."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Financial review is already recorded."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Enter the financial review reference."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Financial review fields are protected."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_financial_review_form
+msgid "Financial Closure"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Financial Review"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_financial_review_form
+msgid "Confirm Financial Review"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_financial_review__note
+msgid "Financial Review Reference"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model,name:account_remittance_tracking.model_account_remittance_financial_review
+msgid "Remittance Financial Review"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.actions.report,name:account_remittance_tracking.action_print_transfer_request
+msgid "Transfer Request Document"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.actions.report,name:account_remittance_tracking.action_print_remittance
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+msgid "Remittance Tracking Statement"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+msgid "Reference:"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Transfer Channel"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Beneficiary"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+msgid "Internal request only. Not proof of transfer execution."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+msgid "Internal tracking statement. Not a bank-issued receipt."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__beneficiary_bank_id
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+msgid "Beneficiary Bank Account"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__beneficiary_bank_snapshot
+msgid "Beneficiary Bank Snapshot"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "The bank account must belong to the beneficiary."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Select the beneficiary bank account."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "The approved beneficiary bank account has changed."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__financial_state__exception_resolved
+msgid "Accounting Exception Resolved"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__exception_resolution_move_id
+msgid "Exception Resolution Move"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Resolve Accounting Exception"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_financial_review__reversal_move_id
+msgid "Reversal Entry"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Only an accounting exception can be resolved."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Select a posted full reversal of the original payment."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_transfer_request__state__cancelled
+msgid "Request Cancelled"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__previous_request_id
+msgid "Previous Request"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__revision_ids
+msgid "Revision"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.constraint,message:account_remittance_tracking.constraint_account_transfer_request_unique_revision
+msgid "Only one replacement per request is allowed."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Only draft requests can be cancelled here."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Only rejected or cancelled requests can be replaced."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Only original draft requests can be deleted."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_transfer_request_form
+msgid "Cancel Draft Request"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_transfer_request_form
+msgid "Create Replacement Request"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__no_posting_reviewed
+msgid "No Posting Reviewed"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/account_payment.py:0
+msgid "Cannot post a cancelled or returned transfer."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model,name:account_remittance_tracking.model_account_remittance_partial_return
+msgid "Partial Remittance Return"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.actions.act_window,name:account_remittance_tracking.action_partial_returns
+#: model:ir.ui.menu,name:account_remittance_tracking.menu_partial_returns
+msgid "Partial Remittance Returns"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__partial_return_ids
+msgid "Partial Return"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__partial_return_amount
+msgid "Partial Return Amount"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__remaining_transfer_amount
+msgid "Remaining Transfer Amount"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__financial_state__partial_return
+msgid "Partial Return Review Required"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Record Partial Return"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Partial returns require separate accounting review."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Cumulative partial returns must be positive and below the original amount."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Partial returns require an executed remittance."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Provide a return reference and evidence note."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Return date cannot be in the future."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Partial return records cannot be edited."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Only pending partial returns can be reviewed."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_partial_return__state__pending
+msgid "Pending Review"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_partial_return__return_date
+msgid "Return Date"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.constraint,message:account_remittance_tracking.constraint_account_remittance_partial_return_unique_reference
+msgid "Return reference must be unique per remittance."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__financial_state__partial_reviewed
+msgid "Partial Returns Reviewed"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_partial_return__refund_payment_id
+msgid "Refund Payment"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model,name:account_remittance_tracking.model_account_remittance_refund_review
+msgid "Partial Return Financial Review"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.constraint,message:account_remittance_tracking.constraint_account_remittance_partial_return_unique_refund
+msgid "A refund payment can only be used once."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_partial_return_form
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_refund_review_form
+msgid "Review Refund Payment"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Only unreviewed approved returns can be reviewed."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Select a matched inbound supplier payment for this return."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Create partial returns separately."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
+#: code:addons/account_remittance_tracking/wizard/control_center.py:0
+#: model:ir.ui.menu,name:account_remittance_tracking.menu_remittance_control_center
+#: model:ir.actions.server,name:account_remittance_tracking.action_remittance_control_center
+#: model:ir.model,name:account_remittance_tracking.model_account_remittance_control_center
+msgid "Remittance Control Center"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
+#: code:addons/account_remittance_tracking/wizard/control_center.py:0
+msgid "Open Remittances"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
+#: code:addons/account_remittance_tracking/wizard/control_center.py:0
+msgid "Exception Statuses"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
+#: code:addons/account_remittance_tracking/wizard/control_center.py:0
+msgid "Pending Partial Returns"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
+msgid "Counts reflect the current company and your access permissions."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
+#: code:addons/account_remittance_tracking/wizard/control_center.py:0
+msgid "Unknown control center metric."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__request_reference
+msgid "Request Reference"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__submitted_to_provider_at
+msgid "Submitted To Provider At"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__executed_at
+msgid "Executed At"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__supplier_confirmed_at
+msgid "Supplier Confirmed At"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__returned_at
+msgid "Returned At"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__beneficiary_bank_id
+msgid "Beneficiary Bank"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__ordinary_network
+msgid "Transfer Network"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__payout_location
+msgid "Payout Location"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__provider_transaction_reference
+msgid "Provider Transaction Reference"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__expected_receipt_date
+msgid "Expected Receipt Date"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Execution Timeline"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Ordinary Transfer Details"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Fees and Supplier Bills"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_bank_remittance_register
+msgid "Bank Remittance Register"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_ordinary_remittance_register
+msgid "Ordinary Remittance Register"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+msgid "Not Yet Executed"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
+#: code:addons/account_remittance_tracking/wizard/control_center.py:0
+msgid "Receipt Date Exceeded"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+msgid "Partial Returns"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__followup_log_ids
+msgid "Followup Log"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__last_contact_at
+msgid "Last Contact At"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_followup__contacted_party
+msgid "Contacted Party"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_followup__contact_method
+msgid "Contact Method"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_followup__contact_reference
+msgid "Contact Reference"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_followup__next_contact_date
+msgid "Next Contact Date"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_followup__contacted_party__provider
+msgid "Bank or Transfer Provider"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_followup__contacted_party__supplier
+msgid "Supplier or Beneficiary"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_followup__contacted_party__internal
+msgid "Internal Department"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_followup__contact_method__phone
+msgid "Phone"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_followup__contact_method__email
+msgid "Email"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_followup__contact_method__portal
+msgid "Provider Portal"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_followup__contact_method__other
+msgid "Other"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Create follow-up entries separately."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Enter the follow-up outcome."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Next contact cannot be in the past."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Follow-up history is read-only."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Record Follow-up"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Follow-up Log"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model,name:account_remittance_tracking.model_account_remittance_followup
+msgid "Remittance Follow-up Entry"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__followup_log_count
+msgid "Followup Log Count"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Cannot reschedule a closed or pending remittance."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Scheduled remittance follow-up"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
+#: code:addons/account_remittance_tracking/wizard/control_center.py:0
+msgid "Follow-up Due Today"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
+#: code:addons/account_remittance_tracking/wizard/control_center.py:0
+msgid "No Follow-up Date"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
+#: code:addons/account_remittance_tracking/wizard/control_center.py:0
+msgid "Open Bank Remittances"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
+#: code:addons/account_remittance_tracking/wizard/control_center.py:0
+msgid "Open Ordinary Remittances"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_register_report
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+#: model:ir.model,name:account_remittance_tracking.model_account_remittance_register_report
+#: model:ir.actions.act_window,name:account_remittance_tracking.action_register_report
+#: model:ir.actions.report,name:account_remittance_tracking.action_print_register_report
+#: model:ir.ui.menu,name:account_remittance_tracking.menu_register_report
+#: code:addons/account_remittance_tracking/wizard/register_report.py:0
+msgid "Remittance Register Report"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_register_report
+msgid "Created From (UTC)"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_register_report
+msgid "Created To (UTC)"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_register_report
+msgid "View Register"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_register_report
+msgid "Print Register"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Record Count:"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Original Transfer Total:"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Original amounts only. This is not a bank balance or an accounting statement."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/wizard/register_report.py:0
+msgid "Select an active company."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/wizard/register_report.py:0
+msgid "The start date must precede the end date."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/wizard/register_report.py:0
+msgid "Narrow the report to at most 500 remittances."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_register_report__open_only
+msgid "Open Only"
+msgstr ""

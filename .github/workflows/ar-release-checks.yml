@@ -1,0 +1,25 @@
+name: Arabic release static checks
+
+on:
+  push:
+    branches: ["19.0-ar-remittance-release"]
+  pull_request:
+    branches: ["19.0"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install gettext
+        run: sudo apt-get update && sudo apt-get install -y gettext
+      - name: Check source and catalogs
+        run: |
+          python3 scripts/check_ar_release.py
+          find . -path '*/i18n/ar.po' -print0 | xargs -0 -n1 sh -c 'msgfmt --check --check-format -o /dev/null "$0"'

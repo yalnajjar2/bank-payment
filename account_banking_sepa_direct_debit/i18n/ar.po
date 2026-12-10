@@ -1,0 +1,518 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_banking_sepa_direct_debit
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo 19.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.actions.report,print_report_name:account_banking_sepa_direct_debit.report_sepa_direct_debit_mandate
+msgid ""
+"'Mandate-%s-%s' % (object.unique_mandate_reference, object.partner_id and "
+"object.partner_id.name.replace(' ', '_') or '')"
+msgstr "'Mandate-%s-%s' % (object.unique_mandate_reference, object.partner_id and object.partner_id.name.replace(' ', '_') or '')"
+
+#. module: account_banking_sepa_direct_debit
+#: model:mail.template,body_html:account_banking_sepa_direct_debit.email_template_sepa_mandate
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"                <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"        Hello,\n"
+"        <br/><br/>\n"
+"        Your SEPA Mandate for <t t-out=\"object.company_id.name or ''\" contenteditable=\"false\" data-oe-t-inline=\"true\">YourCompany</t> is pending to sign.\n"
+"        <br/><br/>\n"
+"        Do not hesitate to contact us if you have any questions.\n"
+"        <br/>\n"
+"\n"
+"    <t t-if=\"user.signature\" data-o-mail-quote-container=\"1\">\n"
+"                    <br/>\n"
+"                    <t t-out=\"user.signature or ''\" data-o-mail-quote=\"1\">--<br data-o-mail-quote=\"1\"/>Mitchell Admin</t>\n"
+"                </t>\n"
+"</p>\n"
+"            </div>\n"
+"        "
+msgstr "<div style=\"margin: 0px; padding: 0px;\">\n                <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n        مرحبًا،\n        <br/><br/>\n        تفويض الخصم المباشر SEPA الخاص بك لدى <t t-out=\"object.company_id.name or ''\" contenteditable=\"false\" data-oe-t-inline=\"true\">YourCompany</t> بانتظار التوقيع.\n        <br/><br/>\n        يرجى التواصل معنا إذا كانت لديك أي استفسارات.\n        <br/>\n\n    <t t-if=\"user.signature\" data-o-mail-quote-container=\"1\">\n                    <br/>\n                    <t t-out=\"user.signature or ''\" data-o-mail-quote=\"1\">--<br data-o-mail-quote=\"1\"/>Mitchell Admin</t>\n                </t>\n</p>\n            </div>\n        "
+
+#. module: account_banking_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.sepa_direct_debit_mandate_document
+msgid "<em>Account Number - IBAN:</em>"
+msgstr "<em>رقم الحساب - IBAN:</em>"
+
+#. module: account_banking_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.sepa_direct_debit_mandate_document
+msgid "<em>Address of the Debtor:</em>"
+msgstr "<em>عنوان المدين:</em>"
+
+#. module: account_banking_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.sepa_direct_debit_mandate_document
+msgid "<em>Address:</em>"
+msgstr "<em>العنوان:</em>"
+
+#. module: account_banking_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.sepa_direct_debit_mandate_document
+msgid "<em>Country of the debtor:</em>"
+msgstr "<em>دولة المدين:</em>"
+
+#. module: account_banking_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.sepa_direct_debit_mandate_document
+msgid "<em>Country:</em>"
+msgstr "<em>الدولة:</em>"
+
+#. module: account_banking_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.sepa_direct_debit_mandate_document
+msgid "<em>Creditor's Name:</em>"
+msgstr "<em>اسم الدائن:</em>"
+
+#. module: account_banking_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.sepa_direct_debit_mandate_document
+msgid "<em>Date - Location:</em>"
+msgstr "<em>التاريخ - المكان:</em>"
+
+#. module: account_banking_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.sepa_direct_debit_mandate_document
+msgid "<em>Debtor's Name:</em>"
+msgstr "<em>اسم المدين:</em>"
+
+#. module: account_banking_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.sepa_direct_debit_mandate_document
+msgid "<em>Identifier:</em>"
+msgstr "<em>المعرّف:</em>"
+
+#. module: account_banking_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.sepa_direct_debit_mandate_document
+msgid "<em>Mandate Reference:</em>"
+msgstr "<em>مرجع التفويض:</em>"
+
+#. module: account_banking_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.sepa_direct_debit_mandate_document
+msgid "<em>Postal Code - City - Town:</em>"
+msgstr "<em>الرمز البريدي - المدينة - البلدة:</em>"
+
+#. module: account_banking_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.sepa_direct_debit_mandate_document
+msgid "<em>Signature of the debtor:</em>"
+msgstr "<em>توقيع المدين:</em>"
+
+#. module: account_banking_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.sepa_direct_debit_mandate_document
+msgid "<em>Swift BIC (up to 8 or 11 characteres):</em>"
+msgstr "<em>رمز SWIFT BIC (8 أو 11 حرفًا):</em>"
+
+#. module: account_banking_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.sepa_direct_debit_mandate_document
+msgid "<em>Type of payment:</em>"
+msgstr "<em>نوع الدفع:</em>"
+
+#. module: account_banking_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.sepa_direct_debit_mandate_document
+msgid ""
+"<span class=\"native_lang native_lang_small\">(Sepa Business-To-Business "
+"Direct debit Mandate)</span>"
+msgstr "<span class=\"native_lang native_lang_small\">(تفويض الخصم المباشر SEPA بين الشركات)</span>"
+
+#. module: account_banking_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.sepa_direct_debit_mandate_document
+msgid ""
+"<span class=\"native_lang native_lang_small\">(Sepa Direct Debit "
+"Mandate)</span>"
+msgstr "<span class=\"native_lang native_lang_small\">(تفويض الخصم المباشر SEPA)</span>"
+
+#. module: account_banking_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.sepa_direct_debit_mandate_document
+msgid "<strong>Sepa Business-To-Business Direct debit Mandate</strong>"
+msgstr "<strong>تفويض الخصم المباشر SEPA بين الشركات</strong>"
+
+#. module: account_banking_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.sepa_direct_debit_mandate_document
+msgid "<strong>Sepa Direct Debit Mandate</strong>"
+msgstr "<strong>تفويض الخصم المباشر SEPA</strong>"
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model,name:account_banking_sepa_direct_debit.model_account_banking_mandate
+msgid "A generic banking mandate"
+msgstr "تفويض بنكي عام"
+
+#. module: account_banking_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.sepa_direct_debit_mandate_document
+msgid ""
+"ALL GAPS ARE MANDATORY. ONCE THIS MANDATE HAS BEEN SIGNED MUST BE SENT TO "
+"CREDITOR FOR STORAGE."
+msgstr "جميع الحقول إلزامية. بعد توقيع التفويض يجب إرساله إلى الدائن لحفظه."
+
+#. module: account_banking_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.sepa_direct_debit_mandate_document
+msgid ""
+"ALL GAPS ARE MANDATORY. ONCE THIS MANDATE HAS BEEN SIGNED MUST BE SENT TO CREDITOR FOR STORAGE.\n"
+"                        NEVERTHELESS, THE BANK OF DEBTOR REQUIRES DEBTOR’S AUTHORIZATION BEFORE DEBITING B2B DIRECT DEBITS IN THE ACCOUNT.\n"
+"                        THE DEBTOR WILL BE ABLE TO MANAGE THE MENTIONED AUTHORIZATION THROUGH THE MEANS PROVIDED BY HIS BANK."
+msgstr "جميع الحقول إلزامية. بعد توقيع التفويض يجب إرساله إلى الدائن لحفظه.\nومع ذلك، يطلب بنك المدين إذن المدين قبل تنفيذ عمليات الخصم المباشر بين الشركات على الحساب.\nيمكن للمدين إدارة الإذن المذكور بالوسائل التي يوفرها بنكه."
+
+#. module: account_banking_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.sepa_direct_debit_mandate_document
+msgid ""
+"As part of your rights, you are entitled to a refund from\n"
+"                        your bank under the terms and conditions of your agreement\n"
+"                        with your bank.\n"
+"                        A refund must be claimed within 8 weeks starting from the date on which your account was debited."
+msgstr "من حقوقك طلب استرداد المبلغ من بنكك وفق شروط وأحكام الاتفاق المبرم معه.\nيجب المطالبة بالاسترداد خلال ثمانية أسابيع من تاريخ الخصم من حسابك."
+
+#. module: account_banking_sepa_direct_debit
+#. odoo-python
+#: code:addons/account_banking_sepa_direct_debit/models/account_banking_mandate.py:0
+msgid ""
+"As you changed the bank account attached to this mandate, the 'Sequence "
+"Type' has been set back to 'First'."
+msgstr "بما أنك غيّرت الحساب البنكي المرتبط بهذا التفويض، تمت إعادة نوع التسلسل إلى «أول»."
+
+#. module: account_banking_sepa_direct_debit
+#. odoo-python
+#: code:addons/account_banking_sepa_direct_debit/models/account_payment_order.py:0
+msgid ""
+"Automatically switched from <b>First</b> to <b>Recurring</b> when the debit "
+"order <a href=# data-oe-model=account.payment.order data-oe-"
+"id=%(id)d>%(name)s</a> has been marked as uploaded."
+msgstr "تم التحويل تلقائيًا من <b>أول</b> إلى <b>متكرر</b> عند تعيين أمر الخصم <a href=# data-oe-model=account.payment.order data-oe-id=%(id)d>%(name)s</a> كمرفوع."
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model.fields.selection,name:account_banking_sepa_direct_debit.selection__account_banking_mandate__scheme__core
+msgid "Basic (CORE)"
+msgstr "أساسي (CORE)"
+
+#. module: account_banking_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.sepa_direct_debit_mandate_document
+msgid "By signing this mandate form, you authorise (A)"
+msgstr "بتوقيع نموذج التفويض هذا، فإنك تفوّض (أ)"
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model,name:account_banking_sepa_direct_debit.model_res_company
+msgid "Companies"
+msgstr "الشركات"
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model,name:account_banking_sepa_direct_debit.model_res_config_settings
+msgid "Config Settings"
+msgstr "إعدادات التهيئة"
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model.fields,field_description:account_banking_sepa_direct_debit.field_account_banking_mandate__display_name
+#: model:ir.model.fields,field_description:account_banking_sepa_direct_debit.field_account_payment_line__display_name
+#: model:ir.model.fields,field_description:account_banking_sepa_direct_debit.field_account_payment_method__display_name
+#: model:ir.model.fields,field_description:account_banking_sepa_direct_debit.field_account_payment_mode__display_name
+#: model:ir.model.fields,field_description:account_banking_sepa_direct_debit.field_account_payment_order__display_name
+#: model:ir.model.fields,field_description:account_banking_sepa_direct_debit.field_mail_compose_message__display_name
+#: model:ir.model.fields,field_description:account_banking_sepa_direct_debit.field_res_company__display_name
+#: model:ir.model.fields,field_description:account_banking_sepa_direct_debit.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model,name:account_banking_sepa_direct_debit.model_mail_compose_message
+msgid "Email composition wizard"
+msgstr "معالج إنشاء البريد الإلكتروني"
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model.fields,help:account_banking_sepa_direct_debit.field_account_payment_mode__sepa_creditor_identifier
+msgid ""
+"Enter the Creditor Identifier that has been attributed to your company to make SEPA Direct Debits. If not defined, SEPA Creditor Identifier from company will be used.\n"
+"This identifier is composed of :\n"
+"- your country ISO code (2 letters)\n"
+"- a 2-digits checkum\n"
+"- a 3-letters business code\n"
+"- a country-specific identifier"
+msgstr "أدخل معرّف الدائن المخصص لشركتك لتنفيذ الخصم المباشر SEPA. إذا لم يحدد، يُستخدم معرّف دائن SEPA من الشركة.\nيتكون المعرّف من:\n- رمز الدولة ISO (حرفان)\n- رقمَي تحقق\n- رمز نشاط تجاري من ثلاثة أحرف\n- معرّف خاص بالدولة"
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model.fields,help:account_banking_sepa_direct_debit.field_res_company__sepa_creditor_identifier
+#: model:ir.model.fields,help:account_banking_sepa_direct_debit.field_res_config_settings__sepa_creditor_identifier
+msgid ""
+"Enter the Creditor Identifier that has been attributed to your company to make SEPA Direct Debits. This identifier is composed of :\n"
+"- your country ISO code (2 letters)\n"
+"- a 2-digits checkum\n"
+"- a 3-letters business code\n"
+"- a country-specific identifier"
+msgstr "أدخل معرّف الدائن المخصص لشركتك لتنفيذ الخصم المباشر SEPA. يتكون المعرّف من:\n- رمز الدولة ISO (حرفان)\n- رقمَي تحقق\n- رمز نشاط تجاري من ثلاثة أحرف\n- معرّف خاص بالدولة"
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model.fields.selection,name:account_banking_sepa_direct_debit.selection__account_banking_mandate__scheme__b2b
+msgid "Enterprise (B2B)"
+msgstr "الشركات (B2B)"
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model.fields.selection,name:account_banking_sepa_direct_debit.selection__account_banking_mandate__recurrent_sequence_type__final
+msgid "Final"
+msgstr "نهائي"
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model.fields.selection,name:account_banking_sepa_direct_debit.selection__account_banking_mandate__recurrent_sequence_type__first
+msgid "First"
+msgstr "أول"
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model.fields,field_description:account_banking_sepa_direct_debit.field_account_banking_mandate__id
+#: model:ir.model.fields,field_description:account_banking_sepa_direct_debit.field_account_payment_line__id
+#: model:ir.model.fields,field_description:account_banking_sepa_direct_debit.field_account_payment_method__id
+#: model:ir.model.fields,field_description:account_banking_sepa_direct_debit.field_account_payment_mode__id
+#: model:ir.model.fields,field_description:account_banking_sepa_direct_debit.field_account_payment_order__id
+#: model:ir.model.fields,field_description:account_banking_sepa_direct_debit.field_mail_compose_message__id
+#: model:ir.model.fields,field_description:account_banking_sepa_direct_debit.field_res_company__id
+#: model:ir.model.fields,field_description:account_banking_sepa_direct_debit.field_res_config_settings__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: account_banking_sepa_direct_debit
+#. odoo-python
+#: code:addons/account_banking_sepa_direct_debit/models/account_payment_order.py:0
+msgid "Invalid mandate type in '%s'. Valid ones are 'Recurrent' or 'One-Off'"
+msgstr "نوع التفويض غير صالح في '%s'. الأنواع الصالحة هي دوري أو لمرة واحدة."
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model.fields,field_description:account_banking_sepa_direct_debit.field_account_banking_mandate__is_sent
+msgid "Is Sent"
+msgstr "تم الإرسال"
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model.fields,field_description:account_banking_sepa_direct_debit.field_account_banking_mandate__format
+msgid "Mandate Format"
+msgstr "صيغة التفويض"
+
+#. module: account_banking_sepa_direct_debit
+#. odoo-python
+#: code:addons/account_banking_sepa_direct_debit/models/account_banking_mandate.py:0
+msgid "Mandate automatically set to expired after %s months without use."
+msgstr "يُعد التفويض منتهيًا تلقائيًا بعد %s شهرًا من عدم الاستخدام."
+
+#. module: account_banking_sepa_direct_debit
+#. odoo-python
+#: code:addons/account_banking_sepa_direct_debit/models/account_banking_mandate.py:0
+msgid "Mandate update"
+msgstr "تحديث التفويض"
+
+#. module: account_banking_sepa_direct_debit
+#. odoo-python
+#: code:addons/account_banking_sepa_direct_debit/models/account_payment_line.py:0
+msgid ""
+"Missing SEPA Direct Debit mandate on the line with partner %(partner_name)s "
+"(reference %(reference)s)."
+msgstr "تفويض الخصم المباشر SEPA مفقود في بند الشريك %(partner_name)s (المرجع %(reference)s)."
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model.fields.selection,name:account_banking_sepa_direct_debit.selection__account_banking_mandate__type__oneoff
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.sepa_direct_debit_mandate_document
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.view_mandate_search
+msgid "One-Off"
+msgstr "لمرة واحدة"
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model.fields,field_description:account_banking_sepa_direct_debit.field_account_payment_method__pain_version
+msgid "PAIN Version"
+msgstr "إصدار PAIN"
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model,name:account_banking_sepa_direct_debit.model_account_payment_line
+msgid "Payment Lines"
+msgstr "بنود الدفع"
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model,name:account_banking_sepa_direct_debit.model_account_payment_method
+msgid "Payment Methods"
+msgstr "طرق الدفع"
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model,name:account_banking_sepa_direct_debit.model_account_payment_mode
+msgid "Payment Modes"
+msgstr "أنماط الدفع"
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model,name:account_banking_sepa_direct_debit.model_account_payment_order
+msgid "Payment Order"
+msgstr "أمر دفع"
+
+#. module: account_banking_sepa_direct_debit
+#. odoo-python
+#: code:addons/account_banking_sepa_direct_debit/models/account_payment_order.py:0
+msgid ""
+"Payment Type Code '%s' is not supported. The only Payment Type Code "
+"supported for SEPA Direct Debit are 'pain.008.001.02', 'pain.008.001.03' and"
+" 'pain.008.001.04'."
+msgstr "رمز نوع الدفع '%s' غير مدعوم. رموز نوع الدفع المدعومة للخصم المباشر SEPA هي فقط 'pain.008.001.02' و'pain.008.001.03' و'pain.008.001.04'."
+
+#. module: account_banking_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.view_mandate_form
+msgid "Print"
+msgstr "طباعة"
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model.fields.selection,name:account_banking_sepa_direct_debit.selection__account_banking_mandate__type__recurrent
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.sepa_direct_debit_mandate_document
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.view_mandate_search
+msgid "Recurrent"
+msgstr "دوري"
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model.fields.selection,name:account_banking_sepa_direct_debit.selection__account_banking_mandate__recurrent_sequence_type__recurring
+msgid "Recurring"
+msgstr "متكرر"
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model.fields,field_description:account_banking_sepa_direct_debit.field_account_payment_mode__sepa_creditor_identifier
+#: model:ir.model.fields,field_description:account_banking_sepa_direct_debit.field_res_company__sepa_creditor_identifier
+#: model:ir.model.fields,field_description:account_banking_sepa_direct_debit.field_res_config_settings__sepa_creditor_identifier
+msgid "SEPA Creditor Identifier"
+msgstr "معرّف دائن SEPA"
+
+#. module: account_banking_sepa_direct_debit
+#: model:account.payment.method,name:account_banking_sepa_direct_debit.sepa_direct_debit
+msgid "SEPA Direct Debit for customers"
+msgstr "الخصم المباشر SEPA للعملاء"
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.actions.report,name:account_banking_sepa_direct_debit.report_sepa_direct_debit_mandate
+msgid "SEPA Mandate"
+msgstr "تفويض SEPA"
+
+#. module: account_banking_sepa_direct_debit
+#: model:mail.template,subject:account_banking_sepa_direct_debit.email_template_sepa_mandate
+msgid ""
+"SEPA Mandate {{ object.unique_mandate_reference or 'n/a' }} for {{ "
+"object.company_id.name }} is pending to sign"
+msgstr "تفويض SEPA {{ object.unique_mandate_reference or 'n/a' }} لصالح {{ object.company_id.name }} بانتظار التوقيع"
+
+#. module: account_banking_sepa_direct_debit
+#: model:mail.template,name:account_banking_sepa_direct_debit.email_template_sepa_mandate
+msgid "SEPA Mandate: Send by email"
+msgstr "تفويض SEPA: الإرسال بالبريد الإلكتروني"
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model.fields,field_description:account_banking_sepa_direct_debit.field_account_banking_mandate__scheme
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.view_mandate_search
+msgid "Scheme"
+msgstr "النظام"
+
+#. module: account_banking_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.view_mandate_form
+msgid "Send by Email"
+msgstr "الإرسال بالبريد الإلكتروني"
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model.fields.selection,name:account_banking_sepa_direct_debit.selection__account_banking_mandate__format__sepa
+msgid "Sepa Mandate"
+msgstr "تفويض SEPA"
+
+#. module: account_banking_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.view_mandate_search
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.view_mandate_tree
+msgid "Sequence Type"
+msgstr "نوع التسلسل"
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model.fields,field_description:account_banking_sepa_direct_debit.field_account_banking_mandate__recurrent_sequence_type
+msgid "Sequence Type for Next Debit"
+msgstr "نوع تسلسل الخصم التالي"
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.actions.server,name:account_banking_sepa_direct_debit.sdd_mandate_expire_cron_ir_actions_server
+msgid "Set SEPA Direct Debit Mandates to Expired"
+msgstr "تعيين تفويضات الخصم المباشر SEPA كمنتهية"
+
+#. module: account_banking_sepa_direct_debit
+#. odoo-python
+#: code:addons/account_banking_sepa_direct_debit/models/account_payment_mode.py:0
+#: code:addons/account_banking_sepa_direct_debit/models/res_company.py:0
+msgid "The SEPA Creditor Identifier '%s' is invalid."
+msgstr "معرّف دائن SEPA '%s' غير صالح."
+
+#. module: account_banking_sepa_direct_debit
+#. odoo-python
+#: code:addons/account_banking_sepa_direct_debit/models/account_payment_line.py:0
+msgid ""
+"The SEPA Direct Debit mandate with reference %(mandate_ref)s for partner "
+"%(partner_name)s has expired."
+msgstr "انتهى تفويض الخصم المباشر SEPA بالمرجع %(mandate_ref)s للشريك %(partner_name)s."
+
+#. module: account_banking_sepa_direct_debit
+#. odoo-python
+#: code:addons/account_banking_sepa_direct_debit/models/account_payment_line.py:0
+msgid ""
+"The SEPA Direct Debit mandate with reference %(mandate_ref)s for partner "
+"%(partner_name)s has type set to 'One-Off' but has a last debit date set to "
+"%(last_debit_date)s. Therefore, it cannot be used."
+msgstr "تفويض الخصم المباشر SEPA بالمرجع %(mandate_ref)s للشريك %(partner_name)s محدد لمرة واحدة، ولكن تاريخ آخر خصم هو %(last_debit_date)s؛ لذلك لا يمكن استخدامه."
+
+#. module: account_banking_sepa_direct_debit
+#. odoo-python
+#: code:addons/account_banking_sepa_direct_debit/models/account_banking_mandate.py:0
+msgid "The recurrent mandate '%s' must have a sequence type."
+msgstr "يجب أن يكون للتفويض الدوري '%s' نوع تسلسل."
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model.fields,help:account_banking_sepa_direct_debit.field_account_banking_mandate__recurrent_sequence_type
+msgid ""
+"This field is only used for Recurrent mandates, not for One-Off mandates."
+msgstr "يُستخدم هذا الحقل للتفويضات الدورية فقط وليس لتفويضات المرة الواحدة."
+
+#. module: account_banking_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.sepa_direct_debit_mandate_document
+msgid ""
+"This mandate is only intended for business-to-business transactions.\n"
+"                        You are not entitled to a refund from your bank after your account has\n"
+"                        been debited, but you are entitled to request your bank\n"
+"                        not to debit your account up until the day on which the payment is due."
+msgstr "هذا التفويض مخصص للمعاملات بين الشركات فقط.\nلا يحق لك استرداد المبلغ من بنكك بعد الخصم من حسابك، ولكن يحق لك طلب عدم خصم المبلغ من حسابك حتى يوم استحقاق الدفع."
+
+#. module: account_banking_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.sepa_direct_debit_mandate_document
+msgid "To be completed by the creditor"
+msgstr "يُستكمل بواسطة الدائن"
+
+#. module: account_banking_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.sepa_direct_debit_mandate_document
+msgid "To be completed by the debtor"
+msgstr "يُستكمل بواسطة المدين"
+
+#. module: account_banking_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.view_mandate_search
+msgid "Type"
+msgstr "النوع"
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model.fields,field_description:account_banking_sepa_direct_debit.field_account_banking_mandate__type
+msgid "Type of Mandate"
+msgstr "نوع التفويض"
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model.fields,field_description:account_banking_sepa_direct_debit.field_account_banking_mandate__unique_mandate_reference
+msgid "Unique Mandate Reference"
+msgstr "مرجع التفويض الفريد"
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model.fields.selection,name:account_banking_sepa_direct_debit.selection__account_payment_method__pain_version__pain_008_001_02
+msgid "pain.008.001.02 (recommended for direct debit)"
+msgstr "pain.008.001.02 (موصى به للخصم المباشر)"
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model.fields.selection,name:account_banking_sepa_direct_debit.selection__account_payment_method__pain_version__pain_008_001_03
+msgid "pain.008.001.03"
+msgstr "pain.008.001.03"
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model.fields.selection,name:account_banking_sepa_direct_debit.selection__account_payment_method__pain_version__pain_008_001_04
+msgid "pain.008.001.04"
+msgstr "pain.008.001.04"
+
+#. module: account_banking_sepa_direct_debit
+#: model:ir.model.fields.selection,name:account_banking_sepa_direct_debit.selection__account_payment_method__pain_version__pain_008_003_02
+msgid "pain.008.003.02 (direct debit in Germany)"
+msgstr "pain.008.003.02 (الخصم المباشر في ألمانيا)"
+
+#. module: account_banking_sepa_direct_debit
+#: model_terms:ir.ui.view,arch_db:account_banking_sepa_direct_debit.sepa_direct_debit_mandate_document
+msgid ""
+"to send instructions to your bank to debit your account and (B) your bank to\n"
+"                       debit your account in accordance with the instructions from"
+msgstr "بإرسال تعليمات إلى بنكك للخصم من حسابك، و(ب) تفويض بنكك بخصم المبلغ من حسابك وفق التعليمات الواردة من"

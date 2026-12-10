@@ -1,0 +1,105 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_banking_sepa_credit_transfer
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo 19.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+
+#. module: account_banking_sepa_credit_transfer
+#. odoo-python
+#: code:addons/account_banking_sepa_credit_transfer/models/account_payment_order.py:0
+msgid ""
+"Bank account is missing on the bank payment line of partner '{partner}' "
+"(reference '{reference}')."
+msgstr "الحساب البنكي مفقود في بند الدفع البنكي للشريك '{partner}' (المرجع '{reference}')."
+
+#. module: account_banking_sepa_credit_transfer
+#: model:ir.model.fields,field_description:account_banking_sepa_credit_transfer.field_account_payment_line__display_name
+#: model:ir.model.fields,field_description:account_banking_sepa_credit_transfer.field_account_payment_method__display_name
+#: model:ir.model.fields,field_description:account_banking_sepa_credit_transfer.field_account_payment_order__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: account_banking_sepa_credit_transfer
+#: model:ir.model.fields,field_description:account_banking_sepa_credit_transfer.field_account_payment_line__id
+#: model:ir.model.fields,field_description:account_banking_sepa_credit_transfer.field_account_payment_method__id
+#: model:ir.model.fields,field_description:account_banking_sepa_credit_transfer.field_account_payment_order__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: account_banking_sepa_credit_transfer
+#: model:ir.model.fields.selection,name:account_banking_sepa_credit_transfer.selection__account_payment_line__local_instrument__inst
+msgid "Instant Transfer"
+msgstr "تحويل فوري"
+
+#. module: account_banking_sepa_credit_transfer
+#: model:ir.model.fields,field_description:account_banking_sepa_credit_transfer.field_account_payment_line__local_instrument
+msgid "Local Instrument"
+msgstr "أداة الدفع المحلية"
+
+#. module: account_banking_sepa_credit_transfer
+#: model:ir.model.fields,field_description:account_banking_sepa_credit_transfer.field_account_payment_method__pain_version
+msgid "PAIN Version"
+msgstr "إصدار PAIN"
+
+#. module: account_banking_sepa_credit_transfer
+#. odoo-python
+#: code:addons/account_banking_sepa_credit_transfer/models/account_payment_order.py:0
+msgid "PAIN version '%s' is not supported."
+msgstr "إصدار PAIN '%s' غير مدعوم."
+
+#. module: account_banking_sepa_credit_transfer
+#: model:ir.model,name:account_banking_sepa_credit_transfer.model_account_payment_line
+msgid "Payment Lines"
+msgstr "بنود الدفع"
+
+#. module: account_banking_sepa_credit_transfer
+#: model:ir.model,name:account_banking_sepa_credit_transfer.model_account_payment_method
+msgid "Payment Methods"
+msgstr "طرق الدفع"
+
+#. module: account_banking_sepa_credit_transfer
+#: model:ir.model,name:account_banking_sepa_credit_transfer.model_account_payment_order
+msgid "Payment Order"
+msgstr "أمر دفع"
+
+#. module: account_banking_sepa_credit_transfer
+#: model:account.payment.method,name:account_banking_sepa_credit_transfer.sepa_credit_transfer
+msgid "SEPA Credit Transfer to suppliers"
+msgstr "تحويلات SEPA الدائنة للموردين"
+
+#. module: account_banking_sepa_credit_transfer
+#: model:ir.model.fields.selection,name:account_banking_sepa_credit_transfer.selection__account_payment_method__pain_version__pain_001_001_02
+msgid "pain.001.001.02"
+msgstr "pain.001.001.02"
+
+#. module: account_banking_sepa_credit_transfer
+#: model:ir.model.fields.selection,name:account_banking_sepa_credit_transfer.selection__account_payment_method__pain_version__pain_001_001_03
+msgid "pain.001.001.03"
+msgstr "pain.001.001.03"
+
+#. module: account_banking_sepa_credit_transfer
+#: model:ir.model.fields.selection,name:account_banking_sepa_credit_transfer.selection__account_payment_method__pain_version__pain_001_001_04
+msgid "pain.001.001.04"
+msgstr "pain.001.001.04"
+
+#. module: account_banking_sepa_credit_transfer
+#: model:ir.model.fields.selection,name:account_banking_sepa_credit_transfer.selection__account_payment_method__pain_version__pain_001_001_05
+msgid "pain.001.001.05"
+msgstr "pain.001.001.05"
+
+#. module: account_banking_sepa_credit_transfer
+#: model:ir.model.fields.selection,name:account_banking_sepa_credit_transfer.selection__account_payment_method__pain_version__pain_001_001_09
+msgid "pain.001.001.09 (recommended for credit transfer)"
+msgstr "pain.001.001.09 (موصى به للتحويل الدائن)"
+
+#. module: account_banking_sepa_credit_transfer
+#: model:ir.model.fields.selection,name:account_banking_sepa_credit_transfer.selection__account_payment_method__pain_version__pain_001_003_03
+msgid "pain.001.003.03"
+msgstr "pain.001.003.03"

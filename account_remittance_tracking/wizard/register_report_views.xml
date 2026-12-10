@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_register_report" model="ir.ui.view">
+        <field name="name">account.remittance.register.report.form</field>
+        <field name="model">account.remittance.register.report</field>
+        <field name="arch" type="xml">
+            <form string="Remittance Register Report">
+                <group>
+                    <group>
+                        <field name="company_id" />
+                        <field name="currency_id" />
+                        <field name="channel" />
+                        <field name="open_only" />
+                    </group>
+                    <group>
+                        <field name="partner_id" />
+                        <field name="journal_id" />
+                        <field name="responsible_id" />
+                        <field name="date_from" string="Created From (UTC)" />
+                        <field name="date_to" string="Created To (UTC)" />
+                    </group>
+                </group>
+                <footer>
+                    <button
+                        name="action_open_register"
+                        type="object"
+                        string="View Register"
+                        class="btn-primary"
+                    />
+                    <button
+                        name="action_print_register"
+                        type="object"
+                        string="Print Register"
+                        class="btn-secondary"
+                    />
+                    <button special="cancel" string="Cancel" class="btn-secondary" />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_register_report" model="ir.actions.act_window">
+        <field name="name">Remittance Register Report</field>
+        <field name="res_model">account.remittance.register.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem
+        id="menu_register_report"
+        name="Remittance Register Report"
+        parent="account.menu_finance_payables"
+        action="action_register_report"
+        groups="account_payment_order.group_account_payment,account.group_account_readonly"
+        sequence="25"
+    />
+</odoo>

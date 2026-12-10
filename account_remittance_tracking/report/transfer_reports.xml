@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="action_print_transfer_request" model="ir.actions.report">
+        <field name="name">Transfer Request Document</field>
+        <field name="model">account.transfer.request</field>
+        <field name="report_type">qweb-pdf</field>
+        <field
+            name="report_name"
+        >account_remittance_tracking.report_transfer_request</field>
+        <field name="binding_model_id" ref="model_account_transfer_request" />
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_print_remittance" model="ir.actions.report">
+        <field name="name">Remittance Tracking Statement</field>
+        <field name="model">account.remittance.tracking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">account_remittance_tracking.report_remittance</field>
+        <field name="binding_model_id" ref="model_account_remittance_tracking" />
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_transfer_request">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page" dir="auto">
+                        <h2>Transfer Request</h2>
+                        <p>
+                            <strong>Reference: </strong>
+                            <span t-field="o.name" />
+                        </p>
+                        <table class="table table-sm">
+                            <tbody>
+                                <tr>
+                                    <th>Transfer Channel</th>
+                                    <td>
+                                        <span t-field="o.channel" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Beneficiary</th>
+                                    <td>
+                                        <span t-field="o.partner_id" />
+                                    </td>
+                                </tr>
+                                <tr t-if="o.beneficiary_bank_snapshot">
+                                    <th>Beneficiary Bank Account</th>
+                                    <td>
+                                        <span t-field="o.beneficiary_bank_snapshot" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Amount</th>
+                                    <td>
+                                        <span t-field="o.amount" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Requested Date</th>
+                                    <td>
+                                        <span t-field="o.requested_date" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Journal</th>
+                                    <td>
+                                        <span t-field="o.journal_id" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Transfer Provider</th>
+                                    <td>
+                                        <span t-field="o.provider_name" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Purpose</th>
+                                    <td>
+                                        <span t-field="o.purpose" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Status</th>
+                                    <td>
+                                        <span t-field="o.state" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Submitted By</th>
+                                    <td>
+                                        <span t-field="o.submitted_by" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Reviewed By</th>
+                                    <td>
+                                        <span t-field="o.reviewed_by" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Tracking</th>
+                                    <td>
+                                        <span t-field="o.tracking_id" />
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p>Internal request only. Not proof of transfer execution.</p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+    <template id="report_remittance">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page" dir="auto">
+                        <h2>Remittance Tracking Statement</h2>
+                        <p>
+                            <strong>Reference: </strong>
+                            <span t-field="o.name" />
+                        </p>
+                        <table class="table table-sm">
+                            <tbody>
+                                <tr>
+                                    <th>Beneficiary</th>
+                                    <td>
+                                        <span t-field="o.partner_id" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Transfer Channel</th>
+                                    <td>
+                                        <span t-field="o.channel" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Amount</th>
+                                    <td>
+                                        <span t-field="o.amount" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Bank Reference</th>
+                                    <td>
+                                        <span t-field="o.bank_reference" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>SWIFT Reference</th>
+                                    <td>
+                                        <span t-field="o.swift_reference" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>UETR</th>
+                                    <td>
+                                        <span t-field="o.uetr" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Transfer Provider</th>
+                                    <td>
+                                        <span t-field="o.provider_name" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Remittance Status</th>
+                                    <td>
+                                        <span t-field="o.state" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Financial State</th>
+                                    <td>
+                                        <span t-field="o.financial_state" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Linked Payment</th>
+                                    <td>
+                                        <span t-field="o.payment_id" />
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p>Internal tracking statement. Not a bank-issued receipt.</p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

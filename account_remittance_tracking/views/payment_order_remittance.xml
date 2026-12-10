@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_payment_order_remittance" model="ir.ui.view">
+        <field name="name">account.payment.order.form.remittance.tracking</field>
+        <field name="model">account.payment.order</field>
+        <field
+            name="inherit_id"
+            ref="account_payment_order.account_payment_order_form"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button
+                    name="action_open_remittance_tracking"
+                    type="object"
+                    string="Track Order Remittances"
+                    groups="account_payment_order.group_account_payment"
+                    invisible="payment_type != 'outbound' or state not in ('open','generated','uploaded')"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

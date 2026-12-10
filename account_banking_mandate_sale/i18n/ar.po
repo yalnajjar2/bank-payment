@@ -1,0 +1,49 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_banking_mandate_sale
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo 19.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+
+#. module: account_banking_mandate_sale
+#: model:ir.model.fields,help:account_banking_mandate_sale.field_sale_order__mandate_required
+msgid ""
+"Activate this option if this payment method requires your customer to sign a"
+" direct debit mandate with your company."
+msgstr "فعّل هذا الخيار إذا كانت طريقة الدفع تتطلب توقيع العميل على تفويض خصم مباشر لصالح شركتك."
+
+#. module: account_banking_mandate_sale
+#: model:ir.model.fields,field_description:account_banking_mandate_sale.field_sale_order__mandate_id
+msgid "Direct Debit Mandate"
+msgstr "تفويض الخصم المباشر"
+
+#. module: account_banking_mandate_sale
+#: model:ir.model.fields,field_description:account_banking_mandate_sale.field_sale_order__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: account_banking_mandate_sale
+#: model:ir.model.fields,field_description:account_banking_mandate_sale.field_sale_order__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: account_banking_mandate_sale
+#: model:ir.model.fields,field_description:account_banking_mandate_sale.field_sale_order__commercial_invoice_partner_id
+msgid "Invoicing Commercial Entity"
+msgstr "الكيان التجاري للفوترة"
+
+#. module: account_banking_mandate_sale
+#: model:ir.model.fields,field_description:account_banking_mandate_sale.field_sale_order__mandate_required
+msgid "Mandate Required"
+msgstr "التفويض مطلوب"
+
+#. module: account_banking_mandate_sale
+#: model:ir.model,name:account_banking_mandate_sale.model_sale_order
+msgid "Sales Order"
+msgstr "أمر البيع"

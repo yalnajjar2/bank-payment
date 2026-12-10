@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="mail_activity_remittance_followup" model="mail.activity.type">
+        <field name="name">Remittance Follow-up</field>
+        <field name="res_model">account.remittance.tracking</field>
+        <field name="icon">fa-clock-o</field>
+    </record>
+    <record id="ir_cron_remittance_followup" model="ir.cron">
+        <field name="name">Remittance Overdue Follow-up</field>
+        <field name="model_id" ref="model_account_remittance_tracking" />
+        <field name="state">code</field>
+        <field name="code">model._cron_remittance_followup()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="user_id" ref="base.user_root" />
+        <field name="active" eval="False" />
+    </record>
+</odoo>

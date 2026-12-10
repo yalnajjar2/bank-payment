@@ -12,6 +12,9 @@
 
 bank-payment
 
+Arabic remittance extension developer: **Yahya alnajjar**.
+The original OCA addons retain their authorship and licenses.
+
 <!-- /!\ do not modify below this line -->
 
 <!-- prettier-ignore-start -->
