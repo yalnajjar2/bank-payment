@@ -86,7 +86,8 @@ class TestTransferReconciliation(AccountTestInvoicingCommon):
         self.assertEqual(remittance.financial_state, "pending")
 
         # Importing the statement is a separate accounting operation.
-        statement = self.env["account.bank.statement.line"].sudo().create(
+        statement_model = self.env["account.bank.statement.line"].sudo()
+        statement = statement_model.create(
             {
                 "payment_ref": "RMT-BANK-EVIDENCE",
                 "journal_id": journal.id,
