@@ -14,6 +14,8 @@ permissions:
 jobs:
   package:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,3 +42,21 @@ jobs:
           path: dist/
           if-no-files-found: error
           retention-days: 90
+      - name: Publish official RC1 prerelease
+        if: github.ref == 'refs/heads/19.0-ar-remittance-release' && github.repository == 'yalnajjar2/bank-payment'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="v19.0.1.14.1-rc1"
+          name="bank-payment-ar-19.0.1.14.1-rc1"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; immutable candidate preserved."
+            exit 0
+          fi
+          gh release create "$tag" \
+            "dist/$name.zip" "dist/$name.zip.sha256" dist/COMMIT.txt \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Bank Payment Arabic 19.0.1.14.1 — RC1" \
+            --notes-file docs/RELEASE_CANDIDATE.md --prerelease --latest=false
