@@ -670,9 +670,7 @@ class AccountRemittancePartialReturn(models.Model):
         ):
             raise UserError(self.env._("Remittance approver permission required."))
         if self.state != "pending":
-            raise UserError(
-                self.env._("Only pending partial returns can be reviewed.")
-            )
+            raise UserError(self.env._("Only pending partial returns can be reviewed."))
         if self.create_uid == self.env.user:
             raise UserError(self.env._("You cannot approve your own request."))
         if target == "approved":

@@ -42,7 +42,8 @@ class AccountRemittanceControlCenter(models.TransientModel):
             ),
             "overdue": (
                 "account.remittance.tracking",
-                company + open_domain
+                company
+                + open_domain
                 + [("followup_date", "<", fields.Date.context_today(self))],
                 self.env._("Overdue Follow-up"),
             ),
