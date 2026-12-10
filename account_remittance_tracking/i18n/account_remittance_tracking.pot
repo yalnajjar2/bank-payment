@@ -1908,3 +1908,38 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_register_report__pending_receipt_only
 msgid "Pending Receipt Only"
 msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Select an active internal escalation officer of this company."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Escalation requires three overdue days and an eligible officer."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Escalated overdue remittance"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__escalation_officer_id
+msgid "Escalation Officer"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Escalate Overdue Remittance"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:mail.activity.type,name:account_remittance_tracking.mail_activity_remittance_escalation
+msgid "Remittance Escalation"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.cron,cron_name:account_remittance_tracking.ir_cron_remittance_escalation
+msgid "Remittance Overdue Escalation"
+msgstr ""

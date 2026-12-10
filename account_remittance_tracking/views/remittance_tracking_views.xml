@@ -196,7 +196,10 @@
                         <field name="aging_band" />
                         <field name="last_contact_at" />
                         <field name="followup_log_count" />
-                        <field name="escalation_officer_id" groups="account_remittance_tracking.group_remittance_approver" />
+                        <field
+                            name="escalation_officer_id"
+                            groups="account_remittance_tracking.group_remittance_approver"
+                        />
                     </group>
                     <group string="Status Audit">
                         <field name="last_transition_at" />

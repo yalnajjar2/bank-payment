@@ -67,6 +67,21 @@ class AccountRemittanceTracking(models.Model):
         domain="[('active', '=', True), ('share', '=', False)]",
     )
 
+    @api.constrains("escalation_officer_id", "company_id")
+    def _check_escalation_officer(self):
+        for rec in self.sudo().filtered("escalation_officer_id"):
+            officer = rec.escalation_officer_id
+            if (
+                officer.share
+                or not officer.active
+                or rec.company_id not in officer.company_ids
+            ):
+                raise ValidationError(
+                    self.env._(
+                        "Select an active internal escalation officer of this company."
+                    )
+                )
+
     def action_escalate_overdue(self):
         self.ensure_one()
         if not self.env.user.has_group(

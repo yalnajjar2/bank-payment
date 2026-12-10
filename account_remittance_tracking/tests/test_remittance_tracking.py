@@ -639,3 +639,28 @@ class TestRemittanceTracking(TransactionCase):
         summary = wizard._provider_summary(rec)[0]
         self.assertEqual(summary["pending_amount"], 0)
         self.assertEqual(summary["receipt_hours_count"], 1)
+
+    def test_overdue_escalation_does_not_duplicate_activity(self):
+        rec = self._create(
+            followup_date=fields.Date.context_today(self.model) - timedelta(days=3),
+            escalation_officer_id=self.approver.id,
+        )
+        activity_type = self.env.ref(
+            "account_remittance_tracking.mail_activity_remittance_escalation"
+        )
+        rec.action_escalate_overdue()
+        rec.action_escalate_overdue()
+        activities = rec.activity_ids.filtered(
+            lambda activity: activity.activity_type_id == activity_type
+        )
+        self.assertEqual(len(activities), 1)
+        self.assertEqual(activities.user_id, self.approver)
+        self.assertEqual(rec.state, "draft")
+
+    def test_escalation_requires_overdue_threshold(self):
+        rec = self._create(
+            followup_date=fields.Date.context_today(self.model) - timedelta(days=2),
+            escalation_officer_id=self.approver.id,
+        )
+        with self.assertRaises(UserError):
+            rec.action_escalate_overdue()
