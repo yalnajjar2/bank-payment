@@ -85,7 +85,8 @@ class TestTransferReconciliation(AccountTestInvoicingCommon):
         (counterpart | bill_payable).reconcile()
         self.assertEqual(remittance.financial_state, "pending")
 
-        statement = payment.env["account.bank.statement.line"].create(
+        # Importing the statement is a separate accounting operation.
+        statement = self.env["account.bank.statement.line"].sudo().create(
             {
                 "payment_ref": "RMT-BANK-EVIDENCE",
                 "journal_id": journal.id,
@@ -97,7 +98,7 @@ class TestTransferReconciliation(AccountTestInvoicingCommon):
             skip_account_move_synchronization=True
         )._seek_for_lines()
         suspense.account_id = liquidity.account_id
-        (suspense | liquidity).reconcile()
+        (suspense | liquidity.sudo()).reconcile()
 
         self.assertIn(statement, payment.reconciled_statement_line_ids)
         self.assertIn(bill, payment.reconciled_bill_ids)
