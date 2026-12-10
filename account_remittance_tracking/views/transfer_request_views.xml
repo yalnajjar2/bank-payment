@@ -61,6 +61,20 @@
                         string="Open Tracking"
                         invisible="not tracking_id"
                     />
+                    <button
+                        name="action_cancel_draft"
+                        type="object"
+                        string="Cancel Draft Request"
+                        invisible="state != 'draft'"
+                        groups="account_payment_order.group_account_payment"
+                    />
+                    <button
+                        name="action_create_revision"
+                        type="object"
+                        string="Create Replacement Request"
+                        invisible="state not in ('rejected','cancelled')"
+                        groups="account_payment_order.group_account_payment"
+                    />
                     <field
                         name="state"
                         widget="statusbar"
@@ -116,6 +130,8 @@
                         <field name="submitted_at" />
                         <field name="reviewed_by" />
                         <field name="reviewed_at" />
+                        <field name="previous_request_id" />
+                        <field name="revision_ids" readonly="1" />
                     </group>
                 </sheet>
                 <chatter />

@@ -1301,3 +1301,48 @@ msgstr ""
 #: code:addons/account_remittance_tracking/models/remittance_details.py:0
 msgid "Select a posted full reversal of the original payment."
 msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_transfer_request__state__cancelled
+msgid "Request Cancelled"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__previous_request_id
+msgid "Previous Request"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__revision_ids
+msgid "Revision"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.constraint,message:account_remittance_tracking.constraint_account_transfer_request_unique_revision
+msgid "Only one replacement per request is allowed."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Only draft requests can be cancelled here."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Only rejected or cancelled requests can be replaced."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Only original draft requests can be deleted."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_transfer_request_form
+msgid "Cancel Draft Request"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_transfer_request_form
+msgid "Create Replacement Request"
+msgstr ""

@@ -50,6 +50,7 @@ class AccountTransferRequest(models.Model):
             ("submitted", "Awaiting Request Approval"),
             ("approved", "Request Approved"),
             ("rejected", "Request Rejected"),
+            ("cancelled", "Request Cancelled"),
         ],
         default="draft",
         required=True,
@@ -69,11 +70,25 @@ class AccountTransferRequest(models.Model):
         ondelete="restrict",
         check_company=True,
     )
+    previous_request_id = fields.Many2one(
+        "account.transfer.request",
+        readonly=True,
+        copy=False,
+        check_company=True,
+        ondelete="restrict",
+    )
+    revision_ids = fields.One2many(
+        "account.transfer.request", "previous_request_id", readonly=True, copy=False
+    )
     payment_id = fields.Many2one(related="tracking_id.payment_id")
     remittance_state = fields.Selection(related="tracking_id.state")
 
     _unique_tracking = models.Constraint(
         "UNIQUE(tracking_id)", "A tracking record belongs to only one request."
+    )
+
+    _unique_revision = models.Constraint(
+        "UNIQUE(previous_request_id)", "Only one replacement per request is allowed."
     )
 
     @api.constrains(
@@ -133,6 +148,8 @@ class AccountTransferRequest(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
+            if "revision_ids" in vals or self.env.context.get("default_revision_ids"):
+                raise UserError(self.env._("Request workflow fields are protected."))
             vals.update(
                 name=self.env["ir.sequence"].next_by_code("account.transfer.request"),
                 state="draft",
@@ -142,6 +159,7 @@ class AccountTransferRequest(models.Model):
                 reviewed_at=False,
                 tracking_id=False,
                 beneficiary_bank_snapshot=False,
+                previous_request_id=False,
             )
         return super().create(vals_list)
 
@@ -165,6 +183,8 @@ class AccountTransferRequest(models.Model):
             "reviewed_at",
             "tracking_id",
             "beneficiary_bank_snapshot",
+            "previous_request_id",
+            "revision_ids",
         }
         if protected.intersection(vals):
             raise UserError(self.env._("Request workflow fields are protected."))
@@ -245,6 +265,32 @@ class AccountTransferRequest(models.Model):
             }
         )
 
+    def action_cancel_draft(self):
+        self._lock_request()
+        if self.state != "draft":
+            raise UserError(self.env._("Only draft requests can be cancelled here."))
+        return super().write({"state": "cancelled"})
+
+    def action_create_revision(self):
+        self._lock_request()
+        if self.state not in {"rejected", "cancelled"}:
+            raise UserError(
+                self.env._("Only rejected or cancelled requests can be replaced.")
+            )
+        revision = self.revision_ids
+        if not revision:
+            revision = self.copy({"requested_date": fields.Date.context_today(self)})
+            super(AccountTransferRequest, revision).write(
+                {"previous_request_id": self.id}
+            )
+        return {
+            "type": "ir.actions.act_window",
+            "res_model": self._name,
+            "view_mode": "form",
+            "res_id": revision.id,
+            "target": "current",
+        }
+
     def action_create_payment(self):
         self._lock_request()
         if self.state != "approved" or not self.tracking_id:
@@ -309,5 +355,7 @@ class AccountTransferRequest(models.Model):
     def _unlink_except_draft(self):
         for rec in self.sorted("id"):
             rec._lock_request()
-            if rec.state != "draft":
-                raise UserError(self.env._("Only draft requests can be deleted."))
+            if rec.state != "draft" or rec.previous_request_id:
+                raise UserError(
+                    self.env._("Only original draft requests can be deleted.")
+                )
