@@ -11,14 +11,15 @@ class TestTransferReconciliation(AccountTestInvoicingCommon):
     def test_bank_request_closes_only_after_native_reconciliation(self):
         journal = self.company_data["default_journal_bank"]
         supplier = self.partner_a
-        bank = self.env["res.partner.bank"].sudo().create(
+        bank_model = self.env["res.partner.bank"].sudo()
+        bank = bank_model.create(
             {
                 "acc_number": "RMT-CLOSE-001",
                 "partner_id": supplier.id,
             }
         )
         maker = new_test_user(
-            self.env.sudo(),
+            self.env(su=True),
             login="transfer_reconciliation_maker",
             groups="base.group_user,account.group_account_manager,"
             "account_payment_order.group_account_payment",
@@ -26,7 +27,7 @@ class TestTransferReconciliation(AccountTestInvoicingCommon):
             company_ids=[(6, 0, [self.env.company.id])],
         )
         checker = new_test_user(
-            self.env.sudo(),
+            self.env(su=True),
             login="transfer_reconciliation_checker",
             groups="base.group_user,"
             "account_remittance_tracking.group_remittance_approver",
@@ -36,7 +37,8 @@ class TestTransferReconciliation(AccountTestInvoicingCommon):
         bill = self.init_invoice(
             "in_invoice", partner=supplier, amounts=[100], taxes=[], post=True
         )
-        request = self.env["account.transfer.request"].with_user(maker).create(
+        requests = self.env["account.transfer.request"].with_user(maker)
+        request = requests.create(
             {
                 "channel": "bank",
                 "partner_id": supplier.id,
