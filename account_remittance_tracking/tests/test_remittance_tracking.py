@@ -375,3 +375,12 @@ class TestRemittanceTracking(TransactionCase):
         )
         with self.assertRaises(UserError):
             request.action_submit()
+
+    def test_exception_cannot_be_resolved_without_reversal(self):
+        rec = self._create()
+        self._change(rec, "cancelled")
+        self.assertEqual(rec.financial_state, "exception")
+        with self.assertRaises(UserError):
+            rec._complete_exception_review("Review", self.env["account.move"])
+        with self.assertRaises(UserError):
+            rec.write({"exception_resolution_move_id": False})

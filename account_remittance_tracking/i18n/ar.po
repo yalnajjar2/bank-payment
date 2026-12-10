@@ -1272,3 +1272,33 @@ msgstr "حدد الحساب البنكي للمستفيد."
 #: code:addons/account_remittance_tracking/models/transfer_request.py:0
 msgid "The approved beneficiary bank account has changed."
 msgstr "تغير رقم الحساب البنكي المعتمد للمستفيد."
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__financial_state__exception_resolved
+msgid "Accounting Exception Resolved"
+msgstr "تمت معالجة الاستثناء المحاسبي"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__exception_resolution_move_id
+msgid "Exception Resolution Move"
+msgstr "قيد معالجة الاستثناء"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Resolve Accounting Exception"
+msgstr "معالجة الاستثناء المحاسبي"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_financial_review__reversal_move_id
+msgid "Reversal Entry"
+msgstr "القيد العكسي"
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Only an accounting exception can be resolved."
+msgstr "يمكن معالجة الاستثناءات المحاسبية فقط."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Select a posted full reversal of the original payment."
+msgstr "اختر قيدًا عكسيًا كاملًا ومرحلًا للدفعة الأصلية."

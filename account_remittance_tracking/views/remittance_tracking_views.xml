@@ -71,6 +71,13 @@
                         groups="account.group_account_manager"
                         invisible="financial_state != 'ready' or pending_state"
                     />
+                    <button
+                        name="action_exception_review"
+                        type="object"
+                        string="Resolve Accounting Exception"
+                        groups="account.group_account_manager"
+                        invisible="financial_state != 'exception' or pending_state"
+                    />
                     <field
                         name="state"
                         widget="statusbar"
@@ -140,6 +147,7 @@
                         <field name="accounting_reviewed_by" />
                         <field name="accounting_reviewed_at" />
                         <field name="accounting_review_note" />
+                        <field name="exception_resolution_move_id" />
                     </group>
                     <group string="Follow-up Indicators">
                         <field name="age_days" />

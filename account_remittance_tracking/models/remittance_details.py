@@ -56,10 +56,15 @@ class AccountRemittanceTracking(models.Model):
     accounting_reviewed_by = fields.Many2one("res.users", readonly=True, copy=False)
     accounting_reviewed_at = fields.Datetime(readonly=True, copy=False)
     accounting_review_note = fields.Text(readonly=True, copy=False)
+    exception_resolution_move_id = fields.Many2one(
+        "account.move", readonly=True, copy=False, check_company=True,
+        ondelete="restrict",
+    )
     financial_state = fields.Selection(
         [
             ("open", "Operationally Open"),
             ("exception", "Accounting Exception"),
+            ("exception_resolved", "Accounting Exception Resolved"),
             ("pending", "Pending Accounting Checks"),
             ("ready", "Ready for Financial Review"),
             ("closed", "Financially Closed"),
@@ -77,12 +82,17 @@ class AccountRemittanceTracking(models.Model):
         "payment_id.reconciled_bill_ids",
         "invoice_ids",
         "accounting_reviewed_by",
+        "exception_resolution_move_id.state",
+        "exception_resolution_move_id.reversed_entry_id",
         "channel",
     )
     def _compute_financial_state(self):
         for rec in self:
             if rec.state in {"rejected", "cancelled", "returned"}:
-                rec.financial_state = "exception"
+                rec.financial_state = (
+                    "exception_resolved"
+                    if rec._exception_checks_pass() else "exception"
+                )
             elif rec.state != "confirmed":
                 rec.financial_state = "open"
             elif not rec._financial_checks_pass():
@@ -108,6 +118,66 @@ class AccountRemittanceTracking(models.Model):
         ):
             return False
         return True
+
+    def _exception_checks_pass(self):
+        self.ensure_one()
+        return bool(
+            self.accounting_reviewed_by
+            and self.exception_resolution_move_id
+            and self._valid_exception_reversal(self.exception_resolution_move_id)
+        )
+
+    def _valid_exception_reversal(self, reversal):
+        self.ensure_one()
+        original = self.payment_id.move_id
+        return bool(
+            original
+            and original.state == "posted"
+            and reversal.state == "posted"
+            and reversal.company_id == self.company_id
+            and reversal.reversed_entry_id == original
+            and reversal.currency_id == original.currency_id
+            and self.company_id.currency_id.compare_amounts(
+                abs(reversal.amount_total_signed), abs(original.amount_total_signed)
+            ) == 0
+        )
+
+    def action_exception_review(self):
+        self.ensure_one()
+        self._lock_remittance()
+        if not self.env.user.has_group("account.group_account_manager"):
+            raise UserError(self.env._("Accounting manager permission required."))
+        if self.state not in {"returned", "rejected", "cancelled"}:
+            raise UserError(self.env._("Only an accounting exception can be resolved."))
+        if self.pending_state or self.exception_resolution_move_id:
+            raise UserError(self.env._("Resolve the pending approval before editing."))
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.env._("Resolve Accounting Exception"),
+            "res_model": "account.remittance.financial.review",
+            "view_mode": "form",
+            "target": "new",
+            "context": {"default_remittance_id": self.id},
+        }
+
+    def _complete_exception_review(self, note, reversal):
+        self.ensure_one()
+        self.action_exception_review()
+        if not (note or "").strip():
+            raise UserError(self.env._("Enter the financial review reference."))
+        reversal.check_access("read")
+        if not self._valid_exception_reversal(reversal):
+            raise UserError(
+                self.env._("Select a posted full reversal of the original payment.")
+            )
+        return super().write(
+            {
+                "accounting_reviewed_by": self.env.uid,
+                "accounting_reviewed_at": fields.Datetime.now(),
+                "accounting_review_note": note.strip(),
+                "exception_resolution_move_id": reversal.id,
+            }
+        )
 
     def action_financial_review(self):
         self.ensure_one()
@@ -152,6 +222,7 @@ class AccountRemittanceTracking(models.Model):
                 accounting_reviewed_by=False,
                 accounting_reviewed_at=False,
                 accounting_review_note=False,
+                exception_resolution_move_id=False,
             )
         return super().create(vals_list)
 
@@ -200,6 +271,7 @@ class AccountRemittanceTracking(models.Model):
             "accounting_reviewed_by",
             "accounting_reviewed_at",
             "accounting_review_note",
+            "exception_resolution_move_id",
         }
         if review_fields.intersection(vals):
             raise UserError(self.env._("Financial review fields are protected."))

@@ -10,8 +10,21 @@ class AccountRemittanceFinancialReview(models.TransientModel):
         "account.remittance.tracking", required=True, readonly=True
     )
     note = fields.Text(string="Financial Review Reference", required=True)
+    is_exception = fields.Boolean(compute="_compute_is_exception")
+    reversal_move_id = fields.Many2one("account.move", string="Reversal Entry")
+
+    def _compute_is_exception(self):
+        for wizard in self:
+            wizard.is_exception = wizard.remittance_id.state in {
+                "returned", "rejected", "cancelled",
+            }
 
     def action_apply(self):
         self.ensure_one()
-        self.remittance_id._complete_financial_review(self.note)
+        if self.remittance_id.state in {"returned", "rejected", "cancelled"}:
+            self.remittance_id._complete_exception_review(
+                self.note, self.reversal_move_id
+            )
+        else:
+            self.remittance_id._complete_financial_review(self.note)
         return {"type": "ir.actions.act_window_close"}
