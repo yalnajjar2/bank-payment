@@ -50,7 +50,7 @@ class AccountRemittanceTracking(models.Model):
     )
     last_contact_at = fields.Datetime(compute="_compute_last_contact", store=True)
 
-    followup_log_count = fields.Integer(compute="_compute_last_contact")
+    followup_log_count = fields.Integer(compute="_compute_last_contact", store=True)
 
     @api.depends("followup_log_ids.create_date")
     def _compute_last_contact(self):

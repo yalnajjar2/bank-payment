@@ -3,10 +3,10 @@
 {
     "name": "Bank Remittance Tracking",
     "summary": "Track outbound remittances independently of accounting status",
-    "version": "19.0.1.12.0",
+    "version": "19.0.1.13.0",
     "category": "Accounting/Accounting",
     "license": "AGPL-3",
-    "author": "Community contributors",
+    "author": "Yahya alnajjar, Community contributors",
     "website": "https://github.com/yalnajjar2/bank-payment",
     "development_status": "Beta",
     "depends": ["account_payment_order", "mail"],
