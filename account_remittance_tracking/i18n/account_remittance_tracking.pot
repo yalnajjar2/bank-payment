@@ -878,6 +878,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__provider_name
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_register_report__provider_name
 msgid "Transfer Provider"
 msgstr ""
 
@@ -934,12 +935,14 @@ msgstr ""
 #. module: account_remittance_tracking
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_transfer_request__channel__bank
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__channel__bank
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
 msgid "Bank Transfer"
 msgstr ""
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_transfer_request__channel__ordinary
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__channel__ordinary
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
 msgid "Ordinary Transfer"
 msgstr ""
 
@@ -1238,6 +1241,7 @@ msgstr ""
 #. module: account_remittance_tracking
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
 msgid "Transfer Channel"
 msgstr ""
@@ -1843,4 +1847,64 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
 msgid "Created by:"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Provider or Bank"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Record Count"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Pending Receipt Count"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Pending Receipt Amount"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Avg. Execution Hours (n)"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Avg. Receipt Hours (n)"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Provider Performance and Pending Receipts"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Recorded operational milestones, not external bank timestamps."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Pending receipt amounts are executed transfers without recorded beneficiary confirmation, less approved partial returns. They are not bank balances or confirmed liabilities."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/wizard/register_report.py:0
+msgid "Unspecified Bank"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/wizard/register_report.py:0
+msgid "Unspecified Provider"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_register_report__pending_receipt_only
+msgid "Pending Receipt Only"
 msgstr ""

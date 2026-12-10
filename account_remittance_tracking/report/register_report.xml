@@ -51,6 +51,47 @@
                             <span t-out="sum(records.mapped('amount'))"
                                 t-options="{'widget':'monetary','display_currency':o.currency_id}" />
                         </p>
+                        <h3>Provider Performance and Pending Receipts</h3>
+                        <p>Recorded operational milestones, not external bank timestamps.</p>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Provider or Bank</th>
+                                    <th>Transfer Channel</th>
+                                    <th>Record Count</th>
+                                    <th>Pending Receipt Count</th>
+                                    <th>Pending Receipt Amount</th>
+                                    <th>Avg. Execution Hours (n)</th>
+                                    <th>Avg. Receipt Hours (n)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o._provider_summary(records)" t-as="row">
+                                    <td><span t-out="row['label']" /></td>
+                                    <td>
+                                        <span t-if="row['channel'] == 'bank'">Bank Transfer</span>
+                                        <span t-else="">Ordinary Transfer</span>
+                                    </td>
+                                    <td><span t-out="row['count']" /></td>
+                                    <td><span t-out="row['pending_count']" /></td>
+                                    <td>
+                                        <span t-out="row['pending_amount']"
+                                            t-options="{'widget':'monetary','display_currency':o.currency_id}" />
+                                    </td>
+                                    <td>
+                                        <span t-if="row['execution_hours'] is not None"
+                                            t-out="'%.2f (%s)' % (row['execution_hours'], row['execution_hours_count'])" />
+                                        <span t-else="">— (0)</span>
+                                    </td>
+                                    <td>
+                                        <span t-if="row['receipt_hours'] is not None"
+                                            t-out="'%.2f (%s)' % (row['receipt_hours'], row['receipt_hours_count'])" />
+                                        <span t-else="">— (0)</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p>Pending receipt amounts are executed transfers without recorded beneficiary confirmation, less approved partial returns. They are not bank balances or confirmed liabilities.</p>
                         <p>Original amounts only. This is not a bank balance or an accounting statement.</p>
                         <p class="text-muted">
                             <span>Created by:</span>

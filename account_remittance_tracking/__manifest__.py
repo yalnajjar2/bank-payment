@@ -3,7 +3,7 @@
 {
     "name": "Bank Remittance Tracking",
     "summary": "Track outbound remittances independently of accounting status",
-    "version": "19.0.1.13.1",
+    "version": "19.0.1.14.0",
     "category": "Accounting/Accounting",
     "license": "AGPL-3",
     "author": "Yahya alnajjar, Community contributors",

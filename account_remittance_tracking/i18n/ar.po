@@ -880,6 +880,7 @@ msgstr "طريقة الدفع"
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__provider_name
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_register_report__provider_name
 msgid "Transfer Provider"
 msgstr "الجهة المنفذة"
 
@@ -936,12 +937,14 @@ msgstr "طلبات التحويل"
 #. module: account_remittance_tracking
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_transfer_request__channel__bank
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__channel__bank
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
 msgid "Bank Transfer"
 msgstr "تحويل بنكي"
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_transfer_request__channel__ordinary
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__channel__ordinary
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
 msgid "Ordinary Transfer"
 msgstr "تحويل عادي"
 
@@ -1240,6 +1243,7 @@ msgstr "المرجع:"
 #. module: account_remittance_tracking
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
 msgid "Transfer Channel"
 msgstr "نوع التحويل"
@@ -1846,3 +1850,63 @@ msgstr "الحوالات المفتوحة فقط"
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
 msgid "Created by:"
 msgstr "أنشئ بواسطة:"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Provider or Bank"
+msgstr "الجهة المنفذة أو البنك"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Record Count"
+msgstr "عدد الحوالات"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Pending Receipt Count"
+msgstr "عدد الحوالات بانتظار الاستلام"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Pending Receipt Amount"
+msgstr "مبالغ بانتظار الاستلام"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Avg. Execution Hours (n)"
+msgstr "متوسط ساعات التنفيذ (عدد الحالات)"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Avg. Receipt Hours (n)"
+msgstr "متوسط ساعات الاستلام (عدد الحالات)"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Provider Performance and Pending Receipts"
+msgstr "أداء الجهات المنفذة والمبالغ بانتظار الاستلام"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Recorded operational milestones, not external bank timestamps."
+msgstr "المراحل المسجلة داخليًا وليست توقيتات مصرفية خارجية."
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+msgid "Pending receipt amounts are executed transfers without recorded beneficiary confirmation, less approved partial returns. They are not bank balances or confirmed liabilities."
+msgstr "مبالغ الحوالات المنفذة دون تأكيد استلام مسجل بعد خصم الارتجاعات الجزئية المعتمدة، وليست أرصدة بنكية أو التزامات مؤكدة."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/wizard/register_report.py:0
+msgid "Unspecified Bank"
+msgstr "بنك غير محدد"
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/wizard/register_report.py:0
+msgid "Unspecified Provider"
+msgstr "جهة غير محددة"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_register_report__pending_receipt_only
+msgid "Pending Receipt Only"
+msgstr "بانتظار الاستلام فقط"

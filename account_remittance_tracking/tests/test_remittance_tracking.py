@@ -619,3 +619,23 @@ class TestRemittanceTracking(TransactionCase):
         self.assertIn(bank, records)
         self.assertNotIn(ordinary, records)
         self.assertTrue(all(rec.currency_id == bank.currency_id for rec in records))
+
+    def test_provider_report_pending_receipts_and_duration_samples(self):
+        rec = self._create(bank_reference="SUMMARY-01")
+        for state in ("bank_draft", "submitted", "bank_executed"):
+            self._change(rec, state)
+        wizard = self.env["account.remittance.register.report"].create(
+            {"currency_id": rec.currency_id.id, "pending_receipt_only": True}
+        )
+        self.assertIn(rec, wizard._report_records())
+        summary = wizard._provider_summary(rec)[0]
+        self.assertEqual(summary["pending_count"], 1)
+        self.assertEqual(summary["pending_amount"], 100)
+        self.assertEqual(summary["execution_hours_count"], 1)
+        self.assertIsNone(summary["receipt_hours"])
+        for state in ("awaiting_supplier", "confirmed"):
+            self._change(rec, state)
+        self.assertNotIn(rec, wizard._report_records())
+        summary = wizard._provider_summary(rec)[0]
+        self.assertEqual(summary["pending_amount"], 0)
+        self.assertEqual(summary["receipt_hours_count"], 1)
