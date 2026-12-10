@@ -330,3 +330,19 @@ class TestRemittanceTracking(TransactionCase):
         self.assertEqual(request.tracking_id.provider_name, "Exchange house")
         request.action_create_payment()
         self.assertEqual(request.payment_id.state, "draft")
+
+    def test_financial_closure_requires_accounting(self):
+        rec = self._create(bank_reference="BANK-CLOSURE")
+        for state in (
+            "bank_draft",
+            "submitted",
+            "bank_executed",
+            "awaiting_supplier",
+            "confirmed",
+        ):
+            self._change(rec, state)
+        self.assertEqual(rec.financial_state, "pending")
+        with self.assertRaises(UserError):
+            rec.action_financial_review()
+        with self.assertRaises(UserError):
+            rec.write({"accounting_reviewed_by": self.env.uid})

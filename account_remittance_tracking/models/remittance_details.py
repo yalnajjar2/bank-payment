@@ -6,6 +6,8 @@ import uuid
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
+CLOSED_STATES = {"confirmed", "rejected", "cancelled", "returned"}
+
 
 class AccountRemittanceTracking(models.Model):
     _inherit = "account.remittance.tracking"
@@ -49,6 +51,96 @@ class AccountRemittanceTracking(models.Model):
         copy=False,
     )
 
+
+    bank_matched = fields.Boolean(related="payment_id.is_matched")
+    payment_reconciled = fields.Boolean(related="payment_id.is_reconciled")
+    accounting_reviewed_by = fields.Many2one("res.users", readonly=True, copy=False)
+    accounting_reviewed_at = fields.Datetime(readonly=True, copy=False)
+    accounting_review_note = fields.Text(readonly=True, copy=False)
+    financial_state = fields.Selection(
+        [
+            ("open", "Operationally Open"),
+            ("exception", "Accounting Exception"),
+            ("pending", "Pending Accounting Checks"),
+            ("ready", "Ready for Financial Review"),
+            ("closed", "Financially Closed"),
+        ],
+        compute="_compute_financial_state",
+    )
+
+
+    @api.depends(
+        "state",
+        "payment_id.state",
+        "payment_id.move_id.state",
+        "payment_id.is_matched",
+        "payment_id.is_reconciled",
+        "invoice_ids",
+        "accounting_reviewed_by",
+        "channel",
+    )
+    def _compute_financial_state(self):
+        for rec in self:
+            if rec.state in {"rejected", "cancelled", "returned"}:
+                rec.financial_state = "exception"
+            elif rec.state != "confirmed":
+                rec.financial_state = "open"
+            elif not rec._financial_checks_pass():
+                rec.financial_state = "pending"
+            else:
+                rec.financial_state = (
+                    "closed" if rec.accounting_reviewed_by else "ready"
+                )
+
+    def _financial_checks_pass(self):
+        self.ensure_one()
+        payment = self.payment_id
+        if not payment or payment.move_id.state != "posted":
+            return False
+        if payment.state not in {"in_process", "paid"}:
+            return False
+        if payment.journal_id.type == "bank" and not (
+            payment.is_matched and payment.reconciled_statement_line_ids
+        ):
+            return False
+        if self.invoice_ids and (
+            self.invoice_ids - payment.reconciled_bill_ids
+        ):
+            return False
+        return True
+
+    def action_financial_review(self):
+        self.ensure_one()
+        self._lock_remittance()
+        if not self.env.user.has_group("account.group_account_manager"):
+            raise UserError(self.env._("Accounting manager permission required."))
+        if self.state != "confirmed" or not self._financial_checks_pass():
+            raise UserError(self.env._("Complete the accounting checks before closure."))
+        if self.pending_state:
+            raise UserError(self.env._("Resolve the pending approval before editing."))
+        if self.accounting_reviewed_by:
+            raise UserError(self.env._("Financial review is already recorded."))
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.env._("Financial Closure"),
+            "res_model": "account.remittance.financial.review",
+            "view_mode": "form",
+            "target": "new",
+            "context": {"default_remittance_id": self.id},
+        }
+
+    def _complete_financial_review(self, note):
+        self.ensure_one()
+        self.action_financial_review()
+        note = (note or "").strip()
+        if not note:
+            raise UserError(self.env._("Enter the financial review reference."))
+        return super().write({
+            "accounting_reviewed_by": self.env.uid,
+            "accounting_reviewed_at": fields.Datetime.now(),
+            "accounting_review_note": note,
+        })
+
     @api.constrains("uetr", "transfer_method", "bank_fee", "fee_currency_id")
     def _check_transfer_details(self):
         for rec in self:
@@ -90,6 +182,9 @@ class AccountRemittanceTracking(models.Model):
                     )
 
     def write(self, vals):
+        if {"accounting_reviewed_by", "accounting_reviewed_at",
+            "accounting_review_note"}.intersection(vals):
+            raise UserError(self.env._("Financial review fields are protected."))
         controlled = {
             "transfer_method",
             "swift_reference",
@@ -108,6 +203,103 @@ class AccountRemittanceTracking(models.Model):
             ):
                 raise UserError(self.env._("Closed remittance details are locked."))
         return super().write(vals)
+
+
+    age_days = fields.Integer(compute="_compute_followup_indicators")
+    stage_days = fields.Integer(compute="_compute_followup_indicators")
+    overdue_days = fields.Integer(compute="_compute_followup_indicators")
+    followup_overdue = fields.Boolean(compute="_compute_followup_indicators")
+    aging_band = fields.Selection(
+        [
+            ("current", "0–2 Days"),
+            ("short", "3–7 Days"),
+            ("medium", "8–15 Days"),
+            ("long", "16–30 Days"),
+            ("critical", "Over 30 Days"),
+            ("closed", "Closed"),
+        ],
+        compute="_compute_followup_indicators",
+    )
+
+    @api.depends("create_date", "last_transition_at", "followup_date", "state")
+    @api.depends_context("tz")
+    def _compute_followup_indicators(self):
+        today = fields.Date.context_today(self)
+        for rec in self:
+            created = rec.create_date or fields.Datetime.now()
+            stage = rec.last_transition_at or created
+            created_date = fields.Datetime.context_timestamp(rec, created).date()
+            stage_date = fields.Datetime.context_timestamp(rec, stage).date()
+            closed = rec.state in CLOSED_STATES
+            end = stage_date if closed else today
+            rec.age_days = max(0, (end - created_date).days)
+            rec.stage_days = 0 if closed else max(0, (today - stage_date).days)
+            rec.overdue_days = (
+                max(0, (today - rec.followup_date).days)
+                if rec.followup_date and not closed
+                else 0
+            )
+            rec.followup_overdue = rec.overdue_days > 0
+            rec.aging_band = rec._get_aging_band(closed)
+
+    def _get_aging_band(self, closed):
+        self.ensure_one()
+        if closed:
+            return "closed"
+        if self.age_days <= 2:
+            return "current"
+        if self.age_days <= 7:
+            return "short"
+        if self.age_days <= 15:
+            return "medium"
+        if self.age_days <= 30:
+            return "long"
+        return "critical"
+
+    @api.model
+    def _cron_remittance_followup(self):
+        today = fields.Date.context_today(self)
+        activity_type = self.env.ref(
+            "account_remittance_tracking.mail_activity_remittance_followup"
+        )
+        records = self.search(
+            [
+                ("state", "not in", list(CLOSED_STATES)),
+                ("followup_date", "<", today),
+                ("responsible_id", "!=", False),
+                ("responsible_id.active", "=", True),
+                (
+                    "activity_ids",
+                    "not any",
+                    [("activity_type_id", "=", activity_type.id)],
+                ),
+            ],
+            order="id",
+            limit=200,
+        )
+        for rec in records:
+            rec._schedule_overdue_activity(activity_type)
+        return True
+
+    def _schedule_overdue_activity(self, activity_type):
+        self.ensure_one()
+        self._lock_remittance()
+        if self.state in CLOSED_STATES or not self.followup_overdue:
+            return
+        if self.activity_ids.filtered(
+            lambda activity: activity.activity_type_id == activity_type
+        ):
+            return
+        if self.company_id not in self.responsible_id.company_ids:
+            return
+        if not self.with_user(self.responsible_id).has_access("read"):
+            return
+        self.activity_schedule(
+            activity_type_id=activity_type.id,
+            date_deadline=self.followup_date,
+            user_id=self.responsible_id.id,
+            summary=self.env._("Overdue remittance follow-up"),
+        )
 
 
 class AccountRemittanceDocument(models.Model):

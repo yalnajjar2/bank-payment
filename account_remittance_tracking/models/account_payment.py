@@ -82,6 +82,7 @@ class AccountPayment(models.Model):
         if self._linked_approved_requests():
             raise UserError(
                 self.env._(
-                    "A payment linked to an approved transfer request cannot be deleted."
+                    "A payment linked to an approved transfer request "
+                    "cannot be deleted."
                 )
             )

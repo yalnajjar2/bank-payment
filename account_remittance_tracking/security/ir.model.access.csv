@@ -8,3 +8,4 @@ access_remittance_document_manager,Remittance document manager,model_account_rem
 access_remittance_document_readonly,Remittance document accounting read,model_account_remittance_document,account.group_account_readonly,1,0,0,0
 access_transfer_request_manager,Transfer request manager,model_account_transfer_request,account_payment_order.group_account_payment,1,1,1,1
 access_transfer_request_readonly,Transfer request accounting read,model_account_transfer_request,account.group_account_readonly,1,0,0,0
+access_financial_review_manager,Financial review manager,model_account_remittance_financial_review,account.group_account_manager,1,1,1,1

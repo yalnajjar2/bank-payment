@@ -19,6 +19,7 @@
                 <field name="followup_date" optional="show" />
                 <field name="last_transition_at" />
                 <field name="pending_state" optional="show" />
+                <field name="financial_state" widget="badge" optional="show" />
                 <field name="age_days" optional="show" />
                 <field name="stage_days" optional="hide" />
                 <field name="overdue_days" optional="show" />
@@ -62,6 +63,13 @@
                         string="Decline Approval"
                         groups="account_remittance_tracking.group_remittance_approver"
                         invisible="not pending_state"
+                    />
+                    <button
+                        name="action_financial_review"
+                        type="object"
+                        string="Financial Closure"
+                        groups="account.group_account_manager"
+                        invisible="financial_state != 'ready' or pending_state"
                     />
                     <field
                         name="state"
@@ -124,6 +132,14 @@
                         <field name="approval_requested_at" />
                         <field name="approval_note" />
                         <field name="approval_evidence" />
+                    </group>
+                    <group string="Financial Review">
+                        <field name="financial_state" widget="badge" />
+                        <field name="bank_matched" />
+                        <field name="payment_reconciled" />
+                        <field name="accounting_reviewed_by" />
+                        <field name="accounting_reviewed_at" />
+                        <field name="accounting_review_note" />
                     </group>
                     <group string="Follow-up Indicators">
                         <field name="age_days" />

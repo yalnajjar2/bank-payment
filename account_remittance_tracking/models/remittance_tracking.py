@@ -441,6 +441,7 @@ class AccountRemittanceTracking(models.Model):
     def _validate_status_change(self, vals, evidence):
         self.ensure_one()
         target = vals["state"]
+        self._check_request_link(vals, set())
         allowed = TRANSITIONS.get(self.state, set())
         if self.state == "on_hold":
             held = self.env["account.remittance.history"].search(

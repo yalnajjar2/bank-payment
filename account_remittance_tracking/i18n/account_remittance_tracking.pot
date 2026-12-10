@@ -817,7 +817,7 @@ msgid "Remittance Overdue Follow-up"
 msgstr ""
 
 #. module: account_remittance_tracking
-#: code:addons/account_remittance_tracking/models/remittance_aging.py:0
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
 msgid "Overdue remittance follow-up"
 msgstr ""
 
@@ -1063,4 +1063,111 @@ msgstr ""
 #. module: account_remittance_tracking
 #: code:addons/account_remittance_tracking/models/account_payment.py:0
 msgid "A payment linked to an approved transfer request cannot be deleted."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__bank_matched
+msgid "Bank Matched"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__payment_reconciled
+msgid "Payment Reconciled"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__accounting_reviewed_by
+msgid "Accounting Reviewed By"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__accounting_reviewed_at
+msgid "Accounting Reviewed At"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__accounting_review_note
+msgid "Accounting Review Note"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__financial_state
+msgid "Financial State"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__financial_state__open
+msgid "Operationally Open"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__financial_state__exception
+msgid "Accounting Exception"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__financial_state__pending
+msgid "Pending Accounting Checks"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__financial_state__ready
+msgid "Ready for Financial Review"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__financial_state__closed
+msgid "Financially Closed"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Accounting manager permission required."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Complete the accounting checks before closure."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Financial review is already recorded."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Enter the financial review reference."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+msgid "Financial review fields are protected."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/remittance_details.py:0
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_financial_review_form
+msgid "Financial Closure"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
+msgid "Financial Review"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_financial_review_form
+msgid "Confirm Financial Review"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_financial_review__note
+msgid "Financial Review Reference"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model:ir.model,name:account_remittance_tracking.model_account_remittance_financial_review
+msgid "Remittance Financial Review"
 msgstr ""
