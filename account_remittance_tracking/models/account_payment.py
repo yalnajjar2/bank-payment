@@ -78,6 +78,15 @@ class AccountPayment(models.Model):
                         )
         return super().write(vals)
 
+    def action_post(self):
+        for request in self._linked_approved_requests().filtered("beneficiary_bank_id"):
+            request._validate_bank_before_execution()
+            if request.payment_id.partner_bank_id != request.beneficiary_bank_id:
+                raise UserError(
+                    self.env._("Linked payment must match the remittance details.")
+                )
+        return super().action_post()
+
     @api.ondelete(at_uninstall=False)
     def _unlink_except_approved_transfer_request(self):
         if self._linked_approved_requests():
