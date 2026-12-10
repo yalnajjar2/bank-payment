@@ -23,6 +23,7 @@
         "views/transfer_request_views.xml",
         "views/payment_order_remittance.xml",
         "views/partial_return_views.xml",
+        "wizard/control_center_views.xml",
         "report/transfer_reports.xml",
     ],
     "installable": True,

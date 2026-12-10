@@ -148,6 +148,8 @@ class AccountRemittanceTracking(models.Model):
                     and rec.state == "confirmed"
                     and rec.payment_id.move_id.state == "posted"
                     and rec.payment_id.is_matched
+                    and rec.payment_id.reconciled_statement_line_ids
+                    and rec.payment_id.state in {"paid", "in_process"}
                     and all(p._refund_checks_pass() for p in partials)
                     else "partial_return"
                 )

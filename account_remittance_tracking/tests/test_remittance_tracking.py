@@ -486,3 +486,27 @@ class TestRemittanceTracking(TransactionCase):
                     "note": "Would exhaust original amount",
                 }
             )
+
+    def test_control_center_drilldown_respects_company(self):
+        rec = self._create()
+        dashboard = self.env["account.remittance.control.center"].create({})
+        self.assertGreaterEqual(dashboard.open_count, 1)
+        action = dashboard.with_context(remittance_metric="open").action_open_metric()
+        self.assertIn(rec, self.model.search(action["domain"]))
+        self.assertIn(("company_id", "=", rec.company_id.id), action["domain"])
+
+    def test_partial_return_financial_review_rejects_missing_payment(self):
+        rec = self._create(bank_reference="PARTIAL-02")
+        for state in ("bank_draft", "submitted", "bank_executed"):
+            self._change(rec, state)
+        partial = self.env["account.remittance.partial.return"].create(
+            {
+                "remittance_id": rec.id,
+                "amount": 25,
+                "reference": "RETURN-25",
+                "note": "External evidence",
+            }
+        )
+        partial.with_user(self.approver).action_approve()
+        with self.assertRaises(UserError):
+            partial._complete_refund_review(self.env["account.payment"], "Review")

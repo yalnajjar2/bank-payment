@@ -166,6 +166,8 @@ msgstr "قيد معالجة التحويل"
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__awaiting_supplier
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__awaiting_supplier
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
+#: code:addons/account_remittance_tracking/wizard/control_center.py:0
 msgid "Awaiting Supplier Confirmation"
 msgstr "في انتظار تأكيد المورد"
 
@@ -437,6 +439,8 @@ msgstr "حوالاتي"
 
 #. module: account_remittance_tracking
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
+#: code:addons/account_remittance_tracking/wizard/control_center.py:0
 msgid "Overdue Follow-up"
 msgstr "حوالات متأخرة عن المتابعة"
 
@@ -533,6 +537,8 @@ msgstr "رفض طلب الاعتماد"
 #. module: account_remittance_tracking
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_form
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
+#: code:addons/account_remittance_tracking/wizard/control_center.py:0
 msgid "Pending Approval"
 msgstr "بانتظار الاعتماد"
 
@@ -937,6 +943,8 @@ msgstr "تحويل عادي"
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_transfer_request__state__submitted
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
+#: code:addons/account_remittance_tracking/wizard/control_center.py:0
 msgid "Awaiting Request Approval"
 msgstr "بانتظار اعتماد الطلب"
 
@@ -1366,6 +1374,7 @@ msgstr "ارتجاع جزئي للحوالة"
 
 #. module: account_remittance_tracking
 #: model:ir.actions.act_window,name:account_remittance_tracking.action_partial_returns
+#: model:ir.ui.menu,name:account_remittance_tracking.menu_partial_returns
 msgid "Partial Remittance Returns"
 msgstr "الحوالات المرتجعة جزئيًا"
 
@@ -1466,6 +1475,7 @@ msgstr "لا يمكن استخدام دفعة الاسترداد أكثر من �
 
 #. module: account_remittance_tracking
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_partial_return_form
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_refund_review_form
 msgid "Review Refund Payment"
 msgstr "مراجعة دفعة الاسترداد"
 
@@ -1483,3 +1493,41 @@ msgstr "اختر دفعة واردة من المورد ومطابقة لهذا �
 #: code:addons/account_remittance_tracking/models/remittance_details.py:0
 msgid "Create partial returns separately."
 msgstr "أنشئ سجلات الارتجاع الجزئي بصورة مستقلة."
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
+#: code:addons/account_remittance_tracking/wizard/control_center.py:0
+#: model:ir.ui.menu,name:account_remittance_tracking.menu_remittance_control_center
+#: model:ir.actions.server,name:account_remittance_tracking.action_remittance_control_center
+#: model:ir.model,name:account_remittance_tracking.model_account_remittance_control_center
+msgid "Remittance Control Center"
+msgstr "مركز رقابة الحوالات"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
+#: code:addons/account_remittance_tracking/wizard/control_center.py:0
+msgid "Open Remittances"
+msgstr "الحوالات المفتوحة"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
+#: code:addons/account_remittance_tracking/wizard/control_center.py:0
+msgid "Exception Statuses"
+msgstr "حالات الاستثناء"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
+#: code:addons/account_remittance_tracking/wizard/control_center.py:0
+msgid "Pending Partial Returns"
+msgstr "ارتجاعات جزئية بانتظار الاعتماد"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
+msgid "Counts reflect the current company and your access permissions."
+msgstr "تعكس المؤشرات الشركة الحالية وصلاحيات المستخدم."
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
+#: code:addons/account_remittance_tracking/wizard/control_center.py:0
+msgid "Unknown control center metric."
+msgstr "مؤشر رقابي غير معروف."
