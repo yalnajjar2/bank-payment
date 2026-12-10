@@ -83,7 +83,7 @@
                                 groups="base.group_multi_company"
                             />
                             <field name="partner_id" readonly="state != 'draft' or transfer_request_ids" />
-                            <field name="transfer_request_ids" widget="many2many_tags" readonly="1" />
+                            <field name="transfer_request_ids" invisible="1" />
                             <field name="channel" readonly="state != 'draft' or transfer_request_ids" />
                             <field name="provider_name" readonly="state != 'draft' or transfer_request_ids" />
                             <field name="currency_id" readonly="state != 'draft' or transfer_request_ids" />

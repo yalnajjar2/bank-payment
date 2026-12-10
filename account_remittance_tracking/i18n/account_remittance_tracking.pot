@@ -1054,3 +1054,13 @@ msgstr ""
 #: model:ir.ui.menu,name:account_remittance_tracking.menu_ordinary_remittance_tracking
 msgid "Ordinary Remittance Tracking"
 msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/account_payment.py:0
+msgid "Approved request payment details are locked."
+msgstr ""
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/account_payment.py:0
+msgid "A payment linked to an approved transfer request cannot be deleted."
+msgstr ""

@@ -285,6 +285,10 @@ class TestRemittanceTracking(TransactionCase):
         payment = request.tracking_id.payment_id
         self.assertEqual(payment.state, "draft")
         self.assertEqual(payment.amount, 100)
+        with self.assertRaises(UserError):
+            payment.write({"amount": 200})
+        with self.assertRaises(UserError):
+            payment.unlink()
         request.action_create_payment()
         self.assertEqual(request.tracking_id.payment_id, payment)
         request.tracking_id._request_status("bank_draft", "Test", False)

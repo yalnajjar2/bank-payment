@@ -1,5 +1,5 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
-from odoo import models
+from odoo import api, models
 from odoo.exceptions import UserError
 
 
@@ -38,3 +38,42 @@ class AccountPayment(models.Model):
         if existing:
             action["res_id"] = existing.id
         return action
+
+    def _linked_approved_requests(self):
+        return self.env["account.transfer.request"].sudo().search(
+            [("tracking_id.payment_id", "in", self.ids), ("state", "=", "approved")]
+        )
+
+    def write(self, vals):
+        protected = {
+            "partner_id",
+            "company_id",
+            "currency_id",
+            "amount",
+            "journal_id",
+            "payment_method_line_id",
+            "payment_type",
+            "partner_type",
+        }
+        changed = protected.intersection(vals)
+        if changed:
+            for req in self._linked_approved_requests():
+                payment = req.tracking_id.payment_id
+                for name in changed:
+                    current = payment[name]
+                    if payment._fields[name].type == "many2one":
+                        current = current.id
+                    if vals[name] != current:
+                        raise UserError(
+                            self.env._("Approved request payment details are locked.")
+                        )
+        return super().write(vals)
+
+    @api.ondelete(at_uninstall=False)
+    def _unlink_except_approved_transfer_request(self):
+        if self._linked_approved_requests():
+            raise UserError(
+                self.env._(
+                    "A payment linked to an approved transfer request cannot be deleted."
+                )
+            )
