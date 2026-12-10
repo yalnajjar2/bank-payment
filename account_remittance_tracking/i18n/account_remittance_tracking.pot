@@ -1836,3 +1836,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_register_report__open_only
 msgid "Open Only"
 msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_register
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_transfer_request
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.report_remittance
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
+msgid "Created by:"
+msgstr ""

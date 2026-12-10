@@ -3,10 +3,17 @@
 {
     "name": "Bank Remittance Tracking",
     "summary": "Track outbound remittances independently of accounting status",
-    "version": "19.0.1.13.0",
+    "version": "19.0.1.13.1",
     "category": "Accounting/Accounting",
     "license": "AGPL-3",
     "author": "Yahya alnajjar, Community contributors",
+    "maintainer": "Yahya alnajjar",
+    "description": """Arabic bank payment and remittance tracking extension.
+Developer: Yahya alnajjar
+Email: y.alnajjar@outlook.sa
+Created by: yahya alnajjar
+Original OCA authorship and licenses are preserved.
+""",
     "website": "https://github.com/yalnajjar2/bank-payment",
     "development_status": "Beta",
     "depends": ["account_payment_order", "mail"],

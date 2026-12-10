@@ -105,6 +105,12 @@
                             </tbody>
                         </table>
                         <p>Internal request only. Not proof of transfer execution.</p>
+                        <p class="text-muted">
+                            <span>Created by:</span>
+                            <span>yahya alnajjar</span>
+                            <span> — </span>
+                            <span>y.alnajjar@outlook.sa</span>
+                        </p>
                     </div>
                 </t>
             </t>
@@ -185,6 +191,12 @@
                             </tbody>
                         </table>
                         <p>Internal tracking statement. Not a bank-issued receipt.</p>
+                        <p class="text-muted">
+                            <span>Created by:</span>
+                            <span>yahya alnajjar</span>
+                            <span> — </span>
+                            <span>y.alnajjar@outlook.sa</span>
+                        </p>
                     </div>
                 </t>
             </t>

@@ -52,7 +52,12 @@
                                 t-options="{'widget':'monetary','display_currency':o.currency_id}" />
                         </p>
                         <p>Original amounts only. This is not a bank balance or an accounting statement.</p>
-                        <p class="text-muted">Yahya alnajjar</p>
+                        <p class="text-muted">
+                            <span>Created by:</span>
+                            <span>yahya alnajjar</span>
+                            <span> — </span>
+                            <span>y.alnajjar@outlook.sa</span>
+                        </p>
                     </div>
                 </t>
             </t>

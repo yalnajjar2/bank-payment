@@ -172,6 +172,12 @@
                     </div>
                     <p
                     >Counts reflect the current company and your access permissions.</p>
+                    <div class="text-muted mt-3">
+                        <span>Created by:</span>
+                        <span>yahya alnajjar</span>
+                        <span> — </span>
+                        <span>y.alnajjar@outlook.sa</span>
+                    </div>
                 </sheet>
             </form>
         </field>
