@@ -257,3 +257,39 @@ class TestRemittanceTracking(TransactionCase):
             ),
             1,
         )
+
+    def test_transfer_request_approval_and_tracking(self):
+        method = self.journal.outbound_payment_method_line_ids[:1]
+        self.assertTrue(method)
+        request = self.env["account.transfer.request"].create({
+            "partner_id": self.partner.id,
+            "amount": 100,
+            "journal_id": self.journal.id,
+            "payment_method_line_id": method.id,
+            "purpose": "Supplier settlement",
+        })
+        with self.assertRaises(UserError):
+            request.write({"state": "approved"})
+        request.action_submit()
+        with self.assertRaises(UserError):
+            request.action_approve()
+        request.with_user(self.approver).action_approve()
+        request.invalidate_recordset()
+        self.assertEqual(request.state, "approved")
+        self.assertEqual(request.tracking_id.amount, 100)
+        with self.assertRaises(UserError):
+            request.tracking_id.write({"amount": 200})
+        with self.assertRaises(UserError):
+            request.tracking_id._request_status("bank_draft", "Test", False)
+
+    def test_ordinary_request_provider_required(self):
+        method = self.journal.outbound_payment_method_line_ids[:1]
+        with self.assertRaises(ValidationError), self.env.cr.savepoint():
+            self.env["account.transfer.request"].create({
+                "channel": "ordinary",
+                "partner_id": self.partner.id,
+                "amount": 100,
+                "journal_id": self.journal.id,
+                "payment_method_line_id": method.id,
+                "purpose": "Exchange house transfer",
+            })

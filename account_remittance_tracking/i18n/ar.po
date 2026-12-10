@@ -18,6 +18,7 @@ msgstr "المرجع"
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__company_id
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_history__company_id
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_document__company_id
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -30,11 +31,13 @@ msgstr "المورد"
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__currency_id
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__currency_id
 msgid "Currency"
 msgstr "العملة"
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__amount
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__amount
 msgid "Amount"
 msgstr "المبلغ"
 
@@ -72,6 +75,7 @@ msgstr "المرجع البنكي"
 
 #. module: account_remittance_tracking
 #: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__state
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__remittance_state
 msgid "Remittance Status"
 msgstr "حالة الحوالة"
 
@@ -116,6 +120,7 @@ msgstr "السبب / الإثبات"
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__from_state__draft
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_history__to_state__draft
 #: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__pending_state__draft
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_transfer_request__state__draft
 msgid "Draft"
 msgstr "مسودة"
 
@@ -822,3 +827,211 @@ msgstr "متابعة حوالة متأخرة"
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_activity
 msgid "Remittance Activities"
 msgstr "أنشطة متابعة الحوالات"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__channel
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__channel
+msgid "Channel"
+msgstr "نوع التحويل"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__partner_id
+msgid "Partner"
+msgstr "المستفيد"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__journal_id
+msgid "Journal"
+msgstr "دفتر اليومية"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__payment_method_line_id
+msgid "Payment Method Line"
+msgstr "طريقة الدفع"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__provider_name
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__provider_name
+msgid "Transfer Provider"
+msgstr "الجهة المنفذة"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__purpose
+msgid "Purpose"
+msgstr "الغرض من التحويل"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__requested_date
+msgid "Requested Date"
+msgstr "تاريخ التنفيذ المطلوب"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__submitted_by
+msgid "Submitted By"
+msgstr "مقدم الطلب"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__submitted_at
+msgid "Submitted At"
+msgstr "تاريخ تقديم الطلب"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__reviewed_by
+msgid "Reviewed By"
+msgstr "مراجع الطلب"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__reviewed_at
+msgid "Reviewed At"
+msgstr "تاريخ المراجعة"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_transfer_request__tracking_id
+msgid "Tracking"
+msgstr "سجل المتابعة"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields,field_description:account_remittance_tracking.field_account_remittance_tracking__transfer_request_ids
+msgid "Transfer Requests"
+msgstr "طلبات التحويل"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_transfer_request__channel__bank
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__channel__bank
+msgid "Bank Transfer"
+msgstr "تحويل بنكي"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_transfer_request__channel__ordinary
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_remittance_tracking__channel__ordinary
+msgid "Ordinary Transfer"
+msgstr "تحويل عادي"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_transfer_request__state__submitted
+msgid "Awaiting Request Approval"
+msgstr "بانتظار اعتماد الطلب"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_transfer_request__state__approved
+msgid "Request Approved"
+msgstr "طلب معتمد"
+
+#. module: account_remittance_tracking
+#: model:ir.model.fields.selection,name:account_remittance_tracking.selection__account_transfer_request__state__rejected
+msgid "Request Rejected"
+msgstr "طلب مرفوض"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_transfer_request_form
+#: model:ir.model,name:account_remittance_tracking.model_account_transfer_request
+#: model:ir.sequence,name:account_remittance_tracking.seq_transfer_request
+msgid "Transfer Request"
+msgstr "طلب تحويل"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_transfer_request_form
+msgid "Submit Request"
+msgstr "تقديم الطلب"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_transfer_request_form
+msgid "Approve Request"
+msgstr "اعتماد الطلب"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_transfer_request_form
+msgid "Reject Request"
+msgstr "رفض الطلب"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_transfer_request_form
+msgid "Create Draft Payment"
+msgstr "إنشاء دفعة مسودة"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_transfer_request_form
+msgid "Open Tracking"
+msgstr "فتح المتابعة"
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_transfer_request_form
+msgid "Request Audit"
+msgstr "سجل تدقيق الطلب"
+
+#. module: account_remittance_tracking
+#: model:ir.actions.act_window,name:account_remittance_tracking.action_bank_transfer_request
+#: model:ir.ui.menu,name:account_remittance_tracking.menu_bank_transfer_request
+msgid "Bank Transfer Requests"
+msgstr "طلبات التحويل البنكية"
+
+#. module: account_remittance_tracking
+#: model:ir.actions.act_window,name:account_remittance_tracking.action_ordinary_transfer_request
+#: model:ir.ui.menu,name:account_remittance_tracking.menu_ordinary_transfer_request
+msgid "Ordinary Transfer Requests"
+msgstr "طلبات التحويل العادية"
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Select a bank or cash journal."
+msgstr "اختر دفتر يومية بنكيًا أو نقديًا."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Specify the ordinary transfer provider."
+msgstr "حدد الجهة المنفذة للتحويل العادي."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Select an outbound payment method of the selected journal."
+msgstr "اختر طريقة دفع صادرة من دفتر اليومية المحدد."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Request workflow fields are protected."
+msgstr "حقول مسار طلب التحويل محمية."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Only draft requests can be edited."
+msgstr "يمكن تعديل الطلبات في المسودة فقط."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Only draft requests can be submitted."
+msgstr "يمكن تقديم الطلبات في المسودة فقط."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Specify the purpose of the transfer."
+msgstr "حدد الغرض من التحويل."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Only submitted requests can be reviewed."
+msgstr "يمكن مراجعة الطلبات المقدمة فقط."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Approve the request before creating a payment."
+msgstr "اعتمد الطلب قبل إنشاء الدفعة."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Create the payment before starting execution."
+msgstr "أنشئ الدفعة قبل بدء التنفيذ."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Approve the request before opening tracking."
+msgstr "اعتمد الطلب قبل فتح المتابعة."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Only draft requests can be deleted."
+msgstr "يمكن حذف الطلبات في المسودة فقط."
+
+#. module: account_remittance_tracking
+#: code:addons/account_remittance_tracking/models/transfer_request.py:0
+msgid "Approved request details are locked."
+msgstr "بيانات طلب التحويل المعتمد محمية."

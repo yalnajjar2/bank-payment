@@ -82,7 +82,7 @@ class AccountRemittanceTracking(models.Model):
     journal_id = fields.Many2one(
         "account.journal",
         string="Sending Bank Journal",
-        domain="[('type', '=', 'bank'), ('company_id', '=', company_id)]",
+        domain="[('type', 'in', ['bank', 'cash']), ('company_id', '=', company_id)]",
         check_company=True,
         tracking=True,
     )
@@ -105,6 +105,14 @@ class AccountRemittanceTracking(models.Model):
     )
     payment_state = fields.Selection(
         related="payment_id.state", string="Accounting Payment Status"
+    )
+    channel = fields.Selection(
+        [("bank", "Bank Transfer"), ("ordinary", "Ordinary Transfer")],
+        default="bank", required=True, tracking=True, index=True,
+    )
+    provider_name = fields.Char(string="Transfer Provider")
+    transfer_request_ids = fields.One2many(
+        "account.transfer.request", "tracking_id", readonly=True
     )
     bank_reference = fields.Char(tracking=True, index=True)
     followup_date = fields.Date(string="Next Follow-up Date", tracking=True, index=True)
@@ -173,14 +181,19 @@ class AccountRemittanceTracking(models.Model):
             self.journal_id = payment.journal_id
 
     @api.constrains(
-        "amount", "currency_id", "payment_id", "partner_id", "journal_id", "company_id"
+        "amount", "currency_id", "payment_id", "partner_id", "journal_id", "company_id",
+        "channel", "provider_name"
     )
     def _check_remittance(self):
         for rec in self:
             if rec.currency_id.compare_amounts(rec.amount, 0) <= 0:
                 raise ValidationError(self.env._("Remittance amount must be positive."))
-            if rec.journal_id and rec.journal_id.type != "bank":
+            if rec.journal_id and rec.channel == "bank" and rec.journal_id.type != "bank":
                 raise ValidationError(self.env._("Select a bank journal."))
+            if rec.journal_id and rec.journal_id.type not in ("bank", "cash"):
+                raise ValidationError(self.env._("Select a bank or cash journal."))
+            if rec.channel == "ordinary" and not (rec.provider_name or "").strip():
+                raise ValidationError(self.env._("Specify the ordinary transfer provider."))
             payment = rec.payment_id
             if payment and (
                 payment.payment_type != "outbound"
@@ -198,7 +211,7 @@ class AccountRemittanceTracking(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
-            if "history_ids" in vals:
+            if "history_ids" in vals or "transfer_request_ids" in vals:
                 raise UserError(self.env._("Status history is read-only."))
             if not vals.get("payment_id") and self.env.context.get(
                 "default_payment_id"
@@ -256,6 +269,7 @@ class AccountRemittanceTracking(models.Model):
             "last_transition_by",
             "payment_reference_snapshot",
             "history_ids",
+            "transfer_request_ids",
         }
         if audit_fields.intersection(vals):
             raise UserError(self.env._("Audit fields cannot be changed manually."))
@@ -266,7 +280,10 @@ class AccountRemittanceTracking(models.Model):
             "amount",
             "journal_id",
             "payment_id",
+            "channel",
+            "provider_name",
         }
+        self._check_request_link(vals, core_fields)
         if {"company_id", "payment_id"}.intersection(vals) and any(
             rec.history_ids for rec in self
         ):
@@ -322,6 +339,28 @@ class AccountRemittanceTracking(models.Model):
                 ]
             )
         return result
+
+    def _check_request_link(self, vals, core_fields):
+        for rec in self.filtered("transfer_request_ids"):
+            if (core_fields - {"payment_id"}).intersection(vals):
+                raise UserError(self.env._("Approved request details are locked."))
+            if "payment_id" in vals:
+                payment = self.env["account.payment"].browse(vals["payment_id"])
+                if not payment or rec.payment_id:
+                    raise UserError(self.env._("Approved request details are locked."))
+                payment.check_access("read")
+                if (
+                    payment.company_id != rec.company_id
+                    or payment.partner_id != rec.partner_id
+                    or payment.currency_id != rec.currency_id
+                    or payment.journal_id != rec.journal_id
+                    or rec.currency_id.compare_amounts(payment.amount, rec.amount)
+                    or payment.payment_method_line_id
+                    != rec.transfer_request_ids.payment_method_line_id
+                ):
+                    raise UserError(self.env._("Linked payment must match the remittance details."))
+            if vals.get("state") not in (None, "draft", "cancelled") and not rec.payment_id:
+                raise UserError(self.env._("Create the payment before starting execution."))
 
     def _check_approval_write(self, vals, approved):
         if vals.get("state") in APPROVAL_STATES and not approved:
