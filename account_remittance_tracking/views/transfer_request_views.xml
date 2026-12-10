@@ -24,24 +24,63 @@
         <field name="arch" type="xml">
             <form string="Transfer Request">
                 <header>
-                    <button name="action_submit" type="object" string="Submit Request" class="oe_highlight"
-                        invisible="state != 'draft'" groups="account_payment_order.group_account_payment" />
-                    <button name="action_approve" type="object" string="Approve Request" class="oe_highlight"
-                        invisible="state != 'submitted'" groups="account_remittance_tracking.group_remittance_approver" />
-                    <button name="action_reject" type="object" string="Reject Request"
-                        invisible="state != 'submitted'" groups="account_remittance_tracking.group_remittance_approver" />
-                    <button name="action_create_payment" type="object" string="Create Draft Payment" class="oe_highlight"
-                        invisible="state != 'approved' or payment_id" groups="account_payment_order.group_account_payment" />
-                    <button name="action_open_tracking" type="object" string="Open Tracking"
-                        invisible="not tracking_id" />
-                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved" />
+                    <button
+                        name="action_submit"
+                        type="object"
+                        string="Submit Request"
+                        class="oe_highlight"
+                        invisible="state != 'draft'"
+                        groups="account_payment_order.group_account_payment"
+                    />
+                    <button
+                        name="action_approve"
+                        type="object"
+                        string="Approve Request"
+                        class="oe_highlight"
+                        invisible="state != 'submitted'"
+                        groups="account_remittance_tracking.group_remittance_approver"
+                    />
+                    <button
+                        name="action_reject"
+                        type="object"
+                        string="Reject Request"
+                        invisible="state != 'submitted'"
+                        groups="account_remittance_tracking.group_remittance_approver"
+                    />
+                    <button
+                        name="action_create_payment"
+                        type="object"
+                        string="Create Draft Payment"
+                        class="oe_highlight"
+                        invisible="state != 'approved' or payment_id"
+                        groups="account_payment_order.group_account_payment"
+                    />
+                    <button
+                        name="action_open_tracking"
+                        type="object"
+                        string="Open Tracking"
+                        invisible="not tracking_id"
+                    />
+                    <field
+                        name="state"
+                        widget="statusbar"
+                        statusbar_visible="draft,submitted,approved"
+                    />
                 </header>
                 <sheet>
-                    <div class="oe_title"><h1><field name="name" /></h1></div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
                     <group>
                         <group>
                             <field name="channel" readonly="state != 'draft'" />
-                            <field name="company_id" readonly="state != 'draft'" groups="base.group_multi_company" />
+                            <field
+                                name="company_id"
+                                readonly="state != 'draft'"
+                                groups="base.group_multi_company"
+                            />
                             <field name="partner_id" readonly="state != 'draft'" />
                             <field name="currency_id" readonly="state != 'draft'" />
                             <field name="amount" readonly="state != 'draft'" />
@@ -49,14 +88,23 @@
                         </group>
                         <group>
                             <field name="journal_id" readonly="state != 'draft'" />
-                            <field name="payment_method_line_id" readonly="state != 'draft'" />
-                            <field name="provider_name" required="channel == 'ordinary'" readonly="state != 'draft'" />
+                            <field
+                                name="payment_method_line_id"
+                                readonly="state != 'draft'"
+                            />
+                            <field
+                                name="provider_name"
+                                required="channel == 'ordinary'"
+                                readonly="state != 'draft'"
+                            />
                             <field name="tracking_id" />
                             <field name="payment_id" />
                             <field name="remittance_state" />
                         </group>
                     </group>
-                    <group><field name="purpose" readonly="state != 'draft'" /></group>
+                    <group>
+                        <field name="purpose" readonly="state != 'draft'" />
+                    </group>
                     <group string="Request Audit">
                         <field name="submitted_by" />
                         <field name="submitted_at" />
@@ -76,11 +124,27 @@
                 <field name="name" />
                 <field name="partner_id" />
                 <field name="journal_id" />
-                <filter name="pending_approval" string="Awaiting Request Approval" domain="[('state','=','submitted')]" />
-                <filter name="approved" string="Request Approved" domain="[('state','=','approved')]" />
+                <filter
+                    name="pending_approval"
+                    string="Awaiting Request Approval"
+                    domain="[('state','=','submitted')]"
+                />
+                <filter
+                    name="approved"
+                    string="Request Approved"
+                    domain="[('state','=','approved')]"
+                />
                 <group>
-                    <filter name="by_channel" string="Transfer Channel" context="{'group_by':'channel'}" />
-                    <filter name="by_state" string="Status" context="{'group_by':'state'}" />
+                    <filter
+                        name="by_channel"
+                        string="Transfer Channel"
+                        context="{'group_by':'channel'}"
+                    />
+                    <filter
+                        name="by_state"
+                        string="Status"
+                        context="{'group_by':'state'}"
+                    />
                 </group>
             </search>
         </field>
@@ -99,10 +163,20 @@
         <field name="domain">[('channel','=','ordinary')]</field>
         <field name="context">{'default_channel':'ordinary'}</field>
     </record>
-    <menuitem id="menu_bank_transfer_request" name="Bank Transfer Requests" parent="account.menu_finance_payables"
-        action="action_bank_transfer_request" sequence="20"
-        groups="account_payment_order.group_account_payment,account.group_account_readonly" />
-    <menuitem id="menu_ordinary_transfer_request" name="Ordinary Transfer Requests" parent="account.menu_finance_payables"
-        action="action_ordinary_transfer_request" sequence="21"
-        groups="account_payment_order.group_account_payment,account.group_account_readonly" />
+    <menuitem
+        id="menu_bank_transfer_request"
+        name="Bank Transfer Requests"
+        parent="account.menu_finance_payables"
+        action="action_bank_transfer_request"
+        sequence="20"
+        groups="account_payment_order.group_account_payment,account.group_account_readonly"
+    />
+    <menuitem
+        id="menu_ordinary_transfer_request"
+        name="Ordinary Transfer Requests"
+        parent="account.menu_finance_payables"
+        action="action_ordinary_transfer_request"
+        sequence="21"
+        groups="account_payment_order.group_account_payment,account.group_account_readonly"
+    />
 </odoo>

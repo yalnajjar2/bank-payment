@@ -23,11 +23,14 @@ class AccountTransferRequest(models.Model):
     )
     amount = fields.Monetary(required=True, tracking=True)
     journal_id = fields.Many2one(
-        "account.journal", required=True, check_company=True,
+        "account.journal",
+        required=True,
+        check_company=True,
         domain="[('type', 'in', ['bank', 'cash']), ('company_id', '=', company_id)]",
     )
     payment_method_line_id = fields.Many2one(
-        "account.payment.method.line", required=True,
+        "account.payment.method.line",
+        required=True,
         domain="[('journal_id', '=', journal_id), ('payment_type', '=', 'outbound')]",
     )
     provider_name = fields.Char(string="Transfer Provider")
@@ -40,7 +43,11 @@ class AccountTransferRequest(models.Model):
             ("approved", "Request Approved"),
             ("rejected", "Request Rejected"),
         ],
-        default="draft", required=True, readonly=True, tracking=True, copy=False,
+        default="draft",
+        required=True,
+        readonly=True,
+        tracking=True,
+        copy=False,
         index=True,
     )
     submitted_by = fields.Many2one("res.users", readonly=True, copy=False)
@@ -48,8 +55,11 @@ class AccountTransferRequest(models.Model):
     reviewed_by = fields.Many2one("res.users", readonly=True, copy=False)
     reviewed_at = fields.Datetime(readonly=True, copy=False)
     tracking_id = fields.Many2one(
-        "account.remittance.tracking", readonly=True, copy=False,
-        ondelete="restrict", check_company=True,
+        "account.remittance.tracking",
+        readonly=True,
+        copy=False,
+        ondelete="restrict",
+        check_company=True,
     )
     payment_id = fields.Many2one(related="tracking_id.payment_id")
     remittance_state = fields.Selection(related="tracking_id.state")
@@ -59,7 +69,11 @@ class AccountTransferRequest(models.Model):
     )
 
     @api.constrains(
-        "amount", "currency_id", "channel", "journal_id", "provider_name",
+        "amount",
+        "currency_id",
+        "channel",
+        "journal_id",
+        "provider_name",
         "payment_method_line_id",
     )
     def _check_request_details(self):
@@ -71,10 +85,17 @@ class AccountTransferRequest(models.Model):
             if rec.journal_id.type not in ("bank", "cash"):
                 raise ValidationError(self.env._("Select a bank or cash journal."))
             if rec.channel == "ordinary" and not (rec.provider_name or "").strip():
-                raise ValidationError(self.env._("Specify the ordinary transfer provider."))
-            if rec.payment_method_line_id not in rec.journal_id.outbound_payment_method_line_ids:
                 raise ValidationError(
-                    self.env._("Select an outbound payment method of the selected journal.")
+                    self.env._("Specify the ordinary transfer provider.")
+                )
+            if (
+                rec.payment_method_line_id
+                not in rec.journal_id.outbound_payment_method_line_ids
+            ):
+                raise ValidationError(
+                    self.env._(
+                        "Select an outbound payment method of the selected journal."
+                    )
                 )
 
     @api.model_create_multi
@@ -82,8 +103,12 @@ class AccountTransferRequest(models.Model):
         for vals in vals_list:
             vals.update(
                 name=self.env["ir.sequence"].next_by_code("account.transfer.request"),
-                state="draft", submitted_by=False, submitted_at=False,
-                reviewed_by=False, reviewed_at=False, tracking_id=False,
+                state="draft",
+                submitted_by=False,
+                submitted_at=False,
+                reviewed_by=False,
+                reviewed_at=False,
+                tracking_id=False,
             )
         return super().create(vals_list)
 
@@ -99,8 +124,13 @@ class AccountTransferRequest(models.Model):
 
     def write(self, vals):
         protected = {
-            "name", "state", "submitted_by", "submitted_at",
-            "reviewed_by", "reviewed_at", "tracking_id",
+            "name",
+            "state",
+            "submitted_by",
+            "submitted_at",
+            "reviewed_by",
+            "reviewed_at",
+            "tracking_id",
         }
         if protected.intersection(vals):
             raise UserError(self.env._("Request workflow fields are protected."))
@@ -117,10 +147,13 @@ class AccountTransferRequest(models.Model):
         self._check_request_details()
         if not (self.purpose or "").strip():
             raise UserError(self.env._("Specify the purpose of the transfer."))
-        return super().write({
-            "state": "submitted", "submitted_by": self.env.uid,
-            "submitted_at": fields.Datetime.now(),
-        })
+        return super().write(
+            {
+                "state": "submitted",
+                "submitted_by": self.env.uid,
+                "submitted_at": fields.Datetime.now(),
+            }
+        )
 
     def _check_request_reviewer(self):
         self._lock_request()
@@ -136,55 +169,87 @@ class AccountTransferRequest(models.Model):
     def action_approve(self):
         self._check_request_reviewer()
         self._check_request_details()
-        tracking = self.env["account.remittance.tracking"].with_context(default_payment_id=False).create({
-            "channel": self.channel,
-            "provider_name": self.provider_name,
-            "company_id": self.company_id.id,
-            "partner_id": self.partner_id.id,
-            "currency_id": self.currency_id.id,
-            "amount": self.amount,
-            "journal_id": self.journal_id.id,
-            "responsible_id": self.submitted_by.id,
-            "transfer_method": "other" if self.channel == "ordinary" else "local",
-        })
-        return super().write({
-            "state": "approved", "tracking_id": tracking.id,
-            "reviewed_by": self.env.uid, "reviewed_at": fields.Datetime.now(),
-        })
+        tracking = (
+            self.env["account.remittance.tracking"]
+            .with_context(default_payment_id=False)
+            .create(
+                {
+                    "channel": self.channel,
+                    "provider_name": self.provider_name,
+                    "company_id": self.company_id.id,
+                    "partner_id": self.partner_id.id,
+                    "currency_id": self.currency_id.id,
+                    "amount": self.amount,
+                    "journal_id": self.journal_id.id,
+                    "responsible_id": self.submitted_by.id,
+                    "transfer_method": "other"
+                    if self.channel == "ordinary"
+                    else "local",
+                }
+            )
+        )
+        return super().write(
+            {
+                "state": "approved",
+                "tracking_id": tracking.id,
+                "reviewed_by": self.env.uid,
+                "reviewed_at": fields.Datetime.now(),
+            }
+        )
 
     def action_reject(self):
         self._check_request_reviewer()
-        return super().write({
-            "state": "rejected", "reviewed_by": self.env.uid,
-            "reviewed_at": fields.Datetime.now(),
-        })
+        return super().write(
+            {
+                "state": "rejected",
+                "reviewed_by": self.env.uid,
+                "reviewed_at": fields.Datetime.now(),
+            }
+        )
 
     def action_create_payment(self):
         self._lock_request()
         if self.state != "approved" or not self.tracking_id:
-            raise UserError(self.env._("Approve the request before creating a payment."))
+            raise UserError(
+                self.env._("Approve the request before creating a payment.")
+            )
         tracking = self.tracking_id
         tracking._lock_remittance()
         if not tracking.payment_id:
-            if tracking.state != "draft" or tracking.history_ids or tracking.pending_state:
-                raise UserError(self.env._("Create the payment before starting execution."))
+            if (
+                tracking.state != "draft"
+                or tracking.history_ids
+                or tracking.pending_state
+            ):
+                raise UserError(
+                    self.env._("Create the payment before starting execution.")
+                )
             self._check_request_details()
-            payment = self.env["account.payment"].with_company(self.company_id).create({
-                "payment_type": "outbound",
-                "partner_type": "supplier",
-                "partner_id": self.partner_id.id,
-                "company_id": self.company_id.id,
-                "currency_id": self.currency_id.id,
-                "amount": self.amount,
-                "journal_id": self.journal_id.id,
-                "payment_method_line_id": self.payment_method_line_id.id,
-                "date": self.requested_date,
-                "memo": self.name,
-            })
+            payment = (
+                self.env["account.payment"]
+                .with_company(self.company_id)
+                .create(
+                    {
+                        "payment_type": "outbound",
+                        "partner_type": "supplier",
+                        "partner_id": self.partner_id.id,
+                        "company_id": self.company_id.id,
+                        "currency_id": self.currency_id.id,
+                        "amount": self.amount,
+                        "journal_id": self.journal_id.id,
+                        "payment_method_line_id": self.payment_method_line_id.id,
+                        "date": self.requested_date,
+                        "memo": self.name,
+                    }
+                )
+            )
             tracking.write({"payment_id": payment.id})
         return {
-            "type": "ir.actions.act_window", "res_model": "account.payment",
-            "view_mode": "form", "res_id": tracking.payment_id.id, "target": "current",
+            "type": "ir.actions.act_window",
+            "res_model": "account.payment",
+            "view_mode": "form",
+            "res_id": tracking.payment_id.id,
+            "target": "current",
         }
 
     def action_open_tracking(self):
@@ -193,8 +258,11 @@ class AccountTransferRequest(models.Model):
         if not self.tracking_id:
             raise UserError(self.env._("Approve the request before opening tracking."))
         return {
-            "type": "ir.actions.act_window", "res_model": self.tracking_id._name,
-            "view_mode": "form", "res_id": self.tracking_id.id, "target": "current",
+            "type": "ir.actions.act_window",
+            "res_model": self.tracking_id._name,
+            "view_mode": "form",
+            "res_id": self.tracking_id.id,
+            "target": "current",
         }
 
     @api.ondelete(at_uninstall=False)

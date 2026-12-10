@@ -3,7 +3,10 @@
     <record id="view_payment_order_remittance" model="ir.ui.view">
         <field name="name">account.payment.order.form.remittance.tracking</field>
         <field name="model">account.payment.order</field>
-        <field name="inherit_id" ref="account_payment_order.account_payment_order_form" />
+        <field
+            name="inherit_id"
+            ref="account_payment_order.account_payment_order_form"
+        />
         <field name="arch" type="xml">
             <xpath expr="//header" position="inside">
                 <button

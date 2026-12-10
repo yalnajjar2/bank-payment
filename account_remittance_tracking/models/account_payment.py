@@ -26,8 +26,12 @@ class AccountPayment(models.Model):
             "target": "current",
             "context": {
                 "default_payment_id": self.id,
-                "default_channel": "ordinary" if self.journal_id.type == "cash" else "bank",
-                "default_provider_name": self.journal_id.name if self.journal_id.type == "cash" else False,
+                "default_channel": "ordinary"
+                if self.journal_id.type == "cash"
+                else "bank",
+                "default_provider_name": self.journal_id.name
+                if self.journal_id.type == "cash"
+                else False,
                 "default_company_id": self.company_id.id,
                 "default_partner_id": self.partner_id.id,
                 "default_currency_id": self.currency_id.id,
@@ -40,8 +44,12 @@ class AccountPayment(models.Model):
         return action
 
     def _linked_approved_requests(self):
-        return self.env["account.transfer.request"].sudo().search(
-            [("tracking_id.payment_id", "in", self.ids), ("state", "=", "approved")]
+        return (
+            self.env["account.transfer.request"]
+            .sudo()
+            .search(
+                [("tracking_id.payment_id", "in", self.ids), ("state", "=", "approved")]
+            )
         )
 
     def write(self, vals):

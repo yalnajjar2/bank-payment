@@ -12,7 +12,9 @@ class AccountPaymentOrder(models.Model):
         if not self.env.user.has_group("account_payment_order.group_account_payment"):
             raise UserError(self.env._("Only payment managers can open this action."))
         if self.payment_type != "outbound" or self.state not in (
-            "open", "generated", "uploaded"
+            "open",
+            "generated",
+            "uploaded",
         ):
             raise UserError(self.env._("Confirm an outbound payment order first."))
         payments = self.payment_ids.filtered(
@@ -30,12 +32,14 @@ class AccountPaymentOrder(models.Model):
             )
             if not model.search_count([("payment_id", "=", payment.id)]):
                 ordinary = payment.journal_id.type == "cash"
-                model.create({
-                    "payment_id": payment.id,
-                    "channel": "ordinary" if ordinary else "bank",
-                    "provider_name": payment.journal_id.name if ordinary else False,
-                    "transfer_method": "other" if ordinary else "local",
-                })
+                model.create(
+                    {
+                        "payment_id": payment.id,
+                        "channel": "ordinary" if ordinary else "bank",
+                        "provider_name": payment.journal_id.name if ordinary else False,
+                        "transfer_method": "other" if ordinary else "local",
+                    }
+                )
         return {
             "type": "ir.actions.act_window",
             "name": self.env._("Bank Remittance Tracking"),

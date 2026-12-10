@@ -261,13 +261,15 @@ class TestRemittanceTracking(TransactionCase):
     def test_transfer_request_approval_and_tracking(self):
         method = self.journal.outbound_payment_method_line_ids[:1]
         self.assertTrue(method)
-        request = self.env["account.transfer.request"].create({
-            "partner_id": self.partner.id,
-            "amount": 100,
-            "journal_id": self.journal.id,
-            "payment_method_line_id": method.id,
-            "purpose": "Supplier settlement",
-        })
+        request = self.env["account.transfer.request"].create(
+            {
+                "partner_id": self.partner.id,
+                "amount": 100,
+                "journal_id": self.journal.id,
+                "payment_method_line_id": method.id,
+                "purpose": "Supplier settlement",
+            }
+        )
         with self.assertRaises(UserError):
             request.write({"state": "approved"})
         request.action_submit()
@@ -297,14 +299,16 @@ class TestRemittanceTracking(TransactionCase):
     def test_ordinary_request_provider_required(self):
         method = self.journal.outbound_payment_method_line_ids[:1]
         with self.assertRaises(ValidationError), self.env.cr.savepoint():
-            self.env["account.transfer.request"].create({
-                "channel": "ordinary",
-                "partner_id": self.partner.id,
-                "amount": 100,
-                "journal_id": self.journal.id,
-                "payment_method_line_id": method.id,
-                "purpose": "Exchange house transfer",
-            })
+            self.env["account.transfer.request"].create(
+                {
+                    "channel": "ordinary",
+                    "partner_id": self.partner.id,
+                    "amount": 100,
+                    "journal_id": self.journal.id,
+                    "payment_method_line_id": method.id,
+                    "purpose": "Exchange house transfer",
+                }
+            )
 
     def test_ordinary_transfer_request(self):
         method = self.journal.outbound_payment_method_line_ids[:1]
