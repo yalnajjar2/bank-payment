@@ -18,6 +18,71 @@
                             type="object"
                             class="oe_stat_button"
                             icon="fa-list"
+                            context="{'remittance_metric':'bank_open'}"
+                        >
+                            <field
+                                name="bank_open_count"
+                                widget="statinfo"
+                                string="Open Bank Remittances"
+                            />
+                        </button>
+                        <button
+                            name="action_open_metric"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-list"
+                            context="{'remittance_metric':'ordinary_open'}"
+                        >
+                            <field
+                                name="ordinary_open_count"
+                                widget="statinfo"
+                                string="Open Ordinary Remittances"
+                            />
+                        </button>
+                        <button
+                            name="action_open_metric"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-list"
+                            context="{'remittance_metric':'today'}"
+                        >
+                            <field
+                                name="today_count"
+                                widget="statinfo"
+                                string="Follow-up Due Today"
+                            />
+                        </button>
+                        <button
+                            name="action_open_metric"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-list"
+                            context="{'remittance_metric':'unscheduled'}"
+                        >
+                            <field
+                                name="unscheduled_count"
+                                widget="statinfo"
+                                string="No Follow-up Date"
+                            />
+                        </button>
+                        <button
+                            name="action_open_metric"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-list"
+                            context="{'remittance_metric':'late_receipt'}"
+                        >
+                            <field
+                                name="late_receipt_count"
+                                widget="statinfo"
+                                string="Receipt Date Exceeded"
+                            />
+                        </button>
+                        <button
+                            name="action_open_metric"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-list"
                             context="{'remittance_metric':'request'}"
                         >
                             <field

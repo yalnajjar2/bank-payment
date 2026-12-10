@@ -589,3 +589,22 @@ class TestRemittanceTracking(TransactionCase):
                 lambda activity: activity.activity_type_id == activity_type
             )
         )
+
+    def test_control_center_channel_and_deadline_metrics(self):
+        today = fields.Date.context_today(self.model)
+        bank = self._create(followup_date=today)
+        ordinary = self._create(
+            channel="ordinary",
+            provider_name="Exchange house",
+        )
+        dashboard = self.env["account.remittance.control.center"].create({})
+        for metric, record in (
+            ("bank_open", bank),
+            ("ordinary_open", ordinary),
+            ("today", bank),
+            ("unscheduled", ordinary),
+        ):
+            action = dashboard.with_context(
+                remittance_metric=metric
+            ).action_open_metric()
+            self.assertIn(record, self.model.search(action["domain"]))

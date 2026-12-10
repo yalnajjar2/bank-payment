@@ -17,6 +17,11 @@ class AccountRemittanceControlCenter(models.TransientModel):
     supplier_count = fields.Integer(compute="_compute_counts")
     exception_count = fields.Integer(compute="_compute_counts")
     partial_count = fields.Integer(compute="_compute_counts")
+    bank_open_count = fields.Integer(compute="_compute_counts")
+    ordinary_open_count = fields.Integer(compute="_compute_counts")
+    today_count = fields.Integer(compute="_compute_counts")
+    unscheduled_count = fields.Integer(compute="_compute_counts")
+    late_receipt_count = fields.Integer(compute="_compute_counts")
 
     def _get_metric_domains(self):
         self.ensure_one()
@@ -24,7 +29,33 @@ class AccountRemittanceControlCenter(models.TransientModel):
         open_domain = [
             ("state", "not in", ["confirmed", "rejected", "cancelled", "returned"])
         ]
+        today = fields.Date.context_today(self)
         return {
+            "bank_open": (
+                "account.remittance.tracking",
+                company + open_domain + [("channel", "=", "bank")],
+                self.env._("Open Bank Remittances"),
+            ),
+            "ordinary_open": (
+                "account.remittance.tracking",
+                company + open_domain + [("channel", "=", "ordinary")],
+                self.env._("Open Ordinary Remittances"),
+            ),
+            "today": (
+                "account.remittance.tracking",
+                company + open_domain + [("followup_date", "=", today)],
+                self.env._("Follow-up Due Today"),
+            ),
+            "unscheduled": (
+                "account.remittance.tracking",
+                company + open_domain + [("followup_date", "=", False)],
+                self.env._("No Follow-up Date"),
+            ),
+            "late_receipt": (
+                "account.remittance.tracking",
+                company + open_domain + [("expected_receipt_date", "<", today)],
+                self.env._("Receipt Date Exceeded"),
+            ),
             "request": (
                 "account.transfer.request",
                 company + [("state", "=", "submitted")],
@@ -91,7 +122,7 @@ class AccountRemittanceControlCenter(models.TransientModel):
         if metric not in domains:
             raise UserError(self.env._("Unknown control center metric."))
         model, domain, name = domains[metric]
-        return {
+        action = {
             "type": "ir.actions.act_window",
             "name": name,
             "res_model": model,
@@ -99,3 +130,10 @@ class AccountRemittanceControlCenter(models.TransientModel):
             "domain": domain,
             "context": {"create": False},
         }
+        if metric in {"bank_open", "ordinary_open"}:
+            channel = "bank" if metric == "bank_open" else "ordinary"
+            view = self.env.ref(
+                "account_remittance_tracking.view_" + channel + "_remittance_register"
+            )
+            action["views"] = [(view.id, "list"), (False, "form")]
+        return action

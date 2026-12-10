@@ -1612,6 +1612,8 @@ msgstr ""
 
 #. module: account_remittance_tracking
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
+#: code:addons/account_remittance_tracking/wizard/control_center.py:0
 msgid "Receipt Date Exceeded"
 msgstr ""
 
@@ -1738,10 +1740,26 @@ msgstr ""
 
 #. module: account_remittance_tracking
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
+#: code:addons/account_remittance_tracking/wizard/control_center.py:0
 msgid "Follow-up Due Today"
 msgstr ""
 
 #. module: account_remittance_tracking
 #: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_search
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
+#: code:addons/account_remittance_tracking/wizard/control_center.py:0
 msgid "No Follow-up Date"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
+#: code:addons/account_remittance_tracking/wizard/control_center.py:0
+msgid "Open Bank Remittances"
+msgstr ""
+
+#. module: account_remittance_tracking
+#: model_terms:ir.ui.view,arch_db:account_remittance_tracking.view_remittance_control_center
+#: code:addons/account_remittance_tracking/wizard/control_center.py:0
+msgid "Open Ordinary Remittances"
 msgstr ""
