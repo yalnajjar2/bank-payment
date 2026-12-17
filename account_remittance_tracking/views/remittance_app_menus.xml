@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <menuitem
+        id="menu_remittance_app"
+        name="Transfer Management"
+        groups="account_payment_order.group_account_payment,account.group_account_readonly"
+        sequence="45"
+    />
+    <menuitem
+        id="app_bank_requests"
+        name="Bank Transfer Requests"
+        parent="menu_remittance_app"
+        action="action_bank_transfer_request"
+        groups="account_payment_order.group_account_payment,account.group_account_readonly"
+        sequence="10"
+    />
+    <menuitem
+        id="app_ordinary_requests"
+        name="Ordinary Transfer Requests"
+        parent="menu_remittance_app"
+        action="action_ordinary_transfer_request"
+        groups="account_payment_order.group_account_payment,account.group_account_readonly"
+        sequence="20"
+    />
+    <menuitem
+        id="app_control_center"
+        name="Remittance Control Center"
+        parent="menu_remittance_app"
+        action="action_remittance_control_center"
+        groups="account_payment_order.group_account_payment,account.group_account_readonly"
+        sequence="30"
+    />
+    <menuitem
+        id="app_bank_tracking"
+        name="Bank Remittance Tracking"
+        parent="menu_remittance_app"
+        action="action_remittance_tracking"
+        groups="account_payment_order.group_account_payment,account.group_account_readonly"
+        sequence="40"
+    />
+    <menuitem
+        id="app_ordinary_tracking"
+        name="Ordinary Remittance Tracking"
+        parent="menu_remittance_app"
+        action="action_ordinary_remittance_tracking"
+        groups="account_payment_order.group_account_payment,account.group_account_readonly"
+        sequence="50"
+    />
+    <menuitem
+        id="app_partial_returns"
+        name="Partial Remittance Returns"
+        parent="menu_remittance_app"
+        action="action_partial_returns"
+        groups="account_payment_order.group_account_payment,account.group_account_readonly"
+        sequence="60"
+    />
+    <menuitem
+        id="app_register_report"
+        name="Remittance Register Report"
+        parent="menu_remittance_app"
+        action="action_register_report"
+        groups="account_payment_order.group_account_payment,account.group_account_readonly"
+        sequence="70"
+    />
+</odoo>

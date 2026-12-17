@@ -13,7 +13,14 @@
 bank-payment
 
 Arabic remittance extension developer: **Yahya alnajjar**.
+
+Email: [y.alnajjar@outlook.sa](mailto:y.alnajjar@outlook.sa)
+
+Created by: **yahya alnajjar**.
+
 The original OCA addons retain their authorship and licenses.
+
+[Arabic installation and troubleshooting guide](docs/INSTALL_AR.md).
 
 <!-- /!\ do not modify below this line -->
 

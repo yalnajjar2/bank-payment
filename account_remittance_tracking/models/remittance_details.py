@@ -59,6 +59,101 @@ class AccountRemittanceTracking(models.Model):
             rec.last_contact_at = max(filter(None, dates), default=False)
             rec.followup_log_count = len(rec.followup_log_ids)
 
+    escalation_officer_id = fields.Many2one(
+        "res.users",
+        tracking=True,
+        copy=False,
+        groups="account_remittance_tracking.group_remittance_approver",
+        domain="[('active', '=', True), ('share', '=', False)]",
+    )
+
+    @api.constrains("escalation_officer_id", "company_id")
+    def _check_escalation_officer(self):
+        for rec in self.sudo().filtered("escalation_officer_id"):
+            officer = rec.escalation_officer_id
+            if (
+                officer.share
+                or not officer.active
+                or rec.company_id not in officer.company_ids
+            ):
+                raise ValidationError(
+                    self.env._(
+                        "Select an active internal escalation officer of this company."
+                    )
+                )
+
+    def action_escalate_overdue(self):
+        self.ensure_one()
+        if not self.env.user.has_group(
+            "account_remittance_tracking.group_remittance_approver"
+        ):
+            raise UserError(self.env._("Remittance approver permission required."))
+        self._lock_remittance()
+        if not self._schedule_escalation():
+            raise UserError(
+                self.env._(
+                    "Escalation requires three overdue days and an eligible officer."
+                )
+            )
+        return True
+
+    @api.model
+    def _cron_remittance_escalation(self):
+        today = fields.Date.context_today(self)
+        activity_type = self.env.ref(
+            "account_remittance_tracking.mail_activity_remittance_escalation"
+        )
+        records = self.search(
+            [
+                ("state", "not in", list(CLOSED_STATES)),
+                ("followup_date", "<=", fields.Date.subtract(today, days=3)),
+                ("escalation_officer_id", "!=", False),
+                ("escalation_officer_id.active", "=", True),
+                (
+                    "activity_ids",
+                    "not any",
+                    [("activity_type_id", "=", activity_type.id)],
+                ),
+            ],
+            order="id",
+        )
+        for rec in records:
+            rec._schedule_escalation()
+        return True
+
+    def _schedule_escalation(self):
+        self.ensure_one()
+        self._lock_remittance()
+        officer = self.escalation_officer_id
+        if (
+            self.state in CLOSED_STATES
+            or self.overdue_days < 3
+            or not officer
+            or not officer.active
+            or officer.share
+            or self.company_id not in officer.company_ids
+        ):
+            return False
+        if (
+            not self.with_user(officer)
+            .with_context(allowed_company_ids=[self.company_id.id])
+            .has_access("read")
+        ):
+            return False
+        activity_type = self.env.ref(
+            "account_remittance_tracking.mail_activity_remittance_escalation"
+        )
+        if not self.activity_ids.filtered(
+            lambda activity: activity.activity_type_id == activity_type
+        ):
+            self.activity_schedule(
+                activity_type_id=activity_type.id,
+                date_deadline=fields.Date.context_today(self),
+                user_id=officer.id,
+                summary=self.env._("Escalated overdue remittance"),
+            )
+        return True
+
     def action_record_followup(self):
         self.ensure_one()
         self.check_access("write")
@@ -600,7 +695,11 @@ class AccountRemittanceTracking(models.Model):
             return
         if self.company_id not in self.responsible_id.company_ids:
             return
-        if not self.with_user(self.responsible_id).has_access("read"):
+        if (
+            not self.with_user(self.responsible_id)
+            .with_context(allowed_company_ids=[self.company_id.id])
+            .has_access("read")
+        ):
             return
         self.activity_schedule(
             activity_type_id=activity_type.id,

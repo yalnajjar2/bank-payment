@@ -18,12 +18,14 @@ class AccountRemittanceRegisterReport(models.TransientModel):
     channel = fields.Selection(
         [("bank", "Bank Transfer"), ("ordinary", "Ordinary Transfer")]
     )
+    provider_name = fields.Char(string="Transfer Provider")
     partner_id = fields.Many2one("res.partner")
     journal_id = fields.Many2one("account.journal")
     responsible_id = fields.Many2one("res.users")
     date_from = fields.Date()
     date_to = fields.Date()
-    open_only = fields.Boolean(default=True)
+    open_only = fields.Boolean(default=False)
+    pending_receipt_only = fields.Boolean()
 
     def _register_domain(self):
         self.ensure_one()
@@ -46,6 +48,14 @@ class AccountRemittanceRegisterReport(models.TransientModel):
                         value.id if self._fields[field].type == "many2one" else value,
                     )
                 )
+        if self.provider_name:
+            domain.append(("provider_name", "ilike", self.provider_name))
+        if self.pending_receipt_only:
+            domain += [
+                ("executed_at", "!=", False),
+                ("supplier_confirmed_at", "=", False),
+                ("state", "in", ["bank_executed", "awaiting_supplier", "on_hold"]),
+            ]
         if self.date_from:
             domain.append(
                 ("create_date", ">=", fields.Datetime.to_datetime(self.date_from))
@@ -78,6 +88,50 @@ class AccountRemittanceRegisterReport(models.TransientModel):
         if len(records) > 500:
             raise UserError(self.env._("Narrow the report to at most 500 remittances."))
         return records
+
+    def _provider_summary(self, records):
+        self.ensure_one()
+        groups = {}
+        for rec in records:
+            if rec.channel == "bank":
+                key = ("bank", rec.journal_id.id)
+                label = rec.journal_id.display_name or self.env._("Unspecified Bank")
+            else:
+                key = ("ordinary", rec.provider_name or "")
+                label = rec.provider_name or self.env._("Unspecified Provider")
+            row = groups.setdefault(
+                key,
+                {
+                    "label": label,
+                    "channel": key[0],
+                    "count": 0,
+                    "pending_count": 0,
+                    "pending_amount": 0.0,
+                    "execution_hours": [],
+                    "receipt_hours": [],
+                },
+            )
+            row["count"] += 1
+            if (
+                rec.executed_at
+                and not rec.supplier_confirmed_at
+                and rec.state in {"bank_executed", "awaiting_supplier", "on_hold"}
+            ):
+                row["pending_count"] += 1
+                row["pending_amount"] += rec.remaining_transfer_amount
+            for start, end, metric in (
+                (rec.submitted_to_provider_at, rec.executed_at, "execution_hours"),
+                (rec.executed_at, rec.supplier_confirmed_at, "receipt_hours"),
+            ):
+                if start and end and end >= start:
+                    row[metric].append((end - start).total_seconds() / 3600)
+        for row in groups.values():
+            for metric in ("execution_hours", "receipt_hours"):
+                samples = row[metric]
+                row[metric + "_count"] = len(samples)
+                row[metric] = sum(samples) / len(samples) if samples else None
+            row["pending_amount"] = self.currency_id.round(row["pending_amount"])
+        return sorted(groups.values(), key=lambda row: (row["channel"], row["label"]))
 
     def action_print_register(self):
         self.ensure_one()
